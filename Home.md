@@ -1,0 +1,4 @@
+Welcome to the silnlp wiki!
+
+We plan to add documentation for the silnlp here. There are many parts to consider in order to make models that can do useful work.
+Along with an outline of the steps that are necessary there are examples of how to do each step with these tools.
