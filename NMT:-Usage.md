@@ -31,6 +31,21 @@ Arguments:
 
 ## preprocess
 
+The _preprocess_ tool prepares the various data files needed to train a model.  Preprocessing steps include:
+* creating SentencePiece vocabulary models from the experiment's source and target files;
+* splitting the source and target files into the training, validation, and test data sets;
+* writing the train/validate/test data sets to files in the _<experiment>_ subfolder;
+* adapting the parent model (if one is specified) to be used by this experiment.
+
+`usage: preprocess.py [-h] [--stats] experiment`<br />
+
+Arguments:
+
+| Argument | Purpose | Description |
+| --- | --- | --- |
+| `experiment` | Experiment name | The name of the experiment subfolder where the configuration file will be generated.  The subfolder must be located in the `SIL_NLP_DATA_PATH > MT > experiments` folder. |
+| `--stats` | Output corpus statistics | Using a statistical model, calculate an alignment score for the source and target texts.  Use of this option requires the _SIL.Machine_ library to be available. |
+
 ## train
 
 ## test
