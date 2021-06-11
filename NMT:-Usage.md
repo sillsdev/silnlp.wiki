@@ -66,6 +66,30 @@ Arguments:
 
 ## test
 
+The _test_ tool trains a neural model for one or more specified experiments.  The experiment's configuration file (_config.yml_) and the data files created by the _preprocess_ tool are used to control the training process.
+
+`usage: test.py [-h] [--memory-growth] [--checkpoint CHECKPOINT] [--last]`<br />
+`               [--best] [--avg] [--ref-projects [project [project ...]]]`<br />
+`               [--force-infer] [--scorers [scorer [scorer ...]]]`<br />
+`               [--books [book [book ...]]] [--by-book]`<br />
+`               experiment`<br />
+
+Arguments:
+
+| Argument | Purpose | Description |
+| --- | --- | --- |
+| `experiment` | Experiment name | The name of the experiments to test.  The experiment name must correspond to a subfolder in the `SIL_NLP_DATA_PATH > MT > experiments` folder. |
+| `--memory growth` | Enable memory growth | |
+| `--checkpoint CHECKPOINT` | Test specified checkpoint | Use the specified checkpoint (e.g., '--checkpoint 6000') to generate target language predictions from the test set.  The specified checkpoint must be available in the `run` subfolder of the specified experiment. |
+| `--last` | Test the last checkpoint | Use the last training checkpoint to generate target language predictions. |
+| `--best` | Test the best checkpoint | Use the best training checkpoint to generate target language predictions.  The best checkpoint must be available in the `run > export` subfolder of the specified experiment. |
+| `--avg` | Test the averaged checkpoint | Use the averaged training checkpoint to generate target language predictions.  The averaged checkpoint must be available in the 'run > avg' subfolder of the specified experiment. An averaged checkpoint can be automatically generated during training using the `train: average_last_checkpoints: _<n>_` option, or it can be manually generated after training by using the _average_checkpoints_ tool. |
+| `--ref-projects [project [project ...]]` | Reference projects | The generated target language predictions are typically scored using the target language test set as the reference.  If multiple reference projects were configured, this option can be used to specify which of these reference projects should be considered when scoring the predictions. |
+| `--force-infer` | Force inferencing | If the _test_ tool has already been used to generate and score predictions for an experiment's checkpoint, it will only score the predictions when it is run again on that same checkpoint.  This option can be used to force the tool to re-generate the target language predictions. |
+| `--scorers [scorer [scorer ...]]` | List of scorers | Specifies the list of scorers to be used on the predictions.  Options are 'bleu' (default), 'chrf3', 'meteor', 'ter', and 'wer'. |
+| `--books [book [book ...]]` | Books to score | Specifies one or more books to be scored.  When this option is used, the _test_ tool will generate predictions for the entire target language test set, but provide a score only for the specified book(s).  Book must be specified using the 3 character abbreviations from the [USFM 3.0 standard](https://ubsicap.github.io/usfm/identification/books.html) (e.g., "GEN" for Genesis) |
+| `--by-book` | Score individual books | In addition to providing an overall score for all the books in the test set, provide individual scores for each book in the test set.  If this option is used in combination with the `--books` option, individual scores are provided for each of the specified books. |
+
 ## translate
 
 # Analyzing the results of an experiment
