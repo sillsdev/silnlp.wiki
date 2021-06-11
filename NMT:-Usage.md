@@ -48,6 +48,22 @@ Arguments:
 
 ## train
 
+The _train_ tool trains a neural model for one or more specified experiments.  The experiment's configuration file (_config.yml_) and the data files created by the _preprocess_ tool are used to control the training process.
+
+`usage: train.py [-h] [--mixed-precision] [--memory-growth]`<br />
+`                [--num-devices NUM_DEVICES] [--eager-execution]`<br />
+`                experiments [experiments ...]`<br />
+
+Arguments:
+
+| Argument | Purpose | Description |
+| --- | --- | --- |
+| `experiments` | Experiment names | The names of the experiments to train.  Each experiment name must correspond to a subfolder in the `SIL_NLP_DATA_PATH > MT > experiments` folder. |
+| `--mixed-precision` | Enable mixed precision | |
+| `--memory-growth` | Enable memory growth | |
+| `--num-devices NUM_DEVICES` | Number of devices to train on | |
+| `--eager-execution` | Enable Tensorflow eager execution | |
+
 ## test
 
 ## translate
