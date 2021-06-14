@@ -78,7 +78,7 @@ Arguments:
 
 | Argument | Purpose | Description |
 | --- | --- | --- |
-| `experiment` | Experiment name | The name of the experiments to test.  The experiment name must correspond to a subfolder in the `SIL_NLP_DATA_PATH > MT > experiments` folder. |
+| `experiment` | Experiment name | The name of the experiment to test.  The experiment name must correspond to a subfolder in the `SIL_NLP_DATA_PATH > MT > experiments` folder. |
 | `--memory growth` | Enable memory growth | |
 | `--checkpoint CHECKPOINT` | Test specified checkpoint | Use the specified checkpoint (e.g., '--checkpoint 6000') to generate target language predictions from the test set.  The specified checkpoint must be available in the `run` subfolder of the specified experiment. |
 | `--last` | Test the last checkpoint | Use the last training checkpoint to generate target language predictions. |
@@ -92,6 +92,61 @@ Arguments:
 
 ## translate
 
+The _translate_ tool uses a trained neural model to translate text to a new language.  Three translation scenarios are supported, with differing command line arguments for each scenario.  The supported scenarios are:
+
+1. Using a trained model to translate the text in a file from the source language to a target language.
+2. Using a trained model to translate the text in a sequence of files into a target language.
+3. Using Google Translate to translate a USFM-formatted book in a Paratext project into a target language.
+
+The command line arguments for each of these scenarios are described below.
+
+`usage: translate.py [-h] [--memory-growth] [--checkpoint CHECKPOINT]`<br />
+`                    [--src SRC] [--trg TRG] [--src-prefix SRC_PREFIX]`<br />
+`                    [--trg-prefix TRG_PREFIX] [--start-seq START_SEQ]`<br />
+`                    [--end-seq END_SEQ] [--src-project SRC_PROJECT]`<br />
+`                    [--book BOOK] [--trg-lang TRG_LANG]`<br />
+`                    [--output-usfm OUTPUT_USFM] [--eager-execution]`<br />
+`                    experiment`<br />
+
+
+### Text file
+
+Using the combination of command line arguments described in this section, the _translate_ command can be used to translate the sentences in a simple text file from the source language to the target language, using the requested checkpoint from a trained model.
+
+Arguments:
+
+| Argument | Purpose | Description |
+| --- | --- | --- |
+| `experiment` | Experiment name | The name of the experiment folder with the model to be used for translating the source text.  The experiment name must correspond to a subfolder in the `SIL_NLP_DATA_PATH > MT > experiments` folder.  The model must be one that supports a single target language (i.e., there is no target language argument for this scenario). |
+| `--memory growth` | Enable memory growth | |
+| `--checkpoint CHECKPOINT` | Test specified checkpoint | Use the specified checkpoint to generate target language predictions from the test set.  A particular checkpoint number can specified (e.g., '--checkpoint 6000'), or logical checkpoint can be specified ('best', 'last', or 'avg').  The requested checkpoint must be available in the `run` subfolder of the specified experiment. |
+| `--src SRC` | Source file | Name of a text file with the source language sentences to be translated.  The _translate_ tool looks for the file in the current working directory or, if a full/relative path is specified, it looks for the file in the specified folder.   Each line in the specified source file is translated and written to the specified target file. |
+| `--trg TRG` | Target file | Name of the text file where the translated sentences will be written (one per line). |
+
+### Sequence of Text Files
+
+Using the combination of command line arguments described in this section, the _translate_ command can be used to translate sentences from a sequence of source language text files.  The sentences in these source language text files are translated to the target language using the requested checkpoint from a trained model, and written to a corresponding sequence of target language text files.
+
+Arguments:
+
+| Argument | Purpose | Description |
+| --- | --- | --- |
+| `experiment` | Experiment name | The name of the experiment folder with the model to be used for translating the source text.  The experiment name must correspond to a subfolder in the `SIL_NLP_DATA_PATH > MT > experiments` folder.  The model must be one that supports a single target language (i.e., there is no target language argument for this scenario). |
+| `--checkpoint CHECKPOINT` | Test specified checkpoint | Use the specified checkpoint to generate target language predictions from the test set.  A particular checkpoint number can specified (e.g., '--checkpoint 6000'), or logical checkpoint can be specified ('best', 'last', or 'avg').  The requested checkpoint must be available in the `run` subfolder of the specified experiment. |
+| `--src-prefix SRC_PREFIX` | Source file prefix (e.g., de-news2019-) | The file name prefix for the source files.  The _translate_ tool looks for the sequence of source files in the current working directory. |
+| `--trg-prefix TRG_PREFIX` | Target file prefix (e.g., en-news2019-) | The file name prefix for the target files.  The _translate_ tool will write the translated text to a series of files with this specified file name prefix; the translated files will be written to the current working directory. |
+| `--start-seq START_SEQ` | Starting file sequence # | The first source language file to translate (e.g., '--start-seq 0').  The source files must use a 4 digit, zero-padded numbering sequence ('en-news2019-0000.txt', 'en-news2019-0001.txt', etc). |
+| `--end-seq START_SEQ` | Ending file sequence # | The final source language file sequence number to translate. |
+
+
+### Paratext book (USFM file)
+
+Arguments:
+
+| Argument | Purpose | Description |
+| --- | --- | --- |
+| `experiment` | Experiment name | The name of the experiments to test.  The experiment name must correspond to a subfolder in the `SIL_NLP_DATA_PATH > MT > experiments` folder. |
+| `--checkpoint CHECKPOINT` | Test specified checkpoint | Use the specified checkpoint to generate target language predictions from the test set.  A particular checkpoint number can specified (e.g., '--checkpoint 6000'), or logical checkpoint can be specified ('best', 'last', or 'avg').  The requested checkpoint must be available in the `run` subfolder of the specified experiment. |
 # Analyzing the results of an experiment
 
 ## analyze
