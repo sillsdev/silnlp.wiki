@@ -111,7 +111,7 @@ The command line arguments for each of these scenarios are described below.
 
 ### Text file
 
-Using the combination of command line arguments described in this section, the _translate_ command can be used to translate the sentences in a simple text file from the source language to the target language, using the requested checkpoint from a trained model.
+Using the combination of command line arguments described in this section, the _translate_ command will translate the sentences in a text file from the source language to the target language, using the requested checkpoint from a trained model.
 
 Arguments:
 
@@ -119,13 +119,14 @@ Arguments:
 | --- | --- | --- |
 | `experiment` | Experiment name | The name of the experiment folder with the model to be used for translating the source text.  The experiment name must correspond to a subfolder in the `SIL_NLP_DATA_PATH > MT > experiments` folder.  The model must be one that supports a single target language (i.e., there is no target language argument for this scenario). |
 | `--memory growth` | Enable memory growth | |
+| `--eager-execution` | Enable Tensorflow's eager execution | |
 | `--checkpoint CHECKPOINT` | Test specified checkpoint | Use the specified checkpoint to generate target language predictions from the test set.  A particular checkpoint number can specified (e.g., '--checkpoint 6000'), or logical checkpoint can be specified ('best', 'last', or 'avg').  The requested checkpoint must be available in the `run` subfolder of the specified experiment. |
-| `--src SRC` | Source file | Name of a text file with the source language sentences to be translated.  The _translate_ tool looks for the file in the current working directory or, if a full/relative path is specified, it looks for the file in the specified folder.   Each line in the specified source file is translated and written to the specified target file. |
+| `--src SRC` | Source file | Name of a text file with the source language sentences to be translated (one sentence per line).  The _translate_ tool looks for the file in the current working directory or, if a full/relative path is specified, it looks for the file in the specified folder.   Each line in the specified source file is translated and written to the specified target file. |
 | `--trg TRG` | Target file | Name of the text file where the translated sentences will be written (one per line). |
 
 ### Sequence of Text Files
 
-Using the combination of command line arguments described in this section, the _translate_ command can be used to translate sentences from a sequence of source language text files.  The sentences in these source language text files are translated to the target language using the requested checkpoint from a trained model, and written to a corresponding sequence of target language text files.
+Using the combination of command line arguments described in this section, the _translate_ command will translate sentences from a sequence of source language text files.  The sentences in these source language text files are translated to the target language using the requested checkpoint from a trained model, and written to a corresponding sequence of target language text files.
 
 Arguments:
 
@@ -141,12 +142,19 @@ Arguments:
 
 ### Paratext book (USFM file)
 
+Using the combination of command line arguments described in this section, the _translate_ command will translate a book from a Paratext project into the requested target language.  The translated text is written into a USFM-formatted file with markup that closely follows the markup in the source book.  The Paratext project and the specified target language must be supported by [Google Translate](https://cloud.google.com/translate/docs/languages), and a Google Cloud account and credentials are required.
+
 Arguments:
 
 | Argument | Purpose | Description |
 | --- | --- | --- |
 | `experiment` | Experiment name | The name of the experiments to test.  The experiment name must correspond to a subfolder in the `SIL_NLP_DATA_PATH > MT > experiments` folder. |
 | `--checkpoint CHECKPOINT` | Test specified checkpoint | Use the specified checkpoint to generate target language predictions from the test set.  A particular checkpoint number can specified (e.g., '--checkpoint 6000'), or logical checkpoint can be specified ('best', 'last', or 'avg').  The requested checkpoint must be available in the `run` subfolder of the specified experiment. |
+| `--src-project SRC_PROJECT` | The source project to translate | The name of the source Paratext project.  The project name must correspond to a subfolder in the `SIL_NLP_DATA_PATH > Paratext > projects` folder. |
+| `--book BOOK` | The book to translate | The 3 character abbreviation of the book in the source Paratext project to be translated (e.g., "GEN" for Genesis).  Book identifiers should follow the [USFM 3.0 standard](https://ubsicap.github.io/usfm/identification/books.html). |
+| `--trg-lang TRG_LANG` | The target language | The ISO-639-1 abbreviation of the target language that the book will be translated into.  The specified target language must be supported by [Google Translate](https://cloud.google.com/translate/docs/languages) |
+| `--output-usfm OUTPUT_USFM` | The output USFM file path | Path for the USFM-formatted output file. |
+
 # Analyzing the results of an experiment
 
 ## analyze
