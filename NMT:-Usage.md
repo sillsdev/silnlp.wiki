@@ -161,6 +161,17 @@ Arguments:
 
 ## check_train_val_test_split
 
+After a model has been trained and used to generate predictions for the test set, the _check_train_val_test_split_ tool can be used to analyze the word distributions across the train, validate, and test sets for the source and target corpora.  By default, the tool will generate high-level statistics regarding the occurrence of "unknown" words (i.e., words that occur in the validation set or in the test set, but not in the training set).  The tool can also be used to generate detailed listings of these unknown words and their occurrence counts.  It is also possible to have the tool compare these unknown words to the valid words found in the training set to identify possible misspellings.  Output is saved in the _word_count.xlsx_ file in the specified experiment folder.
+
+Arguments:
+
+| Argument | Purpose | Description |
+| --- | --- | --- |
+| `experiment` | Experiment name | The name of the experiments to check.  The experiment name must correspond to a subfolder in the `SIL_NLP_DATA_PATH > MT > experiments` folder. |
+| `--details` | Show detailed word lists | Generate detailed lists of validation set and test set words that are not found in the training set.  Separate lists are generated for the source and target corpora.  Occurrence counts are provided for each identified word. |
+| `--similar-words` | Find similar words | Compare each unknown words to the valid words found in the training set and identify possible misspellings in the validation and test set.  Levenshtein distance is used to identify the possible misspellings. |
+| `--distance DISTANCE` | Maximum Levenshtein distance for word similarity | By default, a Levenshtein distance of 1 is used to identify similar words in the training set.  This parameter can be used to specify a different distance. |
+
 ## diff_predictions
 
 # Miscellaneous commands
