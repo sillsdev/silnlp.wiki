@@ -174,6 +174,20 @@ Arguments:
 
 ## diff_predictions
 
+The _diff_predictions_ tool can be used to compare the test set predictions between two experiments.  The tool generates a spreadsheet (_diff_predictions.xlsx_) with multiple comparison tabs (experiment1 (best) vs experiment2 (best), experiment1 (best) vs experiment2 (last), etc).  The comparison includes the test set source text, the target language reference text, both predictions, and the sentence-level BLEU scores for both predictions.  Optionally, the tool can mark-up each prediction to identify the differences between the reference text and the prediction.  The source text can also be marked up to highlight test set words that are not found in the training set.  Optionally, the training set source / target sentence pairs can be included in the output spreadsheet on a separate tab.
+
+Arguments:
+
+| Argument | Purpose | Description |
+| --- | --- | --- |
+| `exp1` | Experiment 1 name | The name of the first experiment to compare.  The experiment name must correspond to a subfolder in the `SIL_NLP_DATA_PATH > MT > experiments` folder. |
+| `exp2` | Experiment 2 name | The name of the second experiment to compare.  The experiment name must correspond to a subfolder in the `SIL_NLP_DATA_PATH > MT > experiments` folder. |
+| `--show-diffs` | Show differences (predictions vs reference) | Mark up the predictions to indicate where they differ from the reference text. |
+| `--show-unknown` | Show unknown words in source verse | Mark up the test set source sentences to indicate words that do not occur in the training set. |
+| `--include-train` | Include the src/trg training corpora in the spreadsheet | Include the parallel source/target training sentence pairs in another tab in the spreadsheet. |
+| `--preserve-case` | Score predictions with case preserved | Preserve case when calculating the sentence-level BLEU score for the source/target sentence pairs.  By default, the tool will lower case the source and target.  Note that this behavior is secondary to the source / target case settings specified in the _config.yml_ file; if those settings specified lower casing, then this argument has no effect. |
+| `--tokenize TOKENIZE` | Sacrebleu tokenizer (none,13a,intl,zh,ja-mecab,char) | Specifies the Sacrebleu tokenizer that will be used to calculate the sentence-level BLEU score for each source/target sentence pair.  (Default: 13a) |
+
 # Miscellaneous commands
 
 ## average_checkpoints
