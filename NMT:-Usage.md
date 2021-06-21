@@ -79,7 +79,7 @@ Arguments:
 | Argument | Purpose | Description |
 | --- | --- | --- |
 | `experiment` | Experiment name | The name of the experiment to test.  The experiment name must correspond to a subfolder in the `SIL_NLP_DATA_PATH > MT > experiments` folder. |
-| `--memory growth` | Enable memory growth | Enable memory growth |With this option GPU memory is allocated to the model training as required. Without this option all the available GPU memory will be reserved for training from the start. Use this option in order to simultaneously train multiple models on a single GPU. |
+| `--memory growth` | Enable memory growth | With this option GPU memory is allocated to the model training as required. Without this option all the available GPU memory will be reserved for training from the start. Use this option in order to simultaneously train multiple models on a single GPU. |
 | `--checkpoint CHECKPOINT` | Test specified checkpoint | Use the specified checkpoint (e.g., '--checkpoint 6000') to generate target language predictions from the test set.  The specified checkpoint must be available in the `run` subfolder of the specified experiment. |
 | `--last` | Test the last checkpoint | Use the last training checkpoint to generate target language predictions. |
 | `--best` | Test the best checkpoint | Use the best training checkpoint to generate target language predictions.  The best checkpoint must be available in the `run > export` subfolder of the specified experiment. |
@@ -118,8 +118,8 @@ Arguments:
 | Argument | Purpose | Description |
 | --- | --- | --- |
 | `experiment` | Experiment name | The name of the experiment folder with the model to be used for translating the source text.  The experiment name must correspond to a subfolder in the `SIL_NLP_DATA_PATH > MT > experiments` folder.  The model must be one that supports a single target language (i.e., there is no target language argument for this scenario). |
-| `--memory growth` | Enable memory growth | Enable memory growth |With this option GPU memory is allocated to the model training as required. Without this option all the available GPU memory will be reserved for training from the start. Use this option in order to simultaneously train multiple models on a single GPU. |
-| `--eager-execution` | Enable Tensorflow's eager execution | |
+| `--memory growth` | Enable memory growth | With this option GPU memory is allocated to the model training as required. Without this option all the available GPU memory will be reserved for training from the start. Use this option in order to simultaneously train multiple models on a single GPU. |
+| `--eager-execution` | Enable Tensorflow's eager execution | [More...](https://www.tensorflow.org/guide/eager) |
 | `--checkpoint CHECKPOINT` | Test specified checkpoint | Use the specified checkpoint to generate target language predictions from the test set.  A particular checkpoint number can specified (e.g., '--checkpoint 6000'), or logical checkpoint can be specified ('best', 'last', or 'avg').  The requested checkpoint must be available in the `run` subfolder of the specified experiment. |
 | `--src SRC` | Source file | Name of a text file with the source language sentences to be translated (one sentence per line).  The _translate_ tool looks for the file in the current working directory or, if a full/relative path is specified, it looks for the file in the specified folder.   Each line in the specified source file is translated and written to the specified target file. |
 | `--trg TRG` | Target file | Name of the text file where the translated sentences will be written (one per line). |
