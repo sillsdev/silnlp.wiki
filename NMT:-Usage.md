@@ -59,10 +59,10 @@ Arguments:
 | Argument | Purpose | Description |
 | --- | --- | --- |
 | `experiments` | Experiment names | The names of the experiments to train.  Each experiment name must correspond to a subfolder in the `SIL_NLP_DATA_PATH > MT > experiments` folder. |
-| `--mixed-precision` | Enable mixed precision |Use mixed precision if your GPU supports it. It is considerably faster than full precision has lower memory requirements allowing you to train larger models. It has a negligible effect on the final model. [More...](https://docs.nvidia.com/deeplearning/performance/mixed-precision-training/index.html) |
-| `--memory-growth` | Enable memory growth |With this option GPU memory is allocated to the model training as required. Without this option all the available GPU memory will be reserved for training from the start. Use this option in order to simultaneously train multiple models on a single GPU.|
+| `--mixed-precision` | Enable mixed precision | Use mixed precision if your GPU supports it. It is considerably faster than full precision has lower memory requirements allowing you to train larger models. It has a negligible effect on the final model. [More...](https://docs.nvidia.com/deeplearning/performance/mixed-precision-training/index.html) |
+| `--memory-growth` | Enable memory growth | With this option GPU memory is allocated to the model training as required. Without this option all the available GPU memory will be reserved for training from the start. Use this option in order to simultaneously train multiple models on a single GPU. |
 | `--num-devices NUM_DEVICES` | Number of devices to train on |To train a single model on multiple GPUs use this option to set how many GPUs to use. Ensure that the environment variable CUDA_VISIBLE_DEVICES is also set so that multiple GPUs are visible. eg. if using `--num-devices 2` then `set CUDA_VISIBLE_DEVICES=0,1` |
-| `--eager-execution` | Enable Tensorflow eager execution |[More...](https://www.tensorflow.org/guide/eager) |
+| `--eager-execution` | Enable Tensorflow eager execution | [More...](https://www.tensorflow.org/guide/eager) |
 
 ## test
 
@@ -79,7 +79,7 @@ Arguments:
 | Argument | Purpose | Description |
 | --- | --- | --- |
 | `experiment` | Experiment name | The name of the experiment to test.  The experiment name must correspond to a subfolder in the `SIL_NLP_DATA_PATH > MT > experiments` folder. |
-| `--memory growth` | Enable memory growth | |
+| `--memory growth` | Enable memory growth | Enable memory growth |With this option GPU memory is allocated to the model training as required. Without this option all the available GPU memory will be reserved for training from the start. Use this option in order to simultaneously train multiple models on a single GPU. |
 | `--checkpoint CHECKPOINT` | Test specified checkpoint | Use the specified checkpoint (e.g., '--checkpoint 6000') to generate target language predictions from the test set.  The specified checkpoint must be available in the `run` subfolder of the specified experiment. |
 | `--last` | Test the last checkpoint | Use the last training checkpoint to generate target language predictions. |
 | `--best` | Test the best checkpoint | Use the best training checkpoint to generate target language predictions.  The best checkpoint must be available in the `run > export` subfolder of the specified experiment. |
@@ -118,7 +118,7 @@ Arguments:
 | Argument | Purpose | Description |
 | --- | --- | --- |
 | `experiment` | Experiment name | The name of the experiment folder with the model to be used for translating the source text.  The experiment name must correspond to a subfolder in the `SIL_NLP_DATA_PATH > MT > experiments` folder.  The model must be one that supports a single target language (i.e., there is no target language argument for this scenario). |
-| `--memory growth` | Enable memory growth | |
+| `--memory growth` | Enable memory growth | Enable memory growth |With this option GPU memory is allocated to the model training as required. Without this option all the available GPU memory will be reserved for training from the start. Use this option in order to simultaneously train multiple models on a single GPU. |
 | `--eager-execution` | Enable Tensorflow's eager execution | |
 | `--checkpoint CHECKPOINT` | Test specified checkpoint | Use the specified checkpoint to generate target language predictions from the test set.  A particular checkpoint number can specified (e.g., '--checkpoint 6000'), or logical checkpoint can be specified ('best', 'last', or 'avg').  The requested checkpoint must be available in the `run` subfolder of the specified experiment. |
 | `--src SRC` | Source file | Name of a text file with the source language sentences to be translated (one sentence per line).  The _translate_ tool looks for the file in the current working directory or, if a full/relative path is specified, it looks for the file in the specified folder.   Each line in the specified source file is translated and written to the specified target file. |
