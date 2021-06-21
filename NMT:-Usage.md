@@ -59,10 +59,10 @@ Arguments:
 | Argument | Purpose | Description |
 | --- | --- | --- |
 | `experiments` | Experiment names | The names of the experiments to train.  Each experiment name must correspond to a subfolder in the `SIL_NLP_DATA_PATH > MT > experiments` folder. |
-| `--mixed-precision` | Enable mixed precision | |
-| `--memory-growth` | Enable memory growth | |
-| `--num-devices NUM_DEVICES` | Number of devices to train on | |
-| `--eager-execution` | Enable Tensorflow eager execution | |
+| `--mixed-precision` | Enable mixed precision |Use mixed precision if your GPU supports it. It is considerably faster than full precision has lower memory requirements allowing you to train larger models. It has a negligible effect on the final model. [More...](https://docs.nvidia.com/deeplearning/performance/mixed-precision-training/index.html) |
+| `--memory-growth` | Enable memory growth |With this option GPU memory is allocated to the model training as required. Without this option all the available GPU memory will be reserved for training from the start. Use this option in order to simultaneously train multiple models on a single GPU.|
+| `--num-devices NUM_DEVICES` | Number of devices to train on |To train a single model on multiple GPUs use this option to set how many GPUs to use. Ensure that the environment variable CUDA_VISIBLE_DEVICES is also set so that multiple GPUs are visible. eg. if using `--num-devices 2` then `set CUDA_VISIBLE_DEVICES=0,1` |
+| `--eager-execution` | Enable Tensorflow eager execution |[More...](https://www.tensorflow.org/guide/eager) |
 
 ## test
 
