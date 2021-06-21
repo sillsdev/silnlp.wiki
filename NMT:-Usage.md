@@ -27,7 +27,7 @@ Arguments:
 | `--mirror` | Mirror train and validation data sets (default: False) | Specifies that the training and validation data sets constructed from the source and target files should be mirrored.  With mirroring, each source/target sentence pair is added to the training (or validation) data set as both a source/target pair **and** as a target/source pair.  Without mirroring, each sentence pair is only added as a source/target pair.
 | `--force` | Overwrite existing config file | If a configuration file already exists in the specified experiment subfolder, the tool will report an error.  If this argument is provided, the tool will overwrite the existing configuration file. |
 | `--seed SEED` | Randomization seed |  Specifies the randomization seed that will be used during preprocessing and training.
-| `--model MODEL` | Neural network model | Specifies the neural network model that will be trained.  Options: TransformerBase (default), TransformerBig, SILTransformerBaseNoResidual, or SILTransformerBaseAlignmentEnhanced).
+| `--model MODEL` | Neural network model | Specifies the neural network model that will be trained.  Options: TransformerBase (default), TransformerBig, SILTransformerBaseNoResidual, or SILTransformerBaseAlignmentEnhanced.
 
 ## preprocess
 
