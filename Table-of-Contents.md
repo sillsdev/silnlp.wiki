@@ -8,6 +8,6 @@
 ## Translate with the model
 
 # Install silnlp
-## Colab
+## [Colab](https://github.com/sillsdev/silnlp/wiki/Colab)
 ## Windows 10
 ## Linux
