@@ -7,8 +7,7 @@
 ## Test the model
 ## Translate with the model
 
-# Overview of software and hardware requirements.
-## Online or Local?
-## Online: Colab
-## Local: Windows 10
-## Local: Linux
+# Install silnlp
+## Colab
+## Windows 10
+## Linux
