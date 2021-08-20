@@ -45,6 +45,9 @@ poetry install
 ```
 This command depends upon the pyproject.toml file which is downloaded into the root folder of the silnlp repo. So there will be an error message if the current directory isn't silnlp.  Poetry will read the list of packages required from that file and install the exact version of each package.
 
+### Set some environment variables
+
+
 ## Plans for `pip install silnlp`
 There are plans to create a pip installable package for silnlp. When that is available it should be possible to install silnlp with pip using this command.
 ```
