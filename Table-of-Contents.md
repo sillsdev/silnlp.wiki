@@ -2,8 +2,9 @@
 ## [Collect a corpus](https://github.com/sillsdev/silnlp/wiki/Collect-a-corpus)
 ## Clean the corpus
 ## Extract Scripture files for low resource languages
+
 ## [Configure a model](https://github.com/sillsdev/silnlp/wiki/Configure-a-model)
-## Preprocess the corpus
+## Preprocess the data for the model
 ## Train a model
 ## Test the model
 ## Translate with the model
