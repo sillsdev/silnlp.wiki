@@ -47,19 +47,13 @@ This command depends upon the pyproject.toml file which is downloaded into the r
 
 ## Set required environment variables
 Most of the silnlp code relies on the SIL_NLP_DATA_PATH environment variable. If this isn't set correctly then the code will not find the data it needs.
-On Windows you can set with the `set` command and on linux with the `export` command:
-
-Windows:
+You can set this in the Windows Settings, or in a command prompt with the `set` command:
 ```
 set SIL_NLP_DATA_PATH=/my-ml-data
 ```
-Linux:
-```
-export SIL_NLP_DATA_PATH=/my-ml-data
-```
 When running silnlp on data held in a Google drive then there is an additional complication caused by the space in the path. 
 The Google drive top level folders are "My Drive", "Other Computers" and "Shared drives" and they all contain a space. 
-On Windows you can [Download Google Drive for desktop](https://www.google.com/intl/en-GB/drive/download/) and install it. 
+You can [Download Google Drive for desktop](https://www.google.com/intl/en-GB/drive/download/) and install it. 
 
 Then map the Google Drive to G:\ and the data is in `G:\Shared Drives\Gutenberg` 
 Unfortunately this won't work because of the space in the path:
