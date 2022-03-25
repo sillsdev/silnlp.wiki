@@ -48,26 +48,37 @@ This command depends upon the pyproject.toml file which is downloaded into the r
 ### Set required environment variables
 Most of the silnlp code relies on the SIL_NLP_DATA_PATH environment variable. If this isn't set correctly then the code will not find the data it needs.  When are running experiments on ClearML it should be set to `/aqua-ml-data` which on Windows you can set with the `set` command and on linux with the `export` command:
 Windows:
-`set SIL_NLP_DATA_PATH=/aqua-ml-data`
+```
+set SIL_NLP_DATA_PATH=/aqua-ml-data
+```
 Linux:
-`export SIL_NLP_DATA_PATH=/aqua-ml-data`
+```
+export SIL_NLP_DATA_PATH=/aqua-ml-data
+```
+
 
 When running silnlp on data held in a Google drive then there is an additional complication caused by the space in the path. 
 Google drive top level folder are "My Drive", "Other Computers" and "Shared drives"
-This won't work:
-`set SIL_NLP_DATA_PATH=G:\Shared drives\Gutenberg`
- you can workaround this on Windows by installing Google Drive for desktop and creating a directory link. Then set the variable to the directory link.
+This won't work because of the space in the path:
+```
+set SIL_NLP_DATA_PATH=G:\Shared drives\Gutenberg
+```
+A workaround for Windows involves installing Google Drive for desktop and creating a directory link. Then setting `SIL_NLP_DATA_PATH` to the directory link.
 
 [Download Google Drive for desktop](https://www.google.com/intl/en-GB/drive/download/) and install it.
-Map the drive.
+Map the drive for example to G:\
 
 To create the directory link to make `C:\Gutenberg` a shortcut to `G:\Shared drives\Gutenberg`
 Open a command prompt and use this command to create the directory link:
-`mklink /D C:\Gutenberg "G:\Shared drives\Gutenberg"`
-This should create the link in C: drive and it will look like a folder named Gutenberg, but it should act like a shortcut to "G:\Shared drives\Gutenberg"
+```
+mklink /D C:\Gutenberg "G:\Shared drives\Gutenberg"
+```
+This should create the link in C:\ drive and it will look like a folder named Gutenberg, but it should act like a shortcut to "G:\Shared drives\Gutenberg"
 
 Then this works as the setting for the environment variable:
-`set SIL_NLP_DATA_PATH=C:\Gutenberg`
+```
+set SIL_NLP_DATA_PATH=C:\Gutenberg
+```
 
 ## Plans for `pip install silnlp`
 There are plans to create a pip installable package for silnlp. When that is available it should be possible to install silnlp with pip using this command.
