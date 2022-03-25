@@ -45,37 +45,34 @@ poetry install
 ```
 This command depends upon the pyproject.toml file which is downloaded into the root folder of the silnlp repo. So there will be an error message if the current directory isn't silnlp.  Poetry will read the list of packages required from that file and install the exact version of each package.
 
-### Set required environment variables
+## Set required environment variables
 Most of the silnlp code relies on the SIL_NLP_DATA_PATH environment variable. If this isn't set correctly then the code will not find the data it needs.
+On Windows you can set with the `set` command and on linux with the `export` command:
 
-####ClearML
-  When are running experiments on ClearML it should be set to `/aqua-ml-data` which on Windows you can set with the `set` command and on linux with the `export` command:
 Windows:
 ```
-set SIL_NLP_DATA_PATH=/aqua-ml-data
+set SIL_NLP_DATA_PATH=/my-ml-data
 ```
 Linux:
 ```
-export SIL_NLP_DATA_PATH=/aqua-ml-data
+export SIL_NLP_DATA_PATH=/my-ml-data
 ```
 When running silnlp on data held in a Google drive then there is an additional complication caused by the space in the path. 
-Google drive top level folder are "My Drive", "Other Computers" and "Shared drives"
+The Google drive top level folders are "My Drive", "Other Computers" and "Shared drives" and they all contain a space. 
+On Windows you can [Download Google Drive for desktop](https://www.google.com/intl/en-GB/drive/download/) and install it. 
 
-This won't work because of the space in the path:
+Then map the Google Drive to G:\ and the data is in `G:\Shared Drives\Gutenberg` 
+Unfortunately this won't work because of the space in the path:
 ```
 set SIL_NLP_DATA_PATH=G:\Shared drives\Gutenberg
 ```
-A workaround for Windows involves installing Google Drive for desktop and creating a directory link. Then setting `SIL_NLP_DATA_PATH` to the directory link.
+A workaround is to create a directory link then set `SIL_NLP_DATA_PATH` to the directory link.
 
-[Download Google Drive for desktop](https://www.google.com/intl/en-GB/drive/download/) and install it.
-Map the drive for example to G:\
-
-To create the directory link to make `C:\Gutenberg` a shortcut to `G:\Shared drives\Gutenberg`
-Open a command prompt and use this command to create the directory link:
+To create the directory link open a command prompt and use this command:
 ```
 mklink /D C:\Gutenberg "G:\Shared drives\Gutenberg"
 ```
-This should create the link in C:\ drive and it will look like a folder named Gutenberg, but it should act like a shortcut to "G:\Shared drives\Gutenberg"
+This should create the link in C:\ drive and it will look like a folder named "Gutenberg", but it should act like a shortcut to "G:\Shared drives\Gutenberg"
 
 Then this works as the setting for the environment variable:
 ```
