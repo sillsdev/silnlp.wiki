@@ -12,4 +12,4 @@
 ## [Colab](https://github.com/sillsdev/silnlp/wiki/Colab)
 ## Windows 10
 ## Linux
-## Clear ML
+## [Clear ML](https://github.com/sillsdev/silnlp/wiki/Clear-ML)
