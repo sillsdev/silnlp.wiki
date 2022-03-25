@@ -46,7 +46,10 @@ poetry install
 This command depends upon the pyproject.toml file which is downloaded into the root folder of the silnlp repo. So there will be an error message if the current directory isn't silnlp.  Poetry will read the list of packages required from that file and install the exact version of each package.
 
 ### Set required environment variables
-Most of the silnlp code relies on the SIL_NLP_DATA_PATH environment variable. If this isn't set correctly then the code will not find the data it needs.  When are running experiments on ClearML it should be set to `/aqua-ml-data` which on Windows you can set with the `set` command and on linux with the `export` command:
+Most of the silnlp code relies on the SIL_NLP_DATA_PATH environment variable. If this isn't set correctly then the code will not find the data it needs.
+
+####ClearML
+  When are running experiments on ClearML it should be set to `/aqua-ml-data` which on Windows you can set with the `set` command and on linux with the `export` command:
 Windows:
 ```
 set SIL_NLP_DATA_PATH=/aqua-ml-data
@@ -55,10 +58,9 @@ Linux:
 ```
 export SIL_NLP_DATA_PATH=/aqua-ml-data
 ```
-
-
 When running silnlp on data held in a Google drive then there is an additional complication caused by the space in the path. 
 Google drive top level folder are "My Drive", "Other Computers" and "Shared drives"
+
 This won't work because of the space in the path:
 ```
 set SIL_NLP_DATA_PATH=G:\Shared drives\Gutenberg
