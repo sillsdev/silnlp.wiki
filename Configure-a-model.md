@@ -53,19 +53,16 @@ For example, to use only the New Testament part from an aligned Bible pair these
     test_size: 250
 ```
 
-Here is an example of using the New Testament, Genesis and Psalms for training, and validation and testing with data taken only from the book of Exodus. 
+Here is an example of using the New Testament for training, and validation and testing with data taken only from the book of Exodus. 
 
 ```
   corpus_pairs:
-  - type: train,val
-    corpus_books: NT GEN PSA
+  - type: train,val,test
+    corpus_books: NT
     src: src-bible
     trg: trg-bible
     val_size: 250
-  - type: test
-    corpus_books: EXO
-    src: src-bible
-    trg: trg-bible
+    test_books: EXO
     test_size: 250
 ```
 
