@@ -33,7 +33,8 @@ Train a model to translate between src and trg languages. Split the texts into t
 Use the defaults for all the other settings including the default model architecture and default early stopping conditions.
 
 More information about how to configure training can be found in the [OpenNMT-tf documentation](https://opennmt.net/OpenNMT-tf/configuration.html)
-Another 
+Another way to learn how to configure training is by examining an effective config file. 
+
 ## The Effective Config file.
 The effective config file is created as soon as the training begins. A good way to learn about all the default parameters is to compare a simple config file like this one to the effective config that it creates. Although there may be more than 100 parameters in the effective config file they all have default values. Typically we've found very few areas where we can get better results by changing a default value. They have been the subject of many experiments and are chosen by the OpenNMT project according to the results of the latest research. 
 
