@@ -58,7 +58,7 @@ Here is an example for specifying the corpus pairs when using the New Testament 
 ```
   corpus_pairs:
   - type: train,val,test
-    corpus_books: NT
+    corpus_books: NT,GEN,PSA
     src: src-bible
     trg: trg-bible
     val_size: 250
