@@ -53,7 +53,7 @@ For example, to use only the New Testament part from an aligned Bible pair these
     test_size: 250
 ```
 
-Here is an example of using the New Testament for training, and validation and testing with data taken only from the book of Exodus. 
+Here is an example for specifying the corpus pairs when using the New Testament plus Genesis and Psalms for both the training and validation sets. The test set is chosen only with data from the book of Exodus.
 
 ```
   corpus_pairs:
@@ -64,7 +64,10 @@ Here is an example of using the New Testament for training, and validation and t
     val_size: 250
     test_books: EXO
     test_size: 250
+  seed: 111
 ```
+
+The seed parameter is used as a seed for a random number generator. The benefit of setting this explicitly is that the same random selection of Validation and Test set verses are chosen from the available data. Setting the seed means that other training runs using the makes it possible to compare the effect of changing other parameters against an identical test set. If this is not set explicitly then the training, validation and test sets contents' will vary between one training run and the next.
 
 ## The Effective Config file.
 The effective config file is created as soon as the training begins. A good way to learn about all the default parameters is to compare a simple config file like this one to the effective config that it creates. Although there may be more than 100 parameters in the effective config file they all have default values. Typically we've found very few areas where we can get better results by changing a default value. They have been the subject of many experiments and are chosen by the OpenNMT project according to the results of the latest research. 
