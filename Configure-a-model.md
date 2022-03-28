@@ -1,4 +1,19 @@
+# How to configure the training of a model
 The settings used to set the parameters of a model are stored in the experiment folder in a file named 'config.yml'
+
+## Main sections of a config file.
+These are the sections of a config file.
+```
+data:
+eval:
+infer:
+model: SILTransformerBaseAlignmentEnhanced
+params:
+score:
+train:
+```
+
+It isn't necessary to specify options in all of these for every training. Only those with parameters which differ from the default values need to be specified.
 
 A minimal config.yml file looks like this:
 
@@ -12,7 +27,12 @@ data:
   src_vocab_size: 24000
   trg_vocab_size: 32000
 ```
+Here's a description of how to read this very minimal config file:
+Train a model to translate between src and trg languages. Split the texts into three parts one for training, one for validation and one for test. Use the default sizes for the validation and test sets and all the remaining data for the training. Create a separate vocab file for the source and target languages. Instruct sentencepiece to create a source vocab of 24000 tokens and to create a target vocab of 32000 tokens.
+Use the defaults for all the other settings including the default model architecture and default early stopping conditions.
 
+
+## The Effective Config file.
 The effective config file is created as soon as the training begins. A good way to learn about all the default parameters is to compare a simple config file like this one to the effective config that it creates. Although there may be more than 100 parameters in the effective config file they all have default values. Typically we've found very few areas where we can get better results by changing a default value. They have been the subject of many experiments and are chosen by the OpenNMT project according to the results of the latest research. 
 
 Information about the [Vocabulary size too high](https://github.com/sillsdev/silnlp/wiki/Vocabulary-size-too-high) error. 
