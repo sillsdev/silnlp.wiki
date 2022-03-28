@@ -35,6 +35,40 @@ Use the defaults for all the other settings including the default model architec
 More information about how to configure training can be found in the [OpenNMT-tf documentation](https://opennmt.net/OpenNMT-tf/configuration.html)
 Another way to learn how to configure training is by examining an effective config file. 
 
+## Selection of books or selections for training on Scripture data.
+The parallel text available for low resource languages are translations of Scripture that are aligned by verse reference. 
+
+When the aligned Scripture files are used as a corpus pair it is possible to select parts of the data for training and testing without having to split the text files prior to training.
+We have added a `corpus_books` config option for this function. There is also a similar option to specify which books to include in the test set (`test_books`).
+
+For example, to use only the New Testament part from an aligned Bible pair these config file settings would be used.
+
+```
+  corpus_pairs:
+  - type: train,test,val
+    corpus_books: NT 
+    src: src-bible
+    trg: trg-bible
+    val_size: 250
+    test_size: 250
+```
+
+Here is an example of using the New Testament, Genesis and Psalms for training, and validation and testing with data taken only from the book of Exodus. 
+
+```
+  corpus_pairs:
+  - type: train,val
+    corpus_books: NT GEN PSA
+    src: src-bible
+    trg: trg-bible
+    val_size: 250
+  - type: test
+    corpus_books: EXO
+    src: src-bible
+    trg: trg-bible
+    test_size: 250
+```
+
 ## The Effective Config file.
 The effective config file is created as soon as the training begins. A good way to learn about all the default parameters is to compare a simple config file like this one to the effective config that it creates. Although there may be more than 100 parameters in the effective config file they all have default values. Typically we've found very few areas where we can get better results by changing a default value. They have been the subject of many experiments and are chosen by the OpenNMT project according to the results of the latest research. 
 
