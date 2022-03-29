@@ -1,4 +1,4 @@
-# [Overview of the steps required to create and use a machine translation model.](https://github.com/sillsdev/silnlp/wiki/Overview-of-the-steps-required-to-create-and-use-a-machine-translation-model.)
+# [Create and use an NMT machine translation model.](https://github.com/sillsdev/silnlp/wiki/Overview-of-the-steps-required-to-create-and-use-a-machine-translation-model.)
 ## [Collect a corpus](https://github.com/sillsdev/silnlp/wiki/Collect-a-corpus)
 ## Clean the corpus
 ## Extract Scripture files for low resource languages
