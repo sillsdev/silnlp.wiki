@@ -6,7 +6,7 @@
 ## Extract Scripture files for low resource languages
 
 ## [Configure a model](https://github.com/sillsdev/silnlp/wiki/Configure-a-model)
-## Preprocess the data for the model
+## [Preprocessing](https://github.com/sillsdev/silnlp/wiki/Preprocessing)
 ## Train a model
 ## Test the model
 ## Translate with the model
