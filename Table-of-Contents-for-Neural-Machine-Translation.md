@@ -1,4 +1,6 @@
-# [Create and use an NMT machine translation model.](https://github.com/sillsdev/silnlp/wiki/Overview-of-the-steps-required-to-create-and-use-a-machine-translation-model.)
+## [NMT machine translation overview.](https://github.com/sillsdev/silnlp/wiki/Overview-of-the-steps-required-to-create-and-use-a-machine-translation-model.)
+## [Prepare the machine]()
+### [Folder and file naming](https://github.com/sillsdev/silnlp/wiki/Folder-structure-and-file-naming-conventions)
 ## [Collect a corpus](https://github.com/sillsdev/silnlp/wiki/Collect-a-corpus)
 ## Clean the corpus
 ## Extract Scripture files for low resource languages
