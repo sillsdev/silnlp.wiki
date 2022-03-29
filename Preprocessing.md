@@ -1,4 +1,3 @@
-## Preprocessing.
 The configuration file will be read by the preprocessing and the training part of the silnlp pipeline. During preprocessing the source and target files will be read, or an error presented if any of them can't be found. The `SIL_NLP_DATA_PATH` environment variable must be set to point to the root folder, and the source and target files must be in one of these two subfolders:
 ```
 $SIL_NLP_DATA_PATH/MT/corpora
