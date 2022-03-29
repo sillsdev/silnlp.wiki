@@ -39,7 +39,7 @@ Another way to learn how to configure training is by examining an effective conf
 The parallel text available for low resource languages are translations of Scripture that are aligned by verse reference. 
 
 When the aligned Scripture files are used as a corpus pair it is possible to select parts of the data for training and testing without having to split the text files prior to training.
-We have added a `corpus_books` config option for this function. There is also a similar option to specify which books to include in the test set (`test_books`).
+We have added a `corpus_books` config option for this function. There is also a similar option to specify which books to include in the test set `test_books`.
 
 For example, to use only the New Testament part from an aligned Bible pair these config file settings would be used.
 
