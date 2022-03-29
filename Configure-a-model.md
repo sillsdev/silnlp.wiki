@@ -69,7 +69,7 @@ Here is an example for specifying the corpus pairs when using the New Testament 
 
 The seed parameter is used as a seed for a random number generator. The benefit of setting this explicitly is that the same random selection of Validation and Test set verses are chosen from the available data. Setting the seed means that other training runs using the makes it possible to compare the effect of changing other parameters against an identical test set. If this is not set explicitly then the training, validation and test sets contents' will vary between one training run and the next.
 
-## What happens now.
+## Preprocessing.
 The configuration file will be read by the preprocessing and the training part of the silnlp pipeline. During preprocessing the source and target files will be read, or an error presented if any of them can't be found. The `SIL_NLP_DATA_PATH` environment variable must be set to point to the root folder, and the source and target files must be in one of these two subfolders:
 ```
 $SIL_NLP_DATA_PATH/MT/corpora
