@@ -82,6 +82,62 @@ data:
 
 The seed parameter is used as a seed for a random number generator. The benefit of setting this explicitly is that the same random selection of Validation and Test set verses are chosen from the available data. Setting the seed means that other training runs using the makes it possible to compare the effect of changing other parameters against an identical test set. If this is not set explicitly then the training, validation and test sets contents' will vary between one training run and the next.
 
+## Note about YAML files.
+YAML is designed to be easy to read. It is useful to know that there are various ways to specify a list. 
+Inline lists are separated with commas and square brackets are optional for a simple list. For a list that is too long for a single each item can be on a separate line preceded with a hyphen and a space.
+
+These are three ways of indicating the same list:
+```
+    test_books: GEN,EXO,LEV,NUM,DEU
+
+    test_books: [GEN,EXO,LEV,NUM,DEU]
+
+    test_books:
+    - GEN
+    - EXO
+    - LEV
+    - NUM
+    - DEU
+
+```
+
+The hyphen and space `- ` on the line after the `corpus_pairs` parameter indicates that these settings are part of a list. In the examples above only one corpus pair is specified. Here is an example of a complete config.yml file, the one we used to train our German to English parent model. There are three corpus pairs one for each of the Training, Validation and Test sets.
+```
+model: SILTransformerBaseAlignmentEnhanced
+data:
+  terms:
+    dictionary: true
+  corpus_pairs:
+  - type: train
+    src: de-WMT2020+Bibles
+    trg: en-WMT2020+Bibles
+  - type: val
+    src: de-newstest2014_ende
+    trg: en-newstest2014_ende
+  - type: test
+    src: de-newstest2017_ende
+    trg: en-newstest2017_ende
+  seed: 111
+  share_vocab: false
+  src_casing: lower
+  src_vocab_size: 32000
+  trg_casing: preserve
+  trg_vocab_size: 32000
+params:
+  coverage_penalty: 0.1
+  word_dropout: 0
+train:
+  keep_checkpoint_max: 5
+  max_step: 1000000
+  sample_buffer_size: 10000000
+eval:      
+  steps: 10000
+  export_on_best: bleu
+  early_stopping: null 
+  export_format: checkpoint
+  max_exports_to_keep: 100
+```
+
 ## Preprocessing.
 The configuration file will be read by the preprocessing and the training part of the silnlp pipeline. During preprocessing the source and target files will be read, or an error presented if any of them can't be found. The `SIL_NLP_DATA_PATH` environment variable must be set to point to the root folder, and the source and target files must be in one of these two subfolders:
 ```
