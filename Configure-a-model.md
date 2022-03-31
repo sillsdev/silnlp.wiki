@@ -1,6 +1,7 @@
 # How to configure the training of a model
 
 The parameters for training a model are stored in the experiment folder in a file named 'config.yml'.
+The file uses the YAML format. Related settings are grouped together in sections. 
 
 ## Sections of a config file.
 These are the sections of a config file.
@@ -17,7 +18,6 @@ train:
 It is not necessary to specify options for all of these sections for every training. Only those with parameters which differ from the default values need to be specified.
 
 A minimal config.yml file looks like this:
-
 ```
 data:
   corpus_pairs:
@@ -41,8 +41,7 @@ The parallel text available for low resource languages are translations of Scrip
 When the aligned Scripture files are used as a corpus pair it is possible to select parts of the data for training and testing without having to split the text files prior to training.
 We have added a `corpus_books` config option for this function. There is also a similar option to specify which books to include in the test set `test_books`.
 
-For example, to use only the New Testament part from an aligned Bible pair these config file settings would be used.
-
+The example below shows the corpus_pairs section for restricting the entire model to only the data in the New Testament. The training, validation and test sets are all drawn only from that data.
 ```
   corpus_pairs:
   - type: train,test,val
@@ -53,8 +52,7 @@ For example, to use only the New Testament part from an aligned Bible pair these
     test_size: 250
 ```
 
-Here is an example for specifying the corpus pairs when using the New Testament plus Genesis and Psalms for both the training and validation sets. The test set is chosen only with data from the book of Exodus.
-
+The following is an example showing how to specify a `corpus_pairs` to use the New Testament, Genesis and Psalms for the training and validation sets. It also shows how to restrict the test set to verses from the book of Exodus.
 ```
   corpus_pairs:
   - type: train,val,test
@@ -65,6 +63,21 @@ Here is an example for specifying the corpus pairs when using the New Testament 
     test_books: EXO
     test_size: 250
   seed: 111
+```
+
+In this example the book of Exodus is reserved for the test set and the remaining books of the Bible are available for training and validation. The `test_books` parameter excludes the books listed there from appearing in the Training or Validation sets. So even though only 250 verses of Exodus are used for the test set non of the remaining verses are included in either the training or validation sets. Therefore the `test_books` parameter may be used to restrict the training to a smaller set of data without having to modify the data files.
+
+No error is raised if you specify a `test_size` larger than the number of verses in the `test_books`. In that case all of the verses in the `test_books` will be used as the test set.
+```
+model: SILTransformerBase
+data:
+  corpus_pairs:
+  - type: train,val,test
+    src: src-bible
+    trg: trg-bible
+    val_size: 250
+    test_books: EXO
+    test_size: 250
 ```
 
 The seed parameter is used as a seed for a random number generator. The benefit of setting this explicitly is that the same random selection of Validation and Test set verses are chosen from the available data. Setting the seed means that other training runs using the makes it possible to compare the effect of changing other parameters against an identical test set. If this is not set explicitly then the training, validation and test sets contents' will vary between one training run and the next.
