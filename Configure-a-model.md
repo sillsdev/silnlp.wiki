@@ -27,7 +27,7 @@ data:
   src_vocab_size: 24000
   trg_vocab_size: 32000
 ```
-How to read this very minimal config file:
+This minimal config file provides these instructions to the system.
 Train a model to translate between src and trg languages. Split the texts into three parts one for training, one for validation and one for test. Use the default sizes for the validation and test sets and all the remaining data for the training. Create a separate vocab file for the source and target languages. Instruct sentencepiece to create a source vocab of 24000 tokens and to create a target vocab of 32000 tokens.
 Use the defaults for all the other settings including the default model architecture and default early stopping conditions.
 
