@@ -10,6 +10,7 @@
 ## Train a model
 ## Test the model
 ## Translate with the model
+## [Translate Word Documents with NLLB from Meta](https://github.com/sillsdev/silnlp/wiki/Translate-Word-Documents-with-NLLB)
 
 # Install silnlp
 ## [Colab](https://github.com/sillsdev/silnlp/wiki/Colab)
