@@ -1,5 +1,5 @@
 ## Training with a GPU.
-
+TO DO
 
 ## Training without a GPU.
 It is possible to train a model using a processor rather than a GPU. Although this generally takes longer it may have the advantage of using the system memory which may be much larger than is typically available in a GPU.
