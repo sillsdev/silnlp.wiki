@@ -7,7 +7,7 @@
 
 ## [Configure a model](https://github.com/sillsdev/silnlp/wiki/Configure-a-model)
 ## [Preprocessing](https://github.com/sillsdev/silnlp/wiki/Preprocessing)
-## Train a model
+## [Train a model](https://github.com/sillsdev/silnlp/wiki/Train-a-model)
 ## Test the model
 ## Translate with the model
 ## [Translate Word Documents with NLLB from Meta](https://github.com/sillsdev/silnlp/wiki/Translate-Word-Documents-with-NLLB)
