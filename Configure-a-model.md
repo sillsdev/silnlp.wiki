@@ -34,7 +34,7 @@ Use the defaults for all the other settings including the default model architec
 More information about how to configure training can be found in the [OpenNMT-tf documentation](https://opennmt.net/OpenNMT-tf/configuration.html)
 Another way to learn how to configure training is by examining an effective config file. 
 
-## Selection of books or selections for training on Scripture data.
+## Selection of books or chapters for training on Scripture data.
 The parallel text available for low resource languages are translations of Scripture that are aligned by verse reference. 
 
 When the aligned Scripture files are used as a corpus pair it is possible to select parts of the data for training and testing without having to split the text files prior to training.
@@ -77,6 +77,20 @@ data:
     val_size: 250
     test_books: EXO
     test_size: 250
+```
+
+### Alternative syntax for corpus_books and test_books to use chapter specification, book ranges, and subtraction.
+In addition to using comma-separated lists to specify the books used for trianing and testing, it is also possible to specify data at the chapter level, with book ranges, and with subtraction. To do this, use a semicolon-separated list, where each section has one of the following formats:
+* A comma-separated list of chapters and chapter ranges for a specific book, e.g. `MAT 1,2,6-10`
+* A range of books, e.g. ```GEN-DEU```
+* A single book or testament, e.g. `MAT`, `OT`
+* To subtract some data from the selection, use one of the above types preceded by `-`, e.g. `-MAT 1-4`, `-GEN-LEV`. Sections are evaluated in the order that they appear, so make sure the selection being subtracted has already been added to the data set.
+
+Examples:
+```
+GEN;EXO;LEV
+OT;MAT-ROM;-ACT 4-28
+NT;-3JN
 ```
 
 ## A complete list of the possible abbreviations for the books of the Bible recognized by the code.
@@ -163,7 +177,7 @@ The configuration file will be read by the preprocessing and the training part o
 $SIL_NLP_DATA_PATH/MT/corpora
 $SIL_NLP_DATA_PATH/MT/scripture
 ```
-See this page for details about the required [folder structure](https://github.com/sillsdev/silnlp/wiki/NMT:-Folder-structure,-file-naming-conventions).
+See this page for details about the required [folder structure](https://github.com/sillsdev/silnlp/wiki/Folder-structure-and-file-naming-conventions).
 Once the files have been read SentencePiece will be run to tokenize the source and target data. If it is unable to create a vocabulary for either of those of the size specified it will raise a [Vocabulary size too high](https://github.com/sillsdev/silnlp/wiki/Vocabulary-size-too-high) error.
 Once SentencePiece has created the vocabularies (i.e. list of tokens) to be used they will be saved in files with these names:
 ```
@@ -195,4 +209,22 @@ test.vref.txt
 This facilitates the testing of the same selection of verses in different experiments producing test results that are not affected by the random selection of test verses. In that way we can be sure that differences in test results not due to the differences in the choice of verses for the test set.
 
 ## The Effective Config file.
-The effective config file is created as soon as the training begins. A good way to learn about all the default parameters is to compare a simple config file like this one to the effective config that it creates. Although there may be more than 100 parameters in the effective config file they all have default values. Typically we've found very few areas where we can get better results by changing a default value. They have been the subject of many experiments and are chosen by the OpenNMT project according to the results of the latest research. 
+The effective config file is created as soon as the training begins. A good way to learn about all the default parameters is to compare a simple config file like this one to the effective config that it creates. Although there may be more than 100 parameters in the effective config file they all have default values. Typically we've found very few areas where we can get better results by changing a default value. They have been the subject of many experiments and are chosen by the OpenNMT project according to the results of the latest research.
+
+## Helpful Paramaters for Development
+The following are some parameters that can be useful to change when running experiments for the purpose of testing during development. This is mostly to reduce training time while still making sure each part of the process is run.
+```
+eval: 
+  eval_steps
+  per_device_eval_batch_size
+infer: 
+  infer_batch_size
+params:
+  warmup_steps
+train:
+  max_steps
+  num_train_epochs
+  per_device_train_batch_size
+  save_steps
+```
+* `save_steps` determines how often a model checkpoint is saved during training. For example, if you wanted to quickly get a model to inference with, you could set both `max_steps` and `save_steps` to 100.
