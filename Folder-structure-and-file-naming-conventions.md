@@ -6,6 +6,9 @@ The subfolder structure that _silnlp_ requires under this root folder is describ
 
 | Folder | Description |
 | ----------- | ----------- |
+| <ul><li>Alignment</li></ul> | Data and experiments subfolder supporting Alignment experiments. |
+| <ul><ul><li>experiments</li></ul></ul> | Experiments subfolder with multiple subfolders, one per experiment. |
+| <ul><ul><ul><li><_experiment_></li></ul></ul></ul> | Subfolder for a single experiment. |
 | <ul><li>MT</li></ul> | Data and experiments subfolder supporting Machine Translation experiments. |
 | <ul><ul><li>corpora</li></ul></ul> | Non-Scripture training data files (WMT '20, NewsTest, MultiCCAligned, etc).<br /><br />Refer to the next section for information on the naming conventions for the files in this subfolder. |
 | <ul><ul><li>experiments</li></ul></ul> | Experiments subfolder with multiple subfolders, one per experiment. |

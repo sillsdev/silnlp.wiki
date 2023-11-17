@@ -47,7 +47,7 @@ This command depends upon the pyproject.toml file which is downloaded into the r
 
 ## Set required environment variables
 Most of the silnlp code relies on the SIL_NLP_DATA_PATH environment variable. If this isn't set correctly then the code will not find the data it needs.
-You can set this in the Windows Settings, or in a command prompt with the `set` command:
+[Set environment variables permanently](https://github.com/sillsdev/silnlp/wiki/Install-silnlp-on-Windows-10#permanently-set-environment-variables) in the Windows Settings, or temporarily set them in a command prompt with the `set` command:
 ```
 set SIL_NLP_DATA_PATH=/my-ml-data
 ```
@@ -72,6 +72,17 @@ Then this works as the setting for the environment variable:
 ```
 set SIL_NLP_DATA_PATH=C:\Gutenberg
 ```
+
+### Permanently set environment variables
+1. Open Control Panel.
+2. Click on "System and Security".
+3. Click on "System".
+4. Under the "Device Specifications" section, in the "Related links", click "Advanced system settings".
+5. Click "Environment Variables".
+6. In the "System Variables" section, click "New".
+7. Enter the name and value of the variable and click "Ok". Repeat for as many variables as you need.
+8. Click "Ok" on the "Environment Variables" page to save your changes.
+9. Close and reopen any command prompt terminals you have open for the changes to take effect.
 
 ## Plans for `pip install silnlp`
 There are plans to create a pip installable package for silnlp. When that is available it should be possible to install silnlp with pip using this command.
