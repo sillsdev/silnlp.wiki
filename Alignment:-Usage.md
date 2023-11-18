@@ -1,6 +1,6 @@
 # Aligning texts
 
-Alignment experiments do not require a config file, as one will be generated automatically, but one can still be created to customize the alignment.
+Alignment experiment folders only require `src.txt` and `trg.txt` files to be run. A config file will be generated automatically for the experiment, but one can still be created manually to customize the alignment.
 
 ## align
 
