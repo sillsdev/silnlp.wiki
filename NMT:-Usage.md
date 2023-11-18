@@ -2,6 +2,33 @@
 
 The tools described in this section are the tools that are most commonly used in setting up and running an experiment.
 
+## experiment
+
+The _experiment_ tool runs the _preprocess_, _train_, and _test_ tools in succession.
+
+`usage: python -m silnlp.nmt.experiment [-h] [--stats] [--mixed-precision] [--memory-growth]`<br />
+`                [--num-devices NUM_DEVICES] [--clearml-queue QUEUE] [--save-checkpoints]`<br />
+`                [--preprocess] [--train] [--test] [--score-by-book] [--mt-dir DIR] [--debug]`<br />
+`                experiment`<br />
+
+Arguments:
+
+| Argument | Purpose | Description |
+| --- | --- | --- |
+| `experiment` | Experiment name | The name of the experiment subfolder where the configuration file will be generated.  The subfolder must be located in the `SIL_NLP_DATA_PATH > MT > experiments` folder. |
+| `--stats` | Output corpus statistics | Using a statistical model, calculate an alignment score for the source and target texts.  Use of this option requires the _SIL.Machine_ library to be available. |
+| `--mixed-precision` | Enable mixed precision | Use mixed precision if your GPU supports it. It is considerably faster than full precision has lower memory requirements allowing you to train larger models. It has a negligible effect on the final model. [More...](https://docs.nvidia.com/deeplearning/performance/mixed-precision-training/index.html) |
+| `--memory-growth` | Enable memory growth | With this option GPU memory is allocated to the model training as required. Without this option all the available GPU memory will be reserved for training from the start. Use this option in order to simultaneously train multiple models on a single GPU. |
+| `--num-devices NUM_DEVICES` | Number of devices to train on |To train a single model on multiple GPUs use this option to set how many GPUs to use. Ensure that the environment variable CUDA_VISIBLE_DEVICES is also set so that multiple GPUs are visible. eg. if using `--num-devices 2` then `set CUDA_VISIBLE_DEVICES=0,1` |
+| `--clearml-queue QUEUE` | ClearMl Queue to run on | Run remotely on ClearML queue.  Default: None - don't register with ClearML.  The queue 'local' will run it locally and register it with ClearML. |
+| `--save-checkpoints` | Save checkpoints to s3 bucket | Save checkpoints to s3 bucket. |
+| `--preprocess` | Run the preprocess step | Run the preprocess step. |
+| `--train` | Run the train step | Run the train step. |
+| `--test` | Run the test step | Run the test step. |
+| `--by-book` | Score individual books | In addition to providing an overall score for all the books in the test set, provide individual scores for each book in the test set. |
+| `--mt-dir` | The machine translation directory | Use an alternative machine translation directory for the location of the experiment. |
+| `--debug` | Show debug information | Show information about the environment variables and arguments. |
+
 ## preprocess
 
 The _preprocess_ tool prepares the various data files needed to train a model.  Preprocessing steps include:
@@ -143,6 +170,46 @@ Arguments:
 | `--include-inline-elements` | Keep inline elements in USFM files | Keeps inline USFM elements such as footnotes and cross references. Default behavior is to remove these elements before translating. |
 | `--clearml-queue QUEUE` | ClearMl Queue to run on | Run remotely on ClearML queue.  Default: None - don't register with ClearML.  The queue 'local' will run it locally and register it with ClearML. |
 | `--debug` | Show debug information | Show information about the environment variables and arguments. |
+
+# Analyzing experiment metadata
+
+## alphabet_similarity
+
+Calculates alphabet similarity between text corpora in a multilingual data set.
+
+`usage: python -m silnlp.nmt.alphabet_similarity [-h] experiment`<br />
+
+Arguments:
+
+| Argument | Purpose | Description |
+| --- | --- | --- |
+| `experiment` | Experiment name | The name of the experiment subfolder where the configuration file will be generated.  The subfolder must be located in the `SIL_NLP_DATA_PATH > MT > experiments` folder. |
+
+## segment_length
+
+Display a histogram of segment lengths in tokens.
+
+`usage: python -m silnlp.nmt.segment_length [-h] experiment filename`<br />
+
+Arguments:
+
+| Argument | Purpose | Description |
+| --- | --- | --- |
+| `experiment` | Experiment name | The name of the experiment subfolder where the configuration file will be generated.  The subfolder must be located in the `SIL_NLP_DATA_PATH > MT > experiments` folder. |
+| `filename` | Tokenized file in experiment folder | Tokenized file in experiment folder. |
+
+## vocab_overlap
+
+Calculate the vocab overlap between two experiments.
+
+`usage: python -m silnlp.nmt.vocab_overlap [-h] exp1 exp2`<br />
+
+Arguments:
+
+| Argument | Purpose | Description |
+| --- | --- | --- |
+| `exp1` | Experiment 1 name | The name of the first experiment to compare.  The experiment name must correspond to a subfolder in the `SIL_NLP_DATA_PATH > MT > experiments` folder. |
+| `exp2` | Experiment 2 name | The name of the second experiment to compare.  The experiment name must correspond to a subfolder in the `SIL_NLP_DATA_PATH > MT > experiments` folder. |
 
 # Analyzing the results of an experiment
 
