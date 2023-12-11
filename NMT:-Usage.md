@@ -6,7 +6,7 @@ The tools described in this section are the tools that are most commonly used in
 
 The _experiment_ tool runs the _preprocess_, _train_, and _test_ tools in succession.
 
-`usage: python -m silnlp.nmt.experiment [-h] [--stats] [--mixed-precision] [--memory-growth]`<br />
+`usage: python -m silnlp.nmt.experiment [-h] [--stats] [--disable-mixed-precision] [--memory-growth]`<br />
 `                [--num-devices NUM_DEVICES] [--clearml-queue QUEUE] [--save-checkpoints]`<br />
 `                [--preprocess] [--train] [--test] [--score-by-book] [--mt-dir DIR] [--debug]`<br />
 `                experiment`<br />
@@ -17,7 +17,7 @@ Arguments:
 | --- | --- | --- |
 | `experiment` | Experiment name | The name of the experiment subfolder where the configuration file will be generated.  The subfolder must be located in the `SIL_NLP_DATA_PATH > MT > experiments` folder. |
 | `--stats` | Output corpus statistics | Using a statistical model, calculate an alignment score for the source and target texts.  Use of this option requires the _SIL.Machine_ library to be available. |
-| `--mixed-precision` | Enable mixed precision | Use mixed precision if your GPU supports it. It is considerably faster than full precision has lower memory requirements allowing you to train larger models. It has a negligible effect on the final model. [More...](https://docs.nvidia.com/deeplearning/performance/mixed-precision-training/index.html) |
+| `--disable-mixed-precision` | Disable mixed precision | Only use this option if your GPU doesn't support mixed precision. It is considerably faster than full precision and has lower memory requirements allowing you to train larger models. It has a negligible effect on the final model. [More...](https://docs.nvidia.com/deeplearning/performance/mixed-precision-training/index.html) |
 | `--memory-growth` | Enable memory growth | With this option GPU memory is allocated to the model training as required. Without this option all the available GPU memory will be reserved for training from the start. Use this option in order to simultaneously train multiple models on a single GPU. |
 | `--num-devices NUM_DEVICES` | Number of devices to train on |To train a single model on multiple GPUs use this option to set how many GPUs to use. Ensure that the environment variable CUDA_VISIBLE_DEVICES is also set so that multiple GPUs are visible. eg. if using `--num-devices 2` then `set CUDA_VISIBLE_DEVICES=0,1` |
 | `--clearml-queue QUEUE` | ClearMl Queue to run on | Run remotely on ClearML queue.  Default: None - don't register with ClearML.  The queue 'local' will run it locally and register it with ClearML. |
@@ -50,7 +50,7 @@ Arguments:
 
 The _train_ tool trains a neural model for one or more specified experiments.  The experiment's configuration file (_config.yml_) and the data files created by the _preprocess_ tool are used to control the training process.
 
-`usage: python -m silnlp.nmt.train [-h] [--mixed-precision] [--memory-growth]`<br />
+`usage: python -m silnlp.nmt.train [-h] [--diable-mixed-precision] [--memory-growth]`<br />
 `                [--num-devices NUM_DEVICES] [--eager-execution]`<br />
 `                experiments [experiments ...]`<br />
 
@@ -59,7 +59,7 @@ Arguments:
 | Argument | Purpose | Description |
 | --- | --- | --- |
 | `experiments` | Experiment names | The names of the experiments to train.  Each experiment name must correspond to a subfolder in the `SIL_NLP_DATA_PATH > MT > experiments` folder. |
-| `--mixed-precision` | Enable mixed precision | Use mixed precision if your GPU supports it. It is considerably faster than full precision has lower memory requirements allowing you to train larger models. It has a negligible effect on the final model. [More...](https://docs.nvidia.com/deeplearning/performance/mixed-precision-training/index.html) |
+| `--disable-mixed-precision` | Disable mixed precision | Only use this option if your GPU doesn't support mixed precision. It is considerably faster than full precision and has lower memory requirements allowing you to train larger models. It has a negligible effect on the final model. [More...](https://docs.nvidia.com/deeplearning/performance/mixed-precision-training/index.html) |
 | `--memory-growth` | Enable memory growth | With this option GPU memory is allocated to the model training as required. Without this option all the available GPU memory will be reserved for training from the start. Use this option in order to simultaneously train multiple models on a single GPU. |
 | `--num-devices NUM_DEVICES` | Number of devices to train on |To train a single model on multiple GPUs use this option to set how many GPUs to use. Ensure that the environment variable CUDA_VISIBLE_DEVICES is also set so that multiple GPUs are visible. eg. if using `--num-devices 2` then `set CUDA_VISIBLE_DEVICES=0,1` |
 | `--eager-execution` | Enable Tensorflow eager execution | [More...](https://www.tensorflow.org/guide/eager) |
