@@ -93,6 +93,36 @@ OT;MAT-ROM;-ACT4-28
 NT;-3JN
 ```
 
+### Using Multiple Sources
+There are several ways to use more than one source and target in your experiment data. If you want to use different sources to get data from different parts of a text, you can define mulitple corpus pairs. This is useful when a source has incomplete data, or when you want to use different sources for training vs evaluation and testing.
+```
+data:
+  corpus_pairs:
+  - type: train,val,test
+    src: src-bible1
+    trg: trg-bible
+    corpus_books: GEN,EXO
+    test_books: LEV
+  - type: train,val,test
+    src: src-bible2
+    trg: trg-bible
+    corpus_books: NUM,DEU
+    test_books: JOS
+```
+If you instead want to use multiple sources but want to select data from the same portion of the texts, you can define a mixed-source corpus pair. This will equally and randomly choose verses from each text without overlap.
+```
+data:
+  corpus_pairs:
+  - mapping: mixed_src
+    type: train,val,test
+    src:
+    - src-bible1
+    - src-bible2
+    trg: trg-bible
+    corpus_books: GEN,EXO
+    test_books: LEV
+```
+
 ## A complete list of the possible abbreviations for the books of the Bible recognized by the code.
 
 Abbreviations for Old Testament Books
