@@ -94,7 +94,7 @@ NT;-3JN
 ```
 
 ### Using Multiple Sources
-There are several ways to use more than one source and target in your experiment data. If you want to use different sources to get data from different parts of a text, you can define mulitple corpus pairs. This is useful when a source has incomplete data, or when you want to use different sources for training vs evaluation and testing.
+There are several ways to use more than one source in your experiment data. If you want to use different sources to get data from different parts of a text, you can define mulitple corpus pairs. This is useful when a source has incomplete data, or when you want to use different sources for training vs evaluation and testing.
 ```
 data:
   corpus_pairs:
