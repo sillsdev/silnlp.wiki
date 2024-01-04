@@ -122,6 +122,21 @@ data:
     corpus_books: GEN,EXO
     test_books: LEV
 ```
+Additionally, the `many_to_many` mapping allows you to map multiple sources to multiple targets.
+```
+data:
+  corpus_pairs:
+  - mapping: many_to_many
+    type: train,val,test
+    src:
+    - src-bible1
+    - src-bible2
+    trg:
+    - trg-bible1
+    - trg-bible2
+    corpus_books: GEN,EXO
+    test_books: LEV
+```
 
 ## A complete list of the possible abbreviations for the books of the Bible recognized by the code.
 
