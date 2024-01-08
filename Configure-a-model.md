@@ -10,11 +10,10 @@ eval:
 infer:
 model:
 params:
-score:
 train:
 ```
 
-It is not necessary to specify options for all of these sections for every training. Only those with parameters which differ from the default values need to be specified.
+It is not necessary to specify options for all of these sections for every training. Only those with parameters which differ from the default values need to be specified. See [Parameter Definitions](https://github.com/sillsdev/silnlp/wiki/Configure-a-model#parameter-definitions) for a full list of supported parameters and their definitions.
 
 A minimal config.yml file looks like this:
 ```
@@ -93,7 +92,7 @@ OT;MAT-ROM;-ACT4-28
 NT;-3JN
 ```
 
-### Using Multiple Sources
+## Using Multiple Sources
 There are several ways to use more than one source in your experiment data. If you want to use different sources to get data from different parts of a text, you can define mulitple corpus pairs. This is useful when a source has incomplete data, or when you want to use different sources for training vs evaluation and testing.
 ```
 data:
@@ -255,6 +254,100 @@ This facilitates the testing of the same selection of verses in different experi
 
 ## The Effective Config file.
 The effective config file is created as soon as the training begins. A good way to learn about all the default parameters is to compare a simple config file like this one to the effective config that it creates. Although there may be more than 100 parameters in the effective config file they all have default values. Typically we've found very few areas where we can get better results by changing a default value. They have been the subject of many experiments and are chosen by the OpenNMT project according to the results of the latest research.
+
+## Parameter Definitions
+Definitions of every configurable experiment parameter and their default values. Information about Hugging Face parameters can be found [here](https://huggingface.co/docs/transformers/main_classes/trainer). Selected HF parameters are defined below for convenience, and default values are only given if they are explicitly defined in silnlp.
+
+### Data
+- `add_new_lang_code=True`: Add any language codes in `language_codes` to the tokenizer if they do not already exist.
+- `aligner="fast_align"`: Aligner to use.
+- `corpus_pairs`:
+  - `augment=[]`: List of data augmentation methods and their arguments to apply to the data. See example below.
+    ```
+    augment:
+    - subword:
+      - encodings: 2
+    ```
+  - `corpus_books=[]`: Books to be included in the dataset. See [Selection of books or chapters for training on Scripture data](https://github.com/sillsdev/silnlp/wiki/Configure-a-model#selection-of-books-or-chapters-for-training-on-scripture-data).
+  - `disjoint_test=False`: Use the same test set across all corpus pairs to ensure no overlap between any train and test sets.
+  - `disjoint_val=False`: Use the same evaluation set across all corpus pairs to ensure no overlap between any train and evaluation sets.
+  - `lexical=False`: Whether data is made up of lexical items rather than sentences.
+  - `mapping="one_to_one"`: How to map sources to targets. Options are `one_to_one`, `mixed_src`, or `many_to_many`. See [Using Multiple Sources](https://github.com/sillsdev/silnlp/wiki/Configure-a-model#using-multiple-sources).
+  - `score_threshold=0.0`: If <1, it is the minimum alignment score sentence pairs must have to be included in the training data. If >=1, that number of training sentence pairs with the lowest alignment scores will be filtered out of the training data.
+  - `size=1.0`: Size of training split. If `size` is a float between 0 and 1, it will be interpreted as a ratio of the total size, otherwise if it is >1 or an integer, it will be interpreted as an absolute size.
+  - `src`: Required argument. List of sources.
+  - `src_noise=[]`: List of noise-adding methods and their arguments to apply to source sentences. See example below.
+    ```
+    src_noise:
+    - dropout: .1
+    - replacement: [.1, <blank>]
+    - permutation: 2
+    ```
+  - `tags=[]`: Tags to prefix to each source sentence.
+  - `test_books=[]`: Books to be included in the test set. See [Selection of books or chapters for training on Scripture data](https://github.com/sillsdev/silnlp/wiki/Configure-a-model#selection-of-books-or-chapters-for-training-on-scripture-data).
+  - `test_size=250`: Size of test split. If `test_size` is a float between 0 and 1, it will be interpreted as a ratio of the total size, otherwise if it is >1 or an integer, it will be interpreted as an absolute size.
+  - `trg`: Required argument. List of targets.
+  - `type="train,test,val"`: What the data in the corpus pair will be used for. Possible values are any combination of `train`, `test`, and `val`.
+  - `use_test_set_from=""`: Use the set of verses in the given experiment's test set for this experiment.
+  - `val_size=250`: Size of evaluation split. If `val_size` is a float between 0 and 1, it will be interpreted as a ratio of the total size, otherwise if it is >1 or an integer, it will be interpreted as an absolute size.
+- `lang_codes`: Mapping of ISO language codes to their NLLB equivalents for each language included in the data. See example below.
+  ```
+  lang_codes:
+    en: eng_Latn
+    npi: npi_Deva
+  ```
+- `mirror=False`: Add mirrored data to the dataset, where the source and target are flipped.
+- `seed=111`: Seed for random verse selection. See [A note about the seed parameter](https://github.com/sillsdev/silnlp/wiki/Configure-a-model#a-note-about-the-seed-parameter).
+- `share_vocab=False`: Use the same vocab file for the source and target languages.
+- `stats_max_size=100000`: Maximum number of sentence pairs allowed for a stats file to be generated.
+- `terms`:
+  - `categories="PN"`: Which categories of key terms to include.
+  - `dictionary=False`: Write dictionary with key terms.
+  - `include_glosses=True`: Include glosses of key terms.
+  - `train=True`: Train on key terms data.
+- `tokenize=True`: Tokenize data.
+
+### Eval
+HF Arguments: `eval_accumulation_steps`, `eval_delay`, `eval_steps=1000`, `evaluation_strategy="steps"`, `greater_is_better`, `include_inputs_for_metrics`, `load_best_model_at_end=True`, `metric_for_best_model="bleu"`, `per_device_eval_batch_size=16`, `predict_with_generate=True`
+- `eval_steps=1000`: Number of update steps between two evaluations if evaluation_strategy="steps". Should be an integer or a float in range [0,1). If smaller than 1, will be interpreted as ratio of total training steps.
+
+Other Arguments:
+- `detokenize=True`: Detokenize verses before computing metrics during evaluation/testing.
+- `early_stopping`:
+  - `min_improvement=0.2`: How much the `metric_for_best_model` metric must improve for training to continue.
+  - `steps=4`: The amount of times in a row that an evaluation can improve by less than `min_improvement` before training is stopped.
+- `multi_ref_eval=False`: Evaluate outputs against multiple targets.
+
+### Infer
+- `infer_batch_size=16`: Batch size for inference.
+- `num_beams=2`: Number of beams for beam search during translation.
+
+### Model
+`model`: Required argument. Name of base model to be used. Defined at the top level of the config, i.e. at the same level as `data`, `eval`, etc..
+
+### Params
+HF Arguments: `adafactor`, `adam_beta1`, `adam_beta2`, `adam_epsilon`, `full_determinism`, `generation_max_length`, `generation_num_beams`, `label_smoothing_factor=0.2`, `learning_rate`, `lr_scheduler_type`, `max_grad_norm`, `optim="adamw_torch"`, `warmup_ratio`, `warmup_steps=4000`, `weight_decay`
+
+Other Arguments:
+- `activation_dropout=0.0`: Dropout rate for activation layers.
+- `attention_dropout=0.1`: Dropout rate for attention layers.
+- `dropout=0.1`: Dropout rate for all other layers.
+
+### Train
+HF Arguments: `gradient_accumulation_steps=4`, `gradient_checkpointing=True`, `group_by_length=True`, `log_level="info"`, `logging_dir`, `logging_first_step`, `logging_nan_inf_filter`, `logging_steps`, `logging_strategy`, `max_steps=100000`, `num_train_epochs`, `output_dir=str(exp_dir / "run")`, `per_device_train_batch_size=16`, `save_on_each_node`, `save_steps=1000`, `save_strategy="steps"`, `save_total_limit=2`
+- `gradient_accumulation_steps=4`: Number of updates steps to accumulate the gradients for before performing a backward/update pass.
+- `gradient_checkpointing=True`: Use gradient checkpointing to save memory at the expense of slower backward pass.
+- `logging_steps=500`: Number of update steps between two logs if `logging_strategy="steps"`. Should be an integer or a float in range [0,1). If smaller than 1, will be interpreted as ratio of total training steps.
+- `max_steps=100000`: The total number of training steps to perform. For a finite dataset, training is reiterated through the dataset (if all data is exhausted) until max_steps is reached. Overrides num_train_epochs. Set to -1 to instead use num_train_epochs.
+- `num_train_epochs=3.0`: Total number of training epochs to perform (if not an integer, will perform the decimal part percents of the last epoch before stopping training).
+- `per_device_train_batch_size=16`: The batch size per GPU core/CPU for training.
+- `save_steps=1000`: Number of updates steps before two checkpoint saves if save_strategy="steps". Should be an integer or a float in range [0,1). If smaller than 1, will be interpreted as ratio of total training steps.
+
+Other Arguments:
+- `delete_checkpoint_optimizer_state=True`: Delete optimizer state from every saved checkpoint after training.
+- `delete_checkpoint_tokenizer=True`: Delete tokenizer from every saved checkpoint after training.
+- `max_source_length=200`: Maximum length of a source segment. Segments longer than this value are truncated.
+- `max_target_length=200`: Maximum length of a target segment. Segments longer than this value are truncated.
 
 ## Helpful Paramaters for Development
 The following are some parameters that can be useful to change when running experiments for the purpose of testing during development. This is mostly to reduce training time while still making sure each part of the process is run.
