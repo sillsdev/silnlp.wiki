@@ -346,8 +346,15 @@ HF Arguments: `gradient_accumulation_steps=4`, `gradient_checkpointing=True`, `g
 Other Arguments:
 - `delete_checkpoint_optimizer_state=True`: Delete optimizer state from every saved checkpoint after training.
 - `delete_checkpoint_tokenizer=True`: Delete tokenizer from every saved checkpoint after training.
+- `lora_config`: Optional configuration for LoRA. See [Common LoRA Parameters in PEFT](https://huggingface.co/docs/peft/main/en/conceptual_guides/lora#common-lora-parameters-in-peft).
+  - `alpha=32`: Value for `lora_alpha`. "The alpha parameter for Lora scaling."
+  - `dropout=0.1`: Value for `lora_dropout`. "The dropout probability for Lora layers."
+  - `modules_to_save`: "List of modules apart from LoRA layers to be set as trainable and saved in the final checkpoint." Default value depends on the model being trained, but it normally only includes "embed_tokens".
+  - `r=4`: "Lora attention dimension."
+  - `target_modules`: "The names of the modules to apply Lora to." Default value depends on the model being trained, but it normally includes all linear layers.
 - `max_source_length=200`: Maximum length of a source segment. Segments longer than this value are truncated.
 - `max_target_length=200`: Maximum length of a target segment. Segments longer than this value are truncated.
+- `use_lora=False`: Train model using LoRA through the `peft` library. See [here](https://huggingface.co/docs/peft/main/en/conceptual_guides/lora) for more information.
 
 ## Helpful Paramaters for Development
 The following are some parameters that can be useful to change when running experiments for the purpose of testing during development. This is mostly to reduce training time while still making sure each part of the process is run.
