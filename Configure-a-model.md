@@ -382,3 +382,16 @@ train:
   save_steps
 ```
 * `save_steps` determines how often a model checkpoint is saved during training. For example, if you wanted to quickly get a model to inference with, you could set both `max_steps` and `save_steps` to 100.
+
+
+# How to configure translation requests for a model.
+Using the `--translate` option when running an experiment allows drafts to be created immediately following the training of a model. The configuration for each transalation request must be specified in `translate_config.yml` in the experiment folder. The behavior of this process is identical to using the `translate.py` script, and so the possible arguments for a configuration match the command line options of the script (With the exception of the `memory_growth`, `eager_execution`, `clearml_queue`, and `debug` options). The format of `translate_config.yml` is a list of dictionaries, where each dictionary represents a translation request. See example below, as well as the [`translate.py` usage documentation](https://github.com/sillsdev/silnlp/wiki/NMT:-Usage#translate) for descriptions of the arguments.
+
+```
+translate:
+- books: 1JN
+- src_project: NASB
+  trg_project: NNRV
+  books: 1JN1-2;2JN
+```
+- In this example, the first request will translate 1 John from the experiment's source project to the target language. The second request will translate the specified chapters in the NASB to the target language, filling in incomplete books with text from the NNRV.
