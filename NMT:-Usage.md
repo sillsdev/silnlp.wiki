@@ -8,7 +8,7 @@ The _experiment_ tool runs the _preprocess_, _train_, and _test_ tools in succes
 
 `usage: python -m silnlp.nmt.experiment [-h] [--stats] [--disable-mixed-precision] [--memory-growth]`<br />
 `                [--num-devices NUM_DEVICES] [--clearml-queue QUEUE] [--save-checkpoints]`<br />
-`                [--preprocess] [--train] [--test] [--score-by-book] [--mt-dir DIR] [--debug]`<br />
+`                [--preprocess] [--train] [--test] [--translate] [--score-by-book] [--mt-dir DIR] [--debug]`<br />
 `                experiment`<br />
 
 Arguments:
@@ -25,6 +25,7 @@ Arguments:
 | `--preprocess` | Run the preprocess step | Run the preprocess step. |
 | `--train` | Run the train step | Run the train step. |
 | `--test` | Run the test step | Run the test step. |
+| `--translate` | Create drafts | See [here](https://github.com/sillsdev/silnlp/wiki/Configure-a-model#how-to-configure-translation-requests-for-a-model) for more details. |
 | `--by-book` | Score individual books | In addition to providing an overall score for all the books in the test set, provide individual scores for each book in the test set. |
 | `--mt-dir` | The machine translation directory | Use an alternative machine translation directory for the location of the experiment. |
 | `--debug` | Show debug information | Show information about the environment variables and arguments. |
