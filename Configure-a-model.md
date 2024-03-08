@@ -269,8 +269,8 @@ Definitions of every configurable experiment parameter and their default values.
       - encodings: 2
     ```
   - `corpus_books=[]`: Books to be included in the dataset. See [Selection of books or chapters for training on Scripture data](https://github.com/sillsdev/silnlp/wiki/Configure-a-model#selection-of-books-or-chapters-for-training-on-scripture-data).
-  - `disjoint_test=True`: Use the same test set across all corpus pairs to ensure no overlap between any train and test sets.
-  - `disjoint_val=True`: Use the same evaluation set across all corpus pairs to ensure no overlap between any train and evaluation sets.
+  - `disjoint_test=True`: Use the same test set across all source-target pairs in the corpus pair to ensure no overlap between any train and test sets.
+  - `disjoint_val=True`: Use the same evaluation set across all source-target pairs in the corpus pair to ensure no overlap between any train and evaluation sets.
   - `lexical=False`: Whether data is made up of lexical items rather than sentences.
   - `mapping="one_to_one"`: How to map sources to targets. Options are `one_to_one`, `mixed_src`, or `many_to_many`. See [Using Multiple Sources](https://github.com/sillsdev/silnlp/wiki/Configure-a-model#using-multiple-sources).
   - `score_threshold=0.0`: If <1, it is the minimum alignment score sentence pairs must have to be included in the training data. If >=1, that number of training sentence pairs with the lowest alignment scores will be filtered out of the training data.
