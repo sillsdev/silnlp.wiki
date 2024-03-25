@@ -9,6 +9,7 @@ The _experiment_ tool runs the _preprocess_, _train_, and _test_ tools in succes
 `usage: python -m silnlp.nmt.experiment [-h] [--stats] [--disable-mixed-precision] [--memory-growth]`<br />
 `                [--num-devices NUM_DEVICES] [--clearml-queue QUEUE] [--save-checkpoints]`<br />
 `                [--preprocess] [--train] [--test] [--translate] [--score-by-book] [--mt-dir DIR] [--debug]`<br />
+`                [--commit ID] [--scorers [scorer [scorer ...]]]`<br />
 `                experiment`<br />
 
 Arguments:
@@ -17,18 +18,21 @@ Arguments:
 | --- | --- | --- |
 | `experiment` | Experiment name | The name of the experiment subfolder where the configuration file will be generated.  The subfolder must be located in the `SIL_NLP_DATA_PATH > MT > experiments` folder. |
 | `--stats` | Output corpus statistics | Using a statistical model, calculate an alignment score for the source and target texts.  Use of this option requires the _SIL.Machine_ library to be available. |
+| `--force-align` | Force recalculation of all alignment scores | Only relevant when using the --stats option. |
 | `--disable-mixed-precision` | Disable mixed precision | Only use this option if your GPU doesn't support mixed precision. It is considerably faster than full precision and has lower memory requirements allowing you to train larger models. It has a negligible effect on the final model. [More...](https://docs.nvidia.com/deeplearning/performance/mixed-precision-training/index.html) |
 | `--memory-growth` | Enable memory growth | With this option GPU memory is allocated to the model training as required. Without this option all the available GPU memory will be reserved for training from the start. Use this option in order to simultaneously train multiple models on a single GPU. |
-| `--num-devices NUM_DEVICES` | Number of devices to train on |To train a single model on multiple GPUs use this option to set how many GPUs to use. Ensure that the environment variable CUDA_VISIBLE_DEVICES is also set so that multiple GPUs are visible. eg. if using `--num-devices 2` then `set CUDA_VISIBLE_DEVICES=0,1` |
-| `--clearml-queue QUEUE` | ClearMl Queue to run on | Run remotely on ClearML queue.  Default: None - don't register with ClearML.  The queue 'local' will run it locally and register it with ClearML. |
+| `--num-devices NUM_DEVICES` | Number of devices to train on | To train a single model on multiple GPUs use this option to set how many GPUs to use. Ensure that the environment variable CUDA_VISIBLE_DEVICES is also set so that multiple GPUs are visible. eg. if using `--num-devices 2` then `set CUDA_VISIBLE_DEVICES=0,1` |
+| `--clearml-queue QUEUE` | ClearML queue | Run remotely on ClearML queue.  Default: None - don't register with ClearML.  The queue 'local' will run it locally and register it with ClearML. |
 | `--save-checkpoints` | Save checkpoints to s3 bucket | Save checkpoints to s3 bucket. |
 | `--preprocess` | Run the preprocess step | Run the preprocess step. |
 | `--train` | Run the train step | Run the train step. |
 | `--test` | Run the test step | Run the test step. |
 | `--translate` | Create drafts | See [here](https://github.com/sillsdev/silnlp/wiki/Configure-a-model#how-to-configure-translation-requests-for-a-model) for more details. |
 | `--by-book` | Score individual books | In addition to providing an overall score for all the books in the test set, provide individual scores for each book in the test set. |
-| `--mt-dir` | The machine translation directory | Use an alternative machine translation directory for the location of the experiment. |
+| `--mt-dir DIR` | The machine translation directory | Use an alternative machine translation directory for the location of the experiment. |
 | `--debug` | Show debug information | Show information about the environment variables and arguments. |
+| `--commit ID` | Commit ID | The silnlp git commit id with which to run a remote job. |
+| `--scorers [scorer [scorer ...]]` | Set scorers | Specifies the list of scorers to be used on the predictions. Default is ['bleu', 'sentencebleu', 'chrf3', 'chrf3++', 'wer', 'ter', 'spbleu']. Additional options are 'chrf+' and 'meteor'. |
 
 ## preprocess
 
@@ -38,7 +42,7 @@ The _preprocess_ tool prepares the various data files needed to train a model.  
 * writing the train/validate/test data sets to files in the _<experiment>_ subfolder;
 * adapting the parent model (if one is specified) to be used by this experiment.
 
-`usage: python -m silnlp.nmt.preprocess [-h] [--stats] experiment`<br />
+`usage: python -m silnlp.nmt.preprocess [-h] [--stats] [--force-align] experiment`<br />
 
 Arguments:
 
@@ -46,6 +50,7 @@ Arguments:
 | --- | --- | --- |
 | `experiment` | Experiment name | The name of the experiment subfolder where the configuration file will be generated.  The subfolder must be located in the `SIL_NLP_DATA_PATH > MT > experiments` folder. |
 | `--stats` | Output corpus statistics | Using a statistical model, calculate an alignment score for the source and target texts.  Use of this option requires the _SIL.Machine_ library to be available. |
+| `--force-align` | Force recalculation of all alignment scores | Only relevant when using the --stats option. |
 
 ## train
 
@@ -62,7 +67,7 @@ Arguments:
 | `experiments` | Experiment names | The names of the experiments to train.  Each experiment name must correspond to a subfolder in the `SIL_NLP_DATA_PATH > MT > experiments` folder. |
 | `--disable-mixed-precision` | Disable mixed precision | Only use this option if your GPU doesn't support mixed precision. It is considerably faster than full precision and has lower memory requirements allowing you to train larger models. It has a negligible effect on the final model. [More...](https://docs.nvidia.com/deeplearning/performance/mixed-precision-training/index.html) |
 | `--memory-growth` | Enable memory growth | With this option GPU memory is allocated to the model training as required. Without this option all the available GPU memory will be reserved for training from the start. Use this option in order to simultaneously train multiple models on a single GPU. |
-| `--num-devices NUM_DEVICES` | Number of devices to train on |To train a single model on multiple GPUs use this option to set how many GPUs to use. Ensure that the environment variable CUDA_VISIBLE_DEVICES is also set so that multiple GPUs are visible. eg. if using `--num-devices 2` then `set CUDA_VISIBLE_DEVICES=0,1` |
+| `--num-devices NUM_DEVICES` | Number of devices to train on | To train a single model on multiple GPUs use this option to set how many GPUs to use. Ensure that the environment variable CUDA_VISIBLE_DEVICES is also set so that multiple GPUs are visible. eg. if using `--num-devices 2` then `set CUDA_VISIBLE_DEVICES=0,1` |
 | `--eager-execution` | Enable Tensorflow eager execution | [More...](https://www.tensorflow.org/guide/eager) |
 
 ## test
@@ -87,7 +92,7 @@ Arguments:
 | `--avg` | Test the averaged checkpoint | Use the averaged training checkpoint to generate target language predictions.  The averaged checkpoint must be available in the 'run > avg' subfolder of the specified experiment. An averaged checkpoint can be automatically generated during training using the `train: average_last_checkpoints: _<n>_` option, or it can be manually generated after training by using the _average_checkpoints_ tool. |
 | `--ref-projects [project [project ...]]` | Reference projects | The generated target language predictions are typically scored using the target language test set as the reference.  If multiple reference projects were configured, this option can be used to specify which of these reference projects should be considered when scoring the predictions. |
 | `--force-infer` | Force inferencing | If the _test_ tool has already been used to generate and score predictions for an experiment's checkpoint, it will only score the predictions when it is run again on that same checkpoint.  This option can be used to force the tool to re-generate the target language predictions. |
-| `--scorers [scorer [scorer ...]]` | List of scorers | Specifies the list of scorers to be used on the predictions.  Options are 'bleu' (default), 'chrf3', 'meteor', 'ter', and 'wer'. |
+| `--scorers [scorer [scorer ...]]` | Set scorers | Specifies the list of scorers to be used on the predictions.  Options are 'bleu' (default), 'sentencebleu', 'chrf3', 'chrf3+', 'chrf3++', 'meteor', 'ter', 'wer', and 'spbleu'. |
 | `--books BOOKS` | Books to score | Specifies one or more books/chapters to be scored.  When this option is used, the _test_ tool will generate predictions for the entire target language test set, but provide a score only for the specified book(s)/chapter(s).  Book must be specified using the 3 character abbreviations from the [USFM 3.0 standard](https://ubsicap.github.io/usfm/identification/books.html) (e.g., "GEN" for Genesis) and follow the syntax found [here](https://github.com/sillsdev/silnlp/wiki/Configure-a-model#alternative-syntax-for-corpus_books-and-test_books-to-use-chapter-specification-book-ranges-and-subtraction).|
 | `--by-book` | Score individual books | In addition to providing an overall score for all the books in the test set, provide individual scores for each book in the test set.  If this option is used in combination with the `--books` option, individual scores are provided for each of the specified books. |
 | `--eager-execution` | Enable Tensorflow eager execution | [More...](https://www.tensorflow.org/guide/eager) |
@@ -107,8 +112,8 @@ The command line arguments for each of these scenarios are described below.
 `                    [--trg-prefix TRG_PREFIX] [--start-seq START_SEQ]`<br />
 `                    [--end-seq END_SEQ] [--src-project SRC_PROJECT] [--trg-project TRG_PROJECT]`<br />
 `                    [--books BOOKS] [--src-iso LANG] [--trg-iso LANG]`<br />
-`                    [--include-inline-elements] [--eager-execution]`<br />
-`                    [--clearml-queue QUEUE] [--debug]`<br />
+`                    [--include-inline-elements] [--stylesheet-field-update ACTION] [--eager-execution]`<br />
+`                    [--clearml-queue QUEUE] [--debug] [--commit ID]`<br />
 `                    experiment`<br />
 
 
@@ -128,8 +133,9 @@ Arguments:
 | `--trg TRG` | Target file | Name of the text file where the translated sentences will be written (one per line). |
 | `--src-iso LANG` | Source language ISO code | The ISO code for the source language. |
 | `--trg-iso LANG` | Target language ISO code | The ISO code for the target language. |
-| `--clearml-queue QUEUE` | ClearMl Queue to run on | Run remotely on ClearML queue.  Default: None - don't register with ClearML.  The queue 'local' will run it locally and register it with ClearML. |
+| `--clearml-queue QUEUE` | ClearML queue | Run remotely on ClearML queue.  Default: None - don't register with ClearML.  The queue 'local' will run it locally and register it with ClearML. |
 | `--debug` | Show debug information | Show information about the environment variables and arguments. |
+| `--commit ID` | Commit ID | The silnlp git commit id with which to run a remote job. |
 
 ### Sequence of Text Files
 
@@ -145,12 +151,13 @@ Arguments:
 | `--checkpoint CHECKPOINT` | Test specified checkpoint | Use the specified checkpoint to generate target language predictions from the test set.  A particular checkpoint number can specified (e.g., '--checkpoint 6000'), or logical checkpoint can be specified ('best', 'last', or 'avg').  The requested checkpoint must be available in the `run` subfolder of the specified experiment. |
 | `--src-prefix SRC_PREFIX` | Source file prefix (e.g., de-news2019-) | The file name prefix for the source files.  The _translate_ tool looks for the sequence of source files in the current working directory. |
 | `--trg-prefix TRG_PREFIX` | Target file prefix (e.g., en-news2019-) | The file name prefix for the target files.  The _translate_ tool will write the translated text to a series of files with this specified file name prefix; the translated files will be written to the current working directory. |
-| `--start-seq START_SEQ` | Starting file sequence # | The first source language file to translate (e.g., '--start-seq 0').  The source files must use a 4 digit, zero-padded numbering sequence ('en-news2019-0000.txt', 'en-news2019-0001.txt', etc). |
-| `--end-seq START_SEQ` | Ending file sequence # | The final source language file sequence number to translate. |
+| `--start-seq START_SEQ` | Starting file sequence number | The first source language file to translate (e.g., '--start-seq 0').  The source files must use a 4 digit, zero-padded numbering sequence ('en-news2019-0000.txt', 'en-news2019-0001.txt', etc). |
+| `--end-seq START_SEQ` | Ending file sequence number | The final source language file sequence number to translate. |
 | `--src-iso LANG` | Source language ISO code | The ISO code for the source language. |
 | `--trg-iso LANG` | Target language ISO code | The ISO code for the target language. |
-| `--clearml-queue QUEUE` | ClearMl Queue to run on | Run remotely on ClearML queue.  Default: None - don't register with ClearML.  The queue 'local' will run it locally and register it with ClearML. |
+| `--clearml-queue QUEUE` | ClearML queue | Run remotely on ClearML queue.  Default: None - don't register with ClearML.  The queue 'local' will run it locally and register it with ClearML. |
 | `--debug` | Show debug information | Show information about the environment variables and arguments. |
+| `--commit ID` | Commit ID | The silnlp git commit id with which to run a remote job. |
 
 ### Paratext book (USFM file)
 
@@ -169,8 +176,10 @@ Arguments:
 | `--books BOOKS` | The books to translate | A list of the books/chapters in the source Paratext project to be translated. Book identifiers should follow the [USFM 3.0 standard](https://ubsicap.github.io/usfm/identification/books.html) and the selections should follow the syntax found [here](https://github.com/sillsdev/silnlp/wiki/Configure-a-model#alternative-syntax-for-corpus_books-and-test_books-to-use-chapter-specification-book-ranges-and-subtraction). If multiple selections are being made, put the selections in quotes so that the semicolons are not misinterpreted. |
 | `--trg-iso LANG` | Target language ISO code | The ISO code for the target language. |
 | `--include-inline-elements` | Keep inline elements in USFM files | Keeps inline USFM elements such as footnotes and cross references. Default behavior is to remove these elements before translating. |
-| `--clearml-queue QUEUE` | ClearMl Queue to run on | Run remotely on ClearML queue.  Default: None - don't register with ClearML.  The queue 'local' will run it locally and register it with ClearML. |
+| `--stylesheet-field-update ACTION` | Handle USFM style conflicts | What to do with the OccursUnder and TextProperties fields of a project's custom stylesheet. Possible values are 'replace', 'merge' (default), and 'ignore'. |
+| `--clearml-queue QUEUE` | ClearML queue | Run remotely on ClearML queue.  Default: None - don't register with ClearML.  The queue 'local' will run it locally and register it with ClearML. |
 | `--debug` | Show debug information | Show information about the environment variables and arguments. |
+| `--commit ID` | Commit ID | The silnlp git commit id with which to run a remote job. |
 
 # Analyzing experiment metadata
 
@@ -257,4 +266,4 @@ Arguments:
 | `--analyze-digits` | Perform digits analysis | Perform digits analysis. |
 | `--preserve-case` | Score predictions with case preserved | Preserve case when calculating the sentence-level BLEU score for the source/target sentence pairs.  By default, the tool will lower case the source and target.  Note that this behavior is secondary to the source / target case settings specified in the _config.yml_ file; if those settings specified lower casing, then this argument has no effect. |
 | `--tokenize TOKENIZE` | Sacrebleu tokenizer (none,13a,intl,zh,ja-mecab,char) | Specifies the Sacrebleu tokenizer that will be used to calculate the sentence-level BLEU score for each source/target sentence pair.  (Default: 13a) |
-| `--scorers [scorer [scorer ...]]` | List of scorers | Specifies the list of scorers to be used on the predictions.  Options are 'bleu' (default), 'chrf3', 'meteor', 'ter', and 'wer'. |
+| `--scorers [scorer [scorer ...]]` | List of scorers | Specifies the list of scorers to be used on the predictions.  Options are 'bleu' (default), 'sentencebleu', 'chrf3', 'chrf3+', 'chrf3++', 'meteor', 'ter', 'wer', and 'spbleu'. |
