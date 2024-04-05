@@ -359,7 +359,7 @@ Other Arguments:
 - `lora_config`: Optional configuration for LoRA. See [Common LoRA Parameters in PEFT](https://huggingface.co/docs/peft/main/en/conceptual_guides/lora#common-lora-parameters-in-peft).
   - `alpha=32`: Value for `lora_alpha`. "The alpha parameter for Lora scaling."
   - `dropout=0.1`: Value for `lora_dropout`. "The dropout probability for Lora layers."
-  - `modules_to_save`: "List of modules apart from LoRA layers to be set as trainable and saved in the final checkpoint." Default value depends on the model being trained, but it normally only includes "embed_tokens".
+  - `modules_to_save`: "List of modules apart from LoRA layers to be set as trainable and saved in the final checkpoint." Default value depends on the model being trained, but it normally includes "embed_tokens" and "lm_head".
   - `r=4`: "Lora attention dimension."
   - `target_modules`: "The names of the modules to apply Lora to." Default value depends on the model being trained, but it normally includes all linear layers.
 - `max_source_length=200`: Maximum length of a source segment. Segments longer than this value are truncated.
