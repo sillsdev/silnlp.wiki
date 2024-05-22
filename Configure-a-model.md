@@ -25,13 +25,13 @@ data:
   share_vocab: false
   src_vocab_size: 24000
   trg_vocab_size: 32000
+model: facebook/nllb-200-distilled-600M
 ```
 This minimal config file provides these instructions to the system.
 Train a model to translate between src and trg languages. Split the texts into three parts one for training, one for validation and one for test. Use the default sizes for the validation and test sets and all the remaining data for the training. Create a separate vocab file for the source and target languages. Instruct sentencepiece to create a source vocab of 24000 tokens and to create a target vocab of 32000 tokens.
 Use the defaults for all the other settings including the default model architecture and default early stopping conditions.
 
-More information about how to configure training can be found in the [OpenNMT-tf documentation](https://opennmt.net/OpenNMT-tf/configuration.html)
-Another way to learn how to configure training is by examining an effective config file. 
+Another way to learn how to configure training is by examining the effective config file that is produced when an experiment is run. 
 
 ## Selection of books or chapters for training on Scripture data.
 The parallel text available for low resource languages are translations of Scripture that are aligned by verse reference. 
