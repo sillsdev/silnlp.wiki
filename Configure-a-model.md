@@ -233,7 +233,6 @@ test.src.txt
 test.src.detok.txt
 test.trg.detok.txt
 test.vref.txt
-
 ```
 The seed in the config file is used in the selection of verses for each of the training splits, and this behavior is enabled by default for consistent experimentation.
 
