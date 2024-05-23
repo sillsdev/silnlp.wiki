@@ -216,41 +216,26 @@ eval:
 ```
 
 ## Preprocessing.
-The configuration file will be read by the preprocessing and the training part of the silnlp pipeline. During preprocessing the source and target files will be read, or an error presented if any of them can't be found. The `SIL_NLP_DATA_PATH` environment variable must be set to point to the root folder, and the source and target files must be in one of these two subfolders:
-```
-$SIL_NLP_DATA_PATH/MT/corpora
-$SIL_NLP_DATA_PATH/MT/scripture
-```
-See this page for details about the required [folder structure](https://github.com/sillsdev/silnlp/wiki/Folder-structure-and-file-naming-conventions).
-Once the files have been read SentencePiece will be run to tokenize the source and target data. If it is unable to create a vocabulary for either of those of the size specified it will raise a [Vocabulary size too high](https://github.com/sillsdev/silnlp/wiki/Vocabulary-size-too-high) error.
-Once SentencePiece has created the vocabularies (i.e. list of tokens) to be used they will be saved in files with these names:
-```
-src-onmt.vocab
-src-sp.model
-src-sp.vocab
-trg-onmt.vocab
-trg-sp.model
-trg-sp.vocab
-```
-Then files required for training and validation will be tokenized using those SentencePiece models and the files written to the experiment folder. These are named:
+
+The files required for training, validation, and testing will be tokenized using the tokenizer of the specified model and the outputs will be written to the experiment folder. These are named:
 ```
 train.src.txt
+train.src.detok.txt
 train.trg.txt
-val.src.txt
-val.trg.txt
-```
-For the test set different files are written because the detokenized version of the target file is required for calculating scores.
-```
-test.src.txt
-test.trg.detok.txt
-```
-It is the seed that is used to allocate the specified number of verses or lines to each of the Validation and Test set files. The remainder will be placed in the Training set. For Scripture files the verse references used for each set are stored in these files:
-```
+train.trg.detok.txt
 train.vref.txt
+val.src.txt
+val.src.detok.txt
+val.trg.txt
+val.trg.detok.txt
 val.vref.txt
+test.src.txt
+test.src.detok.txt
+test.trg.detok.txt
 test.vref.txt
+
 ```
-This facilitates the testing of the same selection of verses in different experiments producing test results that are not affected by the random selection of test verses. In that way we can be sure that differences in test results not due to the differences in the choice of verses for the test set.
+The seed in the config file is used in the selection of verses for each of the training splits, and this behavior is enabled by default for consistent experimentation.
 
 ## The Effective Config file.
 The effective config file is created as soon as the training begins. A good way to learn about all the default parameters is to compare a simple config file like this one to the effective config that it creates. Although there may be more than 100 parameters in the effective config file they all have default values. Typically we've found very few areas where we can get better results by changing a default value. They have been the subject of many experiments and are chosen by the OpenNMT project according to the results of the latest research.
