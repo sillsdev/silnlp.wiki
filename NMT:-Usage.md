@@ -4,9 +4,9 @@ The tools described in this section are the tools that are most commonly used in
 
 ## experiment
 
-The _experiment_ tool runs the _preprocess_, _train_, and _test_ tools in succession.
+The _experiment_ tool runs the _preprocess_, _train_, and _test_ tools in succession if none of the individual parts are specified.
 
-`usage: python -m silnlp.nmt.experiment [-h] [--stats] [--disable-mixed-precision] [--memory-growth]`<br />
+`usage: python -m silnlp.nmt.experiment [-h] [--stats] [--force-align] [--disable-mixed-precision] [--memory-growth]`<br />
 `                [--num-devices NUM_DEVICES] [--clearml-queue QUEUE] [--save-checkpoints]`<br />
 `                [--preprocess] [--train] [--test] [--translate] [--score-by-book] [--mt-dir DIR] [--debug]`<br />
 `                [--commit ID] [--scorers [scorer [scorer ...]]]`<br />
@@ -28,7 +28,7 @@ Arguments:
 | `--train` | Run the train step | Run the train step. |
 | `--test` | Run the test step | Run the test step. |
 | `--translate` | Create drafts | See [here](https://github.com/sillsdev/silnlp/wiki/Configure-a-model#how-to-configure-translation-requests-for-a-model) for more details. |
-| `--by-book` | Score individual books | In addition to providing an overall score for all the books in the test set, provide individual scores for each book in the test set. |
+| `--score-by-book` | Score individual books | In addition to providing an overall score for all the books in the test set, provide individual scores for each book in the test set. |
 | `--mt-dir DIR` | The machine translation directory | Use an alternative machine translation directory for the location of the experiment. |
 | `--debug` | Show debug information | Show information about the environment variables and arguments. |
 | `--commit ID` | Commit ID | The silnlp git commit id with which to run a remote job. |
@@ -37,10 +37,10 @@ Arguments:
 ## preprocess
 
 The _preprocess_ tool prepares the various data files needed to train a model.  Preprocessing steps include:
-* creating SentencePiece vocabulary models from the experiment's source and target files;
 * splitting the source and target files into the training, validation, and test data sets;
 * writing the train/validate/test data sets to files in the _<experiment>_ subfolder;
-* adapting the parent model (if one is specified) to be used by this experiment.
+* adapting the tokenizer of the parent model to be used by this experiment.
+* generating tokenization statistics about the data
 
 `usage: python -m silnlp.nmt.preprocess [-h] [--stats] [--force-align] experiment`<br />
 
@@ -72,7 +72,7 @@ Arguments:
 
 ## test
 
-The _test_ tool trains a neural model for one or more specified experiments.  The experiment's configuration file (_config.yml_) and the data files created by the _preprocess_ tool are used to control the training process.
+The _test_ tool tests the neural model for an experiment. If no trained model exists in the experiment folder, the base model will be used.
 
 `usage: python -m silnlp.nmt.test [-h] [--memory-growth] [--checkpoint CHECKPOINT]`<br />
 `               [--last] [--best] [--avg] [--ref-projects [project [project ...]]]`<br />
@@ -108,9 +108,9 @@ The _translate_ tool uses a trained neural model to translate text to a new lang
 The command line arguments for each of these scenarios are described below.
 
 `usage: python -m silnlp.nmt.translate [-h] [--memory-growth] [--checkpoint CHECKPOINT]`<br />
-`                    [--src SRC] [--trg TRG] [--src-prefix SRC_PREFIX]`<br />
-`                    [--trg-prefix TRG_PREFIX] [--start-seq START_SEQ]`<br />
-`                    [--end-seq END_SEQ] [--src-project SRC_PROJECT] [--trg-project TRG_PROJECT]`<br />
+`                    [--src SRC] [--trg TRG]`<br />
+`                    [--src-prefix SRC_PREFIX] [--trg-prefix TRG_PREFIX] [--start-seq START_SEQ] [--end-seq END_SEQ]`<br />
+`                    [--src-project SRC_PROJECT] [--trg-project TRG_PROJECT]`<br />
 `                    [--books BOOKS] [--src-iso LANG] [--trg-iso LANG]`<br />
 `                    [--include-inline-elements] [--stylesheet-field-update ACTION] [--eager-execution]`<br />
 `                    [--clearml-queue QUEUE] [--debug] [--commit ID]`<br />
@@ -244,7 +244,7 @@ Arguments:
 
 ## diff_predictions
 
-The _diff_predictions_ tool can be used to compare the test set predictions between two experiments.  The tool generates a spreadsheet (_diff_predictions.xlsx_) with multiple comparison tabs (experiment1 (best) vs experiment2 (best), experiment1 (best) vs experiment2 (last), etc).  The comparison includes the test set source text, the target language reference text, both predictions, and the sentence-level BLEU scores for both predictions.  Optionally, the tool can mark-up each prediction to identify the differences between the reference text and the prediction.  The source text can also be marked up to highlight test set words that are not found in the training set.  Optionally, the training set source / target sentence pairs can be included in the output spreadsheet on a separate tab.
+The _diff_predictions_ tool can be used to compare the test set predictions to the reference sentences for an experiment.  The tool generates a spreadsheet (_diff_predictions.xlsx_) with multiple comparison tabs.  The comparison includes the test set source text, the target language reference text, the predictions, and the sentence-level BLEU scores for the predictions.  Optionally, the tool can mark-up each prediction to identify the differences between the reference text and the prediction.  The source text can also be marked up to highlight test set words that are not found in the training set.  Optionally, the training set source / target sentence pairs can be included in the output spreadsheet on a separate tab.
 
 `usage: python -m silnlp.nmt.diff_predictions [-h] [--last]`<br />
 `                    [--show-diffs] [--show-unknown] [--show-dict]`<br />
@@ -256,7 +256,7 @@ Arguments:
 
 | Argument | Purpose | Description |
 | --- | --- | --- |
-| `exp1` | Experiment 1 name | The name of the first experiment to compare.  The experiment name must correspond to a subfolder in the `SIL_NLP_DATA_PATH > MT > experiments` folder. |
+| `exp1` | Experiment name | The name of the experiment to compare.  The experiment name must correspond to a subfolder in the `SIL_NLP_DATA_PATH > MT > experiments` folder. |
 | `--last` | Use last result | Use last result instead of best one. |
 | `--show-diffs` | Show differences (predictions vs reference) | Mark up the predictions to indicate where they differ from the reference text. |
 | `--show-unknown` | Show unknown words in source verse | Mark up the test set source sentences to indicate words that do not occur in the training set. |
