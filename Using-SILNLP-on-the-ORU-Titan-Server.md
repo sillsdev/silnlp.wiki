@@ -1,4 +1,11 @@
-# Setup
+# Option 1: ORU Queue
+
+To use ORU's Titan Server when running clearml experiments, you can simply set the queue name for the task to `oru`. This will send it to the clearml agent on the ORU server, which will allocate a compute node and submit the task as an sbatch job. You'll still be able to view the experiment running in the ClearML Web UI and abort it if needed, just like normal.
+
+By default, the time limit for each task is set to 18 hours. However, this can be changed by editing the task in the ClearML Web UI. In the task's CONFIGURATION > User Properties > Properties section, add a new property called `time_limit` and provide the new time limit in the format hrs:min:sec (e.g. 01:00:00).
+
+
+# Option 2: Jupyter Notebook Setup
 
 Login in at https://ood.orca.oru.edu/pun/sys/dashboard and start a Jupyter Lab session in the `Interactive apps > Jupyter Notebook` tab using account "sil," partition "gpu," some number of hours, and 1 node. Once in the session, open up a terminal to complete the rest of the setup.
 
