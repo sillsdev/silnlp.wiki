@@ -20,5 +20,7 @@ clearml-session --docker ghcr.io/sillsdev/silnlp:0.1.11
 
 Once the session has been set up, you will be given links to the JupyterLab and VS Code sessions, as well as a port number and password for SSH.
 
+Once in the session, run `git pull` in a terminal to get the most recent version of silnlp.
+
 ### Known issues
 1. Launching a session with version "latest" rather than an explicit number will cause the session to fail.
