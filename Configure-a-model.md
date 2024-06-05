@@ -328,9 +328,10 @@ Other Arguments:
 - `dropout=0.1`: Dropout rate for all other layers.
 
 ### Train
-HF Arguments: `gradient_accumulation_steps=4`, `gradient_checkpointing=True`, `group_by_length=True`, `log_level="info"`, `logging_dir`, `logging_first_step`, `logging_nan_inf_filter`, `logging_steps`, `logging_strategy`, `max_steps=100000`, `num_train_epochs`, `output_dir=str(exp_dir / "run")`, `per_device_train_batch_size=16`, `save_on_each_node`, `save_steps=1000`, `save_strategy="steps"`, `save_total_limit=2`
+HF Arguments: `gradient_accumulation_steps=4`, `gradient_checkpointing=True`, `"gradient_checkpointing_kwargs"={"use_reentrant": True}`, `group_by_length=True`, `log_level="info"`, `logging_dir`, `logging_first_step`, `logging_nan_inf_filter`, `logging_steps`, `logging_strategy`, `max_steps=100000`, `num_train_epochs`, `output_dir=str(exp_dir / "run")`, `per_device_train_batch_size=16`, `save_on_each_node`, `save_steps=1000`, `save_strategy="steps"`, `save_total_limit=2`
 - `gradient_accumulation_steps=4`: Number of updates steps to accumulate the gradients for before performing a backward/update pass.
 - `gradient_checkpointing=True`: Use gradient checkpointing to save memory at the expense of slower backward pass.
+- `"gradient_checkpointing_kwargs"={"use_reentrant": True}`: Use the reentrant implementation of gradient checkpointing. (If errors occur with gradient checkpointing and LoRA or some other method that freezes parameters/layers, try setting `use_reentrant` to False.)
 - `logging_steps=500`: Number of update steps between two logs if `logging_strategy="steps"`. Should be an integer or a float in range [0,1). If smaller than 1, will be interpreted as ratio of total training steps.
 - `max_steps=100000`: The total number of training steps to perform. For a finite dataset, training is reiterated through the dataset (if all data is exhausted) until max_steps is reached. Overrides num_train_epochs. Set to -1 to instead use num_train_epochs.
 - `num_train_epochs=3.0`: Total number of training epochs to perform (if not an integer, will perform the decimal part percents of the last epoch before stopping training).
@@ -350,7 +351,7 @@ Other Arguments:
 - `max_target_length=200`: Maximum length of a target segment. Segments longer than this value are truncated.
 - `use_lora=False`: Train model using LoRA through the `peft` library. See [here](https://huggingface.co/docs/peft/main/en/conceptual_guides/lora) for more information.
 
-## Helpful Paramaters for Development
+## Helpful Parameters for Development
 The following are some parameters that can be useful to change when running experiments for the purpose of testing during development. This is mostly to reduce training time while still making sure each part of the process is run.
 ```
 eval: 
