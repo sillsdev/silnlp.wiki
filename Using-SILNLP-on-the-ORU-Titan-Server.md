@@ -55,7 +55,8 @@ echo 'export PYTHONPATH=' >> ~/.bashrc
 ```
 curl -sSL https://install.python-poetry.org | python3 - --version 1.7.1
 echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc
-clone silnlp
+conda install git
+git clone https://github.com/sillsdev/silnlp.git
 cd silnlp
 poetry install
 ```
