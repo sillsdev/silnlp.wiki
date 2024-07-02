@@ -3,30 +3,30 @@
 Some libraries used in SILNLP are not Python libraries and need to be installed separately. These do not need to be installed for SILNLP to work, but if you need to use one of them specifically, follow the corresponding instructions below.
 
 ## eflomal
+Note: If you are using SILNLP in a Docker container, eflomal should already be installed and ready to use.
 1. Install dependencies.
 
     In a terminal, run:
     ```
     sudo apt-get update
-    sudo apt-get install make
+    sudo apt-get install python3.8-dev
     ```
-2. Install eflomal.
+2. Add eflomal to your poetry environment.
 
     In a terminal, run:
     ```
-    git clone https://github.com/robertostling/eflomal.git
-    make -C eflomal/src
-    make -C eflomal/src install
-    rm -rf eflomal
+    poetry install -E eflomal
     ```
 3. Set environment variable.
 
     Add the following line to your `.bashrc` file in your home directory:
     ```
-    export EFLOMAL_PATH="/usr/local/bin"
+    export EFLOMAL_PATH="path/to/venv/lib/python3.8/site-packages/eflomal/bin"
     ```
+    Replace "path/to/venv" with the path to the virtual environment created by poetry.
 
 ## fast_align
+Note: fast_align is already implemented in the `machine` library and can be used by specifying the aligner "fast_align". The steps below are only necessary if you want to build the library from source. To use the aligner built from source, specify the aligner "clab_fast_align".
 1. Install dependencies.
 
     In a terminal, run:
