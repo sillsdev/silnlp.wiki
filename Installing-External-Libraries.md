@@ -4,7 +4,7 @@ Some libraries used in SILNLP are not Python libraries and need to be installed 
 
 ## eflomal
 Note: If you are using SILNLP in a Docker container, eflomal should already be installed and ready to use.
-1. Install dependencies.
+1. Install dependencies. If you are using Windows or Mac, skip this step.
 
     In a terminal, run:
     ```
