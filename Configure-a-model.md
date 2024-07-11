@@ -257,6 +257,7 @@ Definitions of every configurable experiment parameter and their default values.
   - `disjoint_val=True`: Use the same evaluation set across all source-target pairs in the corpus pair to ensure no overlap between any train and evaluation sets.
   - `lexical=False`: Whether data is made up of lexical items rather than sentences.
   - `mapping="one_to_one"`: How to map sources to targets. Options are `one_to_one`, `mixed_src`, or `many_to_many`. See [Using Multiple Sources](https://github.com/sillsdev/silnlp/wiki/Configure-a-model#using-multiple-sources).
+  - `mixed_src_BTs=[]`: List of back translations used as sources. This will separate the test sets of the back translations from the test sets of the regular sources.
   - `score_threshold=0.0`: If <1, it is the minimum alignment score sentence pairs must have to be included in the training data. If >=1, that number of training sentence pairs with the lowest alignment scores will be filtered out of the training data.
   - `size=1.0`: Size of training split. If `size` is a float between 0 and 1, it will be interpreted as a ratio of the total size, otherwise if it is >1 or an integer, it will be interpreted as an absolute size.
   - `src`: Required argument. List of sources.
