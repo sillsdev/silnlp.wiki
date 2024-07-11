@@ -340,6 +340,7 @@ HF Arguments: `gradient_accumulation_steps=4`, `gradient_checkpointing=True`, `"
 - `save_steps=1000`: Number of updates steps before two checkpoint saves if save_strategy="steps". Should be an integer or a float in range [0,1). If smaller than 1, will be interpreted as ratio of total training steps.
 
 Other Arguments:
+- `auto_grad_acc=False`: Find and use the largest possible batch size and adjust the number of gradient accumulation steps accordingly to maintain an effective batch size of 64. The `per_device_train_batch_size` and `gradient_accumulation_steps` arguments are ignored while using this option.
 - `delete_checkpoint_optimizer_state=True`: Delete optimizer state from every saved checkpoint after training.
 - `delete_checkpoint_tokenizer=True`: Delete tokenizer from every saved checkpoint after training.
 - `lora_config`: Optional configuration for LoRA. See [Common LoRA Parameters in PEFT](https://huggingface.co/docs/peft/main/en/conceptual_guides/lora#common-lora-parameters-in-peft).
