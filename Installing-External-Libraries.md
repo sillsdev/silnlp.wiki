@@ -3,7 +3,7 @@
 Some libraries used in SILNLP are not Python libraries and need to be installed separately. These do not need to be installed for SILNLP to work, but if you need to use one of them specifically, follow the corresponding instructions below.
 
 ## eflomal
-Note: If you are using SILNLP in a Docker container, eflomal should already be installed and ready to use.
+Note: If you are using SILNLP in a Docker container, eflomal should already be installed and ready to use. If you are using SILNLP in the VS Code Dev Container, you will have to specify the eflomal "extra" when installing your poetry environment (step 2).
 1. Install dependencies. If you are using Windows or Mac, skip this step.
 
     In a terminal, run:
