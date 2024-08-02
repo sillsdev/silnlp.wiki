@@ -17,7 +17,7 @@ Arguments:
 | Argument | Purpose | Description |
 | --- | --- | --- |
 | `experiment` | Experiment name | The name of the experiment subfolder where the configuration file will be generated.  The subfolder must be located in the `SIL_NLP_DATA_PATH > MT > experiments` folder. |
-| `--stats` | Output corpus statistics | Using a statistical model, calculate an alignment score for the source and target texts.  Use of this option requires the _SIL.Machine_ library to be available. |
+| `--stats` | Compute tokenization statistics | Compute tokenization statistics. |
 | `--force-align` | Force recalculation of all alignment scores | Only relevant when using the --stats option. |
 | `--disable-mixed-precision` | Disable mixed precision | Only use this option if your GPU doesn't support mixed precision. It is considerably faster than full precision and has lower memory requirements allowing you to train larger models. It has a negligible effect on the final model. [More...](https://docs.nvidia.com/deeplearning/performance/mixed-precision-training/index.html) |
 | `--memory-growth` | Enable memory growth | With this option GPU memory is allocated to the model training as required. Without this option all the available GPU memory will be reserved for training from the start. Use this option in order to simultaneously train multiple models on a single GPU. |
@@ -49,7 +49,7 @@ Arguments:
 | Argument | Purpose | Description |
 | --- | --- | --- |
 | `experiment` | Experiment name | The name of the experiment subfolder where the configuration file will be generated.  The subfolder must be located in the `SIL_NLP_DATA_PATH > MT > experiments` folder. |
-| `--stats` | Output corpus statistics | Using a statistical model, calculate an alignment score for the source and target texts.  Use of this option requires the _SIL.Machine_ library to be available. |
+| `--stats` | Compute tokenization statistics | Compute tokenization statistics. |
 | `--force-align` | Force recalculation of all alignment scores | Only relevant when using the --stats option. |
 
 ## train
@@ -180,6 +180,29 @@ Arguments:
 | `--clearml-queue QUEUE` | ClearML queue | Run remotely on ClearML queue.  Default: None - don't register with ClearML.  The queue 'local' will run it locally and register it with ClearML. |
 | `--debug` | Show debug information | Show information about the environment variables and arguments. |
 | `--commit ID` | Commit ID | The silnlp git commit id with which to run a remote job. |
+
+# Assessing Data Suitability for Training a Model
+
+## analyze_project_pairs
+
+Gets verse counts and computes alignment scores for pairs of biblical texts. Outputs the raw counts/scores and optionally summarizes the information in Excel files
+
+Configuration information: The script functions the same way as an experiment in that it operates within an experiment folder and uses a reduced version of an experiment's config.yml file. It only expects the "data" section of the config file to exist*. Within the data section, it only looks at the "aligner" and "corpus_pairs" fields. Within each corpus pair, it uses the "src", "trg", "mapping", "corpus_books", and "score_threshold" fields. See [here](Configure-a-model.md#Parameter-Definitions) for definitions and default values for each field.
+
+\*It will also optionally look at the "model" field to check if the model was trained on any data with the same script as the given data.
+
+`usage: python -m silnlp.nmt.analyze_project_pairs [-h] [--create-summaries] [--recalculate] `<br />
+`               [--deutero] [--clearml-queue QUEUE] experiment`<br />
+
+Arguments:
+
+| Argument | Purpose | Description |
+| --- | --- | --- |
+| `experiment` | Experiment folder | The name of the subfolder in the `SIL_NLP_DATA_PATH > MT > experiments` folder containing the config.yml file and where outputs will be written to. |
+| `--create-summaries` | Create summary Excel files | Creates two files, one more general file containing verse counts and high level alignment stats, and another with a more in-depth breakdown of the alignment scores. |
+| `--recalculate` | Force recalculation of all verse counts and alignment scores | Verse counts are cached globally but alignments will always be created from scratch the first time a given experiment is run and will be stored in the experiment folder. |
+| `--deutero` | Include books from the Deuterocanon | A warning message will be printed for each text that has books from the Deuterocanon when this option is not used. |
+| `--clearml-queue QUEUE` | ClearML queue | Run remotely on ClearML queue.  Default: None - don't register with ClearML.  The queue 'local' will run it locally and register it with ClearML. `analyze_project_pairs` is a CPU-intensive script that will not benefit from (and in fact will probably be slowed down by) a GPU-only queue. |
 
 # Analyzing experiment metadata
 
