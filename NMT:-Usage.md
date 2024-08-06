@@ -187,7 +187,7 @@ Arguments:
 
 Gets verse counts and computes alignment scores for pairs of biblical texts. Outputs the raw counts/scores and optionally summarizes the information in Excel files
 
-Configuration information: The script functions the same way as an experiment in that it operates within an experiment folder and uses a reduced version of an experiment's config.yml file. It only expects the "data" section of the config file to exist*. Within the data section, it only looks at the "aligner" and "corpus_pairs" fields. Within each corpus pair, it uses the "src", "trg", "mapping", "corpus_books", and "score_threshold" fields. See [here](Configure-a-model.md#Parameter-Definitions) for definitions and default values for each field.
+Configuration information: The script functions the same way as an experiment in that it operates within an experiment folder and uses a reduced version of an experiment's config.yml file. It only expects the "data" section of the config file to exist*. Within the data section, it only looks at the "aligner" and "corpus_pairs" fields. Within each corpus pair, it uses the "src", "trg", "mapping", "corpus_books", and "score_threshold" fields. See [here](https://github.com/sillsdev/silnlp/wiki/Configure-a-model#parameter-definitions) for definitions and default values for each field.
 
 \*It will also optionally look at the "model" field to check if the model was trained on any data with the same script as the given data.
 
