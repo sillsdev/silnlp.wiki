@@ -257,10 +257,15 @@ Definitions of every configurable experiment parameter and their default values.
   - `disjoint_val=True`: Use the same evaluation set across all source-target pairs in the corpus pair to ensure no overlap between any train and evaluation sets.
   - `lexical=False`: Whether data is made up of lexical items rather than sentences.
   - `mapping="one_to_one"`: How to map sources to targets. Options are `one_to_one`, `mixed_src`, or `many_to_many`. See [Using Multiple Sources](https://github.com/sillsdev/silnlp/wiki/Configure-a-model#using-multiple-sources).
-  - `mixed_src_BTs=[]`: List of back translations used as sources. This will separate the test sets of the back translations from the test sets of the regular sources.
   - `score_threshold=0.0`: If <1, it is the minimum alignment score sentence pairs must have to be included in the training data. If >=1, that number of training sentence pairs with the lowest alignment scores will be filtered out of the training data.
   - `size=1.0`: Size of training split. If `size` is a float between 0 and 1, it will be interpreted as a ratio of the total size, otherwise if it is >1 or an integer, it will be interpreted as an absolute size.
-  - `src`: Required argument. List of sources.
+  - `src`: Required argument. List of sources. Sources can be a mix of strings and dictionaries. Passing a dictionary allows the user to configure the source file object. See the [DataFile class](https://github.com/sillsdev/silnlp/blob/master/silnlp/nmt/config.py#L73) for a list of the configurable properties. Targets (see `trg`) can also be defined in this way. See example below.
+    ```
+    src:
+    - name: aaa-SRC_BT
+      include_test: false
+    - aaa-SRC
+    ```
   - `src_noise=[]`: List of noise-adding methods and their arguments to apply to source sentences. See example below.
     ```
     src_noise:
@@ -271,7 +276,7 @@ Definitions of every configurable experiment parameter and their default values.
   - `tags=[]`: Tags to prefix to each source sentence.
   - `test_books=[]`: Books to be included in the test set. See [Selection of books or chapters for training on Scripture data](https://github.com/sillsdev/silnlp/wiki/Configure-a-model#selection-of-books-or-chapters-for-training-on-scripture-data).
   - `test_size=250`: Size of test split. If `test_size` is a float between 0 and 1, it will be interpreted as a ratio of the total size, otherwise if it is >1 or an integer, it will be interpreted as an absolute size.
-  - `trg`: Required argument. List of targets.
+  - `trg`: Required argument. List of targets. See `src`.
   - `type="train,test,val"`: What the data in the corpus pair will be used for. Possible values are any combination of `train`, `test`, and `val`.
   - `use_test_set_from=""`: Use the set of verses in the given experiment's test set for this experiment.
   - `val_size=250`: Size of evaluation split. If `val_size` is a float between 0 and 1, it will be interpreted as a ratio of the total size, otherwise if it is >1 or an integer, it will be interpreted as an absolute size.
