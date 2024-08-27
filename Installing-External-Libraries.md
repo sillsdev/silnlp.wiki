@@ -9,7 +9,7 @@ Note: If you are using SILNLP in a Docker container, eflomal should already be i
     In a terminal, run:
     ```
     sudo apt-get update
-    sudo apt-get install python3.8-dev
+    sudo apt-get install python3-dev
     ```
 2. Add eflomal to your poetry environment.
 
