@@ -47,8 +47,8 @@ and configure [NVIDIA Container Runtime for Docker](https://docs.nvidia.com/data
         extra_docker_arguments: [
               "--env","SIL_NLP_DATA_PATH=/silnlp"
               "--env","AWS_REGION=us-east-1",
-              "--env","AWS_ACCESS_KEY_ID=*your access key*",
-              "--env","AWS_SECRET_ACCESS_KEY=*your secret key*",
+              "--env","AWS_ACCESS_KEY_ID=***your access key***",
+              "--env","AWS_SECRET_ACCESS_KEY=***your secret key***",
               "--env","TOKENIZERS_PARALLELISM=false",
               "-v","/home/clearml/.clearml/hf-cache:/root/.cache/huggingface"
             ]
@@ -151,4 +151,84 @@ case "$1" in
                 ;;
 esac
 ```
+# On SLURM servers
+1. Install [Miniconda](https://docs.anaconda.com/miniconda/#quick-command-line-install) 
+2. Clone and enter the silnlp repo
+    ```
+    git clone https://github.com/sillsdev/silnlp.git
+    cd silnlp
+    ```
+3. Create a new conda environment using the environment.yml file in the repo
+    ```
+    conda env create --file environment.yml
+    ```
+4. Activate the conda environment
+    ```
+    conda activate silnlp
+    ```
+5. Install Poetry with the [official installer](https://python-poetry.org/docs/#installing-with-the-official-installer), not pipx
+    * Make sure to install the version that matches the one listed at the top of the poetry.lock file in SILNLP
+    * Poetry must be installed after the conda environment is activated so that it uses the correct Python version
+    * Double check that Poetry has been added to the path. You may need to restart the terminal.
+6. Install clearml-agent-slurm
+    ```     
+    pip3 install -U --extra-index-url https://*****@*****.allegro.ai/repository/clearml_agent_slurm/simple clearml-agent-slurm
+    ```
+    * The credentials can be found by clicking on the question mark in the upper right corner of the ClearML dashboard, then clicking ClearML Python Package setup and copying the credentials in step 1.
+7. Add a clearml.conf file
+    * Either copy it from an existing setup, or use the skeleton provided in the silnlp repo under `scripts/clearml_agent/clearml.conf` and fill out the clearml credentials, git credentials, worker id, and worker name.
+8. Set environment variables in `.bashrc`
+    ```
+    export PYTHONPATH=
+    export AWS_REGION="us-east-1"
+    export AWS_ACCESS_KEY_ID=***your access key***
+    export AWS_SECRET_ACCESS_KEY=***your secret key***
+    export SIL_NLP_DATA_PATH="/silnlp"
+    export TOKENIZERS_PARALLELISM=false
+    ```
+9. Create a batch template file called `slurm.clearml.template`
+    * You'll need to update the `--account` and `--partition` parameters for your use case in the example below
+```
+
+#!/bin/bash
+# available template variables (default value separator ":")
+# ${CLEARML_QUEUE_NAME}
+# ${CLEARML_QUEUE_ID}
+# ${CLEARML_WORKER_ID}.
+# complex template variables  (default value separator ":")
+# ${CLEARML_TASK.id}
+# ${CLEARML_TASK.name}
+# ${CLEARML_TASK.project.id}
+# ${CLEARML_TASK.hyperparams.properties.user_key.value}
+
+
+# example
+#SBATCH --job-name=clearml_task_${CLEARML_TASK.id}       # Job name DO NOT CHANGE
+#SBATCH --output=task-${CLEARML_TASK.id}-%j.log
+#SBATCH --account ***your account name***
+#SBATCH --partition ***partition to use***
+#SBATCH --time=${CLEARML_TASK.hyperparams.properties.time_limit.value:18:00:00}             # Time limit hrs:min:sec
+#SBATCH --nodes=1
+
+
+conda activate silnlp
+
+${CLEARML_PRE_SETUP}
+
+echo whoami $(whoami)
+
+${CLEARML_AGENT_EXECUTE}
+
+${CLEARML_POST_SETUP}
+```
+10. Start the agent
+    ```
+    nohup clearml-agent-slurm --template-files slurm.clearml.template --queue ***queue_name***
+    ```
+11. Press `Ctrl + Z` to suspend the process
+12. Move the process to the background
+    ```
+    bg
+    ```
+
 
