@@ -1,5 +1,8 @@
-# On Linux
+# On Linux w/Docker
 1. Log in as root
+    ```
+    sudo -i
+    ```
 2. Install the GPU driver
     ```
     ubuntu-drivers install
@@ -151,6 +154,7 @@ case "$1" in
                 ;;
 esac
 ```
+
 # On SLURM servers
 1. Install [Miniconda](https://docs.anaconda.com/miniconda/#quick-command-line-install) 
 2. Clone and enter the silnlp repo
@@ -230,5 +234,66 @@ ${CLEARML_POST_SETUP}
     ```
     bg
     ```
+
+# On Linux w/conda
+1. Log in as root
+    ```
+    sudo -i
+    ```
+2. Create clearml user
+    ```
+    adduser clearml
+    ```
+3. Log in as clearml user
+    ```
+    su - clearml
+    ```
+4. Install and initialize [Miniconda](https://docs.anaconda.com/miniconda/#quick-command-line-install)
+5. Clone and enter the silnlp repo
+    ```
+    git clone https://github.com/sillsdev/silnlp.git
+    cd silnlp
+    ```
+6. Create a new conda environment using the environment.yml file in the repo
+    ```
+    conda env create --file environment.yml
+    ````
+7. Activate the conda environment
+    ```
+    conda activate silnlp
+    ```
+8. Install Poetry with the [official installer](https://python-poetry.org/docs/#installing-with-the-official-installer), not pipx
+    * Make sure to install the version that matches the one listed at the top of the poetry.lock file in SILNLP
+    * Poetry must be installed after the conda environment is activated so that it uses the correct Python version
+    * Double check that Poetry has been added to the path. You may need to restart the terminal, but make sure to activate the silnlp conda environment again upon reentering the terminal.
+9. Install clearml-agent
+    ```
+    pip install clearml-agent
+    ```
+10. Add a clearml.conf file
+    * Either copy it from an existing setup, or use the skeleton provided in the SILNLP repo under `scripts/clearml_agent/clearml.conf` and fill out the clearml credentials, git credentials, worker id, worker name, and python binary (use the conda python path)
+11. Set environment variables in .bashrc
+    ```
+    export PYTHONPATH=
+    export AWS_REGION="us-east-1"
+    export AWS_ACCESS_KEY_ID="***your access key***"
+    export AWS_SECRET_ACCESS_KEY="***your secret key***"
+    export SIL_NLP_DATA_PATH="/silnlp"
+    export TOKENIZERS_PARALLELISM=false
+    ```
+12. Create a startup script called start-agents.sh, e.g.
+    ```
+    #!/bin/sh
+    # Kill all clearml-agents running
+    ps -A | grep clearml-agent | awk '{print $1}' | xargs kill -9 $1
+    # GPU 0
+    /home/clearml/miniconda3/envs/silnlp/bin/clearml-agent daemon --use-owner-token --detached  --create-queue --gpus 0   --queue 24gb_queue
+    ```
+13. Start the agents
+    ```
+    ./start-agents.sh
+    ```
+14. Configure agents to restart on reboot
+    * Follow the corresponding instructions to restart agents on reboot in the “On Linux w/Docker” section, and modify the clearml-agent commands enclosed in quotation marks in the script to match with the clearml-agent command in your `start-agent.sh` script
 
 
