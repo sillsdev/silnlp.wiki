@@ -45,7 +45,7 @@ and configure [NVIDIA Container Runtime for Docker](https://docs.nvidia.com/data
     pip install clearml-agent
     ```
 10. Add a clearml.conf file
-    * Either copy it from an existing setup, or use the skeleton provided in the SILNLP repo under scripts/clearml_agent/clearml.conf and fill out the clearml credentials, git credentials, worker id, and worker name sections. Also add the following lines to the extra_docker_arguments section and fill out the access key and secret access key sections.
+    * Either copy it from an existing setup, or use the skeleton provided in the SILNLP repo under `scripts/clearml_agent/clearml.conf` and fill out the ClearML credentials, git credentials, worker id, and worker name sections. Also add the following lines to the extra_docker_arguments section and fill out the access key and secret access key sections.
         ```
         extra_docker_arguments: [
               "--env","SIL_NLP_DATA_PATH=/silnlp"
@@ -157,7 +157,7 @@ esac
 
 # On SLURM servers
 1. Install [Miniconda](https://docs.anaconda.com/miniconda/#quick-command-line-install) 
-2. Clone and enter the silnlp repo
+2. Clone and enter the SILNLP repo
     ```
     git clone https://github.com/sillsdev/silnlp.git
     cd silnlp
@@ -171,16 +171,16 @@ esac
     conda activate silnlp
     ```
 5. Install Poetry with the [official installer](https://python-poetry.org/docs/#installing-with-the-official-installer), not pipx
-    * Make sure to install the version that matches the one listed at the top of the poetry.lock file in SILNLP
-    * Poetry must be installed after the conda environment is activated so that it uses the correct Python version
-    * Double check that Poetry has been added to the path. You may need to restart the terminal.
+    * Make sure to install the version that matches the one listed at the top of the poetry.lock file in SILNLP.
+    * Poetry must be installed after the conda environment is activated so that it uses the correct Python version.
+    * Double check that Poetry has been added to the path. You may need to restart the terminal, but make sure to activate the silnlp conda environment again upon reentering the terminal.
 6. Install clearml-agent-slurm
     ```     
     pip3 install -U --extra-index-url https://*****@*****.allegro.ai/repository/clearml_agent_slurm/simple clearml-agent-slurm
     ```
     * The credentials can be found by clicking on the question mark in the upper right corner of the ClearML dashboard, then clicking ClearML Python Package setup and copying the credentials in step 1.
 7. Add a clearml.conf file
-    * Either copy it from an existing setup, or use the skeleton provided in the silnlp repo under `scripts/clearml_agent/clearml.conf` and fill out the clearml credentials, git credentials, worker id, and worker name.
+    * Either copy it from an existing setup, or use the skeleton provided in the SILNLP repo under `scripts/clearml_agent/clearml.conf` and fill out the ClearML credentials, git credentials, worker id, and worker name.
 8. Set environment variables in `.bashrc`
     ```
     export PYTHONPATH=
@@ -249,7 +249,7 @@ ${CLEARML_POST_SETUP}
     su - clearml
     ```
 4. Install and initialize [Miniconda](https://docs.anaconda.com/miniconda/#quick-command-line-install)
-5. Clone and enter the silnlp repo
+5. Clone and enter the SILNLP repo
     ```
     git clone https://github.com/sillsdev/silnlp.git
     cd silnlp
@@ -263,15 +263,15 @@ ${CLEARML_POST_SETUP}
     conda activate silnlp
     ```
 8. Install Poetry with the [official installer](https://python-poetry.org/docs/#installing-with-the-official-installer), not pipx
-    * Make sure to install the version that matches the one listed at the top of the poetry.lock file in SILNLP
-    * Poetry must be installed after the conda environment is activated so that it uses the correct Python version
+    * Make sure to install the version that matches the one listed at the top of the poetry.lock file in SILNLP.
+    * Poetry must be installed after the conda environment is activated so that it uses the correct Python version.
     * Double check that Poetry has been added to the path. You may need to restart the terminal, but make sure to activate the silnlp conda environment again upon reentering the terminal.
 9. Install clearml-agent
     ```
     pip install clearml-agent
     ```
 10. Add a clearml.conf file
-    * Either copy it from an existing setup, or use the skeleton provided in the SILNLP repo under `scripts/clearml_agent/clearml.conf` and fill out the clearml credentials, git credentials, worker id, worker name, and python binary (use the conda python path)
+    * Either copy it from an existing setup, or use the skeleton provided in the SILNLP repo under `scripts/clearml_agent/clearml.conf` and fill out the ClearML credentials, git credentials, worker id, worker name, and python binary (use the conda python path).
 11. Set environment variables in .bashrc
     ```
     export PYTHONPATH=
@@ -294,6 +294,63 @@ ${CLEARML_POST_SETUP}
     ./start-agents.sh
     ```
 14. Configure agents to restart on reboot
-    * Follow the corresponding instructions to restart agents on reboot in the “On Linux w/Docker” section, and modify the clearml-agent commands enclosed in quotation marks in the script to match with the clearml-agent command in your `start-agent.sh` script
+    * Follow the corresponding instructions to restart agents on reboot in the [On Linux w/Docker](https://github.com/sillsdev/silnlp/wiki/ClearML-Agent-Setup#on-linux-wdocker) section, and modify the clearml-agent commands enclosed in quotation marks in the script to match with the clearml-agent command in your `start-agent.sh` script
 
+# On Windows w/conda
+1. Install [Miniconda](https://docs.anaconda.com/miniconda/#quick-command-line-install)
+2. Clone and enter the SILNLP repo
+    ```
+    git clone https://github.com/sillsdev/silnlp.git
+    cd silnlp
+    ```
+3. Create a new conda environment using the environment.yml file in the repo
+    ```
+    conda env create --file environment.yml
+    ```
+4. Activate the conda environment
+    ```
+    conda activate silnlp
+    ```
+5. Follow [these](https://stackoverflow.com/a/37185202) instructions to disable Git Credential Manager for Windows
+6. Install clearml-agent
+    ```
+    pip install clearml-agent
+    ```
+7. Install pywin32
+    ```
+    pip install pywin32
+    ```
+8. Install poetry with the [official installer](https://python-poetry.org/docs/#installing-with-the-official-installer), not pipx
+    * Make sure to install the version that matches the one listed at the top of the poetry.lock file in SILNLP.
+    * Poetry must be installed after the conda environment is activated so that it uses the correct Python version.
+    * Double check that Poetry has been added to the path. You may need to restart the terminal, but make sure to activate the silnlp conda environment again upon reentering the terminal.
+9. Add a clearml.conf file
+    * Either copy it from an existing setup, or use the skeleton provided in the SILNLP repo under `scripts/clearml_agent/clearml.conf` and fill out the ClearML credentials, git credentials, worker id, worker name, and python binary (use the conda python path).
+10. Set the following environment variables
+    ```
+    setx AWS_REGION "us-east-1"
+    setx AWS_ACCESS_KEY_ID "***your access key***"
+    setx AWS_SECRET_ACCESS_KEY "***your secret key***"
+    setx SIL_NLP_DATA_PATH "/silnlp"
+    setx TOKENIZERS_PARALLELISM "false"
+    ```
+11. Create a `start_agents.bat` script
+    * There is no --detached option since it's not supported on Windows.
+    * Replace `<username>` with the name of the user running the clearml agent.
+    ```
+    @echo off
+    REM Kill all clearml-agent processes running
+    for /f "tokens=2" %%i in ('tasklist /FI "IMAGENAME eq python.exe" /FO LIST ^| findstr clearml-agent') do (
+        echo Killing clearml-agent with PID %%i
+        taskkill /PID %%i /F
+    )
 
+    REM GPU 0
+    C:\Users\<username>\miniconda3\envs\silnlp\Scripts\clearml-agent daemon --use-owner-token --create-queue --gpus 0 --queue 24gb_queue
+    ```
+12. Run the script
+    ```
+    start-agents.bat
+    ```
+13. Troubleshooting
+    * If you get import errors such as `ImportError: cannot import name 'ssl' from 'urllib3.util.ssl_'`  or `ImportError: DLL load failed while importing _sqlite3: The specified module could not be found.`, you need to add the `DLLs` and `Library/bin` folders inside your conda environment folder to the Path and/or copy `libcrypto-1_1-x64.dll`, `libssl-1_1-x64.dll`, and `sqlite3.dll` from the `Library/bin` folder to the `DLLs` folder.
