@@ -293,7 +293,7 @@ Definitions of every configurable experiment parameter and their default values.
 - `terms`:
   - `categories="PN"`: Which categories of key terms to include.
   - `dictionary=False`: Write dictionary with key terms.
-  - `include_glosses=True`: Include glosses of key terms.
+  - `include_glosses=True`: Include glosses of key terms. Can also be set to the ISO language code of the gloss to include.
   - `train=True`: Train on key terms data.
 - `tokenize=True`: Tokenize data.
 - `tokenizer`:
