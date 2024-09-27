@@ -295,7 +295,7 @@ Definitions of every configurable experiment parameter and their default values.
   - `dictionary=False`: Write dictionary with key terms.
   - `include_glosses=True`: Include glosses of key terms. Can also be set to the ISO language code of the gloss to include.
   - `train=True`: Train on key terms data.
-  - `filter_books=[]`: Books to be included in the key terms set. See [Selection of books or chapters for training on Scripture data](https://github.com/sillsdev/silnlp/wiki/Configure-a-model#selection-of-books-or-chapters-for-training-on-scripture-data).
+  - `filter_books=[]`: Which books of key terms to include. See [Selection of books or chapters for training on Scripture data](https://github.com/sillsdev/silnlp/wiki/Configure-a-model#selection-of-books-or-chapters-for-training-on-scripture-data).
 - `tokenize=True`: Tokenize data.
 - `tokenizer`:
   - `update_src=False`: Update the tokenizer for the source language.
