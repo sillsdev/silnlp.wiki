@@ -9,7 +9,7 @@ The _experiment_ tool runs the _preprocess_, _train_, and _test_ tools in succes
 `usage: python -m silnlp.nmt.experiment [-h] [--stats] [--force-align] [--disable-mixed-precision] [--memory-growth]`<br />
 `                [--num-devices NUM_DEVICES] [--clearml-queue QUEUE] [--save-checkpoints]`<br />
 `                [--preprocess] [--train] [--test] [--translate] [--score-by-book] [--mt-dir DIR] [--debug]`<br />
-`                [--commit ID] [--scorers [scorer [scorer ...]]]`<br />
+`                [--commit ID] [--scorers [scorer [scorer ...]]] [--multiple-translations]`<br />
 `                experiment`<br />
 
 Arguments:
@@ -33,6 +33,7 @@ Arguments:
 | `--debug` | Show debug information | Show information about the environment variables and arguments. |
 | `--commit ID` | Commit ID | The silnlp git commit id with which to run a remote job. |
 | `--scorers [scorer [scorer ...]]` | Set scorers | Specifies the list of scorers to be used on the predictions. Default is ['bleu', 'sentencebleu', 'chrf3', 'chrf3++', 'wer', 'ter', 'spbleu']. Additional options are 'chrf+' and 'meteor'. |
+| `--multiple-translations` | Produce multiple drafts | If the translate or test steps are being performed, produce multiple drafts of the input data or test data, respectively. When translating, the system will produce multiple output files, one for each draft. In testing, a new column has been added to the output to specify the draft number (1, 2, etc.). See [here](https://github.com/sillsdev/silnlp/wiki/Producing-multiple-drafts) for more details. |
 
 ## preprocess
 
@@ -112,8 +113,8 @@ The command line arguments for each of these scenarios are described below.
 `                    [--src-prefix SRC_PREFIX] [--trg-prefix TRG_PREFIX] [--start-seq START_SEQ] [--end-seq END_SEQ]`<br />
 `                    [--src-project SRC_PROJECT] [--trg-project TRG_PROJECT]`<br />
 `                    [--books BOOKS] [--src-iso LANG] [--trg-iso LANG]`<br />
-`                    [--include-inline-elements] [--stylesheet-field-update ACTION] [--eager-execution]`<br />
-`                    [--clearml-queue QUEUE] [--debug] [--commit ID]`<br />
+`                    [--include-inline-elements] [--stylesheet-field-update ACTION] [--multiple-translations]`<br />
+`                    [--eager-execution] [--clearml-queue QUEUE] [--debug] [--commit ID]`<br />
 `                    experiment`<br />
 
 
@@ -133,6 +134,7 @@ Arguments:
 | `--trg TRG` | Target file | Name of the text file where the translated sentences will be written (one per line). |
 | `--src-iso LANG` | Source language ISO code | The ISO code for the source language. |
 | `--trg-iso LANG` | Target language ISO code | The ISO code for the target language. |
+| `--multiple-translations` | Produce multiple drafts | Produce a number of drafts equal to `num_drafts` in `config.yml`. The way that source and target files are specified does not need to be changed when using this. Instead, a suffix will be added to the output file, corresponding to the draft number. For example, if you specified `--trg output.txt`, files named `output.1.txt`, `output.2.txt`, etc. will be created. See [here](https://github.com/sillsdev/silnlp/wiki/Producing-multiple-drafts) for more details. |
 | `--clearml-queue QUEUE` | ClearML queue | Run remotely on ClearML queue.  Default: None - don't register with ClearML.  The queue 'local' will run it locally and register it with ClearML. |
 | `--debug` | Show debug information | Show information about the environment variables and arguments. |
 | `--commit ID` | Commit ID | The silnlp git commit id with which to run a remote job. |
@@ -155,6 +157,7 @@ Arguments:
 | `--end-seq START_SEQ` | Ending file sequence number | The final source language file sequence number to translate. |
 | `--src-iso LANG` | Source language ISO code | The ISO code for the source language. |
 | `--trg-iso LANG` | Target language ISO code | The ISO code for the target language. |
+| `--multiple-translations` | Produce multiple drafts | Produce a number of drafts equal to `num_drafts` in `config.yml`. The way that source and target files are specified does not need to be changed when using this. Instead, a suffix will be added to the output file, corresponding to the draft number. For example, if you specified `--trg-prefix output_` and `--end-seq 2`, files named `output_0000.1.txt`, `output_0000.2.txt`, `output_0001.1.txt`, etc. will be created. See [here](https://github.com/sillsdev/silnlp/wiki/Producing-multiple-drafts) for more details. |
 | `--clearml-queue QUEUE` | ClearML queue | Run remotely on ClearML queue.  Default: None - don't register with ClearML.  The queue 'local' will run it locally and register it with ClearML. |
 | `--debug` | Show debug information | Show information about the environment variables and arguments. |
 | `--commit ID` | Commit ID | The silnlp git commit id with which to run a remote job. |
@@ -177,6 +180,7 @@ Arguments:
 | `--trg-iso LANG` | Target language ISO code | The ISO code for the target language. |
 | `--include-inline-elements` | Keep inline elements in USFM files | Keeps inline USFM elements such as footnotes and cross references. Default behavior is to remove these elements before translating. |
 | `--stylesheet-field-update ACTION` | Handle USFM style conflicts | What to do with the OccursUnder and TextProperties fields of a project's custom stylesheet. Possible values are 'replace', 'merge' (default), and 'ignore'. |
+| `--multiple-translations` | Produce multiple drafts | Produce a number of drafts equal to `num_drafts` in `config.yml`. The way that source and target files are specified does not need to be changed when using this. Instead, a suffix will be added to the output file, corresponding to the draft number. For example, if you specified `--books JOL`, then in the target project's `run` directory, files named `29JOL.1.SFM`, `29JOL.2.SFM`, etc. will be created. See [here](https://github.com/sillsdev/silnlp/wiki/Producing-multiple-drafts) for more details. |
 | `--clearml-queue QUEUE` | ClearML queue | Run remotely on ClearML queue.  Default: None - don't register with ClearML.  The queue 'local' will run it locally and register it with ClearML. |
 | `--debug` | Show debug information | Show information about the environment variables and arguments. |
 | `--commit ID` | Commit ID | The silnlp git commit id with which to run a remote job. |
