@@ -389,3 +389,20 @@ translate:
   books: 1JN1-2;2JN
 ```
 - In this example, the first request will translate 1 John from the experiment's source project to the target language. The second request will translate the specified chapters in the NASB to the target language, filling in incomplete books with text from the NNRV.
+
+# Using the legacy learning rate configuration
+Originally, the default configuration for training a model in silnlp used a small learning rate and a large number of maximum steps, and rather than training each model for the maximum amount of steps, it used "early stopping" to detect when the model was adequately trained by comparing the model's evaluation scores over the course of training. The default configuration has since been updated to use a larger learning rate and a smaller number of maximum steps, and models are now always trained for the maximum number of steps. While models now train for much fewer steps (5k steps vs. 10-20k steps), the adjustments made to the learning rate and learning rate schedule allow the models to achieve equal performance compared to the previous setup in the majority of cases. However, there are still some situations, mainly more experimental ones, where the original configuration is better suited for the task. In that case, the original behavior can be restored by adding the below fields to their respective sections in the configuration file of an experiment. The current default values are also given for comparison.
+
+Previous training configuration:
+```
+eval: 
+  early_stopping:                   # current: null
+    min_improvement: 0.2
+    steps: 4
+params:
+  warmup_steps: 4000                # current: 1000
+  learning_rate: .00005             # current: .0002
+  lr_scheduler_type: linear         # current: cosine
+train:
+  max_steps: 100000                 # current: 5000
+```
