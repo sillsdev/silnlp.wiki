@@ -6,7 +6,7 @@ The tools described in this section are the tools that are most commonly used in
 
 The _experiment_ tool runs the _preprocess_, _train_, and _test_ tools in succession if none of the individual parts are specified.
 
-`usage: python -m silnlp.nmt.experiment [-h] [--stats] [--force-align] [--disable-mixed-precision] [--memory-growth]`<br />
+`usage: python -m silnlp.nmt.experiment [-h] [--stats] [--force-align] [--disable-mixed-precision]`<br />
 `                [--num-devices NUM_DEVICES] [--clearml-queue QUEUE] [--save-checkpoints]`<br />
 `                [--preprocess] [--train] [--test] [--translate] [--score-by-book] [--mt-dir DIR] [--debug]`<br />
 `                [--commit ID] [--scorers [scorer [scorer ...]]] [--multiple-translations]`<br />
@@ -20,7 +20,6 @@ Arguments:
 | `--stats` | Compute tokenization statistics | Compute tokenization statistics. |
 | `--force-align` | Force recalculation of all alignment scores | Only relevant when using the --stats option. |
 | `--disable-mixed-precision` | Disable mixed precision | Only use this option if your GPU doesn't support mixed precision. It is considerably faster than full precision and has lower memory requirements allowing you to train larger models. It has a negligible effect on the final model. [More...](https://docs.nvidia.com/deeplearning/performance/mixed-precision-training/index.html) |
-| `--memory-growth` | Enable memory growth | With this option GPU memory is allocated to the model training as required. Without this option all the available GPU memory will be reserved for training from the start. Use this option in order to simultaneously train multiple models on a single GPU. |
 | `--num-devices NUM_DEVICES` | Number of devices to train on | To train a single model on multiple GPUs use this option to set how many GPUs to use. Ensure that the environment variable CUDA_VISIBLE_DEVICES is also set so that multiple GPUs are visible. eg. if using `--num-devices 2` then `set CUDA_VISIBLE_DEVICES=0,1` |
 | `--clearml-queue QUEUE` | ClearML queue | Run remotely on ClearML queue.  Default: None - don't register with ClearML.  The queue 'local' will run it locally and register it with ClearML. |
 | `--save-checkpoints` | Save checkpoints to s3 bucket | Save checkpoints to s3 bucket. |
@@ -57,8 +56,8 @@ Arguments:
 
 The _train_ tool trains a neural model for one or more specified experiments.  The experiment's configuration file (_config.yml_) and the data files created by the _preprocess_ tool are used to control the training process.
 
-`usage: python -m silnlp.nmt.train [-h] [--diable-mixed-precision] [--memory-growth]`<br />
-`                [--num-devices NUM_DEVICES] [--eager-execution]`<br />
+`usage: python -m silnlp.nmt.train [-h] [--diable-mixed-precision]`<br />
+`                [--num-devices NUM_DEVICES]`<br />
 `                experiments [experiments ...]`<br />
 
 Arguments:
@@ -67,18 +66,16 @@ Arguments:
 | --- | --- | --- |
 | `experiments` | Experiment names | The names of the experiments to train.  Each experiment name must correspond to a subfolder in the `SIL_NLP_DATA_PATH > MT > experiments` folder. |
 | `--disable-mixed-precision` | Disable mixed precision | Only use this option if your GPU doesn't support mixed precision. It is considerably faster than full precision and has lower memory requirements allowing you to train larger models. It has a negligible effect on the final model. [More...](https://docs.nvidia.com/deeplearning/performance/mixed-precision-training/index.html) |
-| `--memory-growth` | Enable memory growth | With this option GPU memory is allocated to the model training as required. Without this option all the available GPU memory will be reserved for training from the start. Use this option in order to simultaneously train multiple models on a single GPU. |
 | `--num-devices NUM_DEVICES` | Number of devices to train on | To train a single model on multiple GPUs use this option to set how many GPUs to use. Ensure that the environment variable CUDA_VISIBLE_DEVICES is also set so that multiple GPUs are visible. eg. if using `--num-devices 2` then `set CUDA_VISIBLE_DEVICES=0,1` |
-| `--eager-execution` | Enable Tensorflow eager execution | [More...](https://www.tensorflow.org/guide/eager) |
 
 ## test
 
 The _test_ tool tests the neural model for an experiment. If no trained model exists in the experiment folder, the base model will be used.
 
-`usage: python -m silnlp.nmt.test [-h] [--memory-growth] [--checkpoint CHECKPOINT]`<br />
+`usage: python -m silnlp.nmt.test [-h] [--checkpoint CHECKPOINT]`<br />
 `               [--last] [--best] [--avg] [--ref-projects [project [project ...]]]`<br />
 `               [--force-infer] [--scorers [scorer [scorer ...]]]`<br />
-`               [--books BOOKS] [--by-book] [--eager-execution]`<br />
+`               [--books BOOKS] [--by-book]`<br />
 `               experiment`<br />
 
 Arguments:
@@ -86,7 +83,6 @@ Arguments:
 | Argument | Purpose | Description |
 | --- | --- | --- |
 | `experiment` | Experiment name | The name of the experiment to test.  The experiment name must correspond to a subfolder in the `SIL_NLP_DATA_PATH > MT > experiments` folder. |
-| `--memory growth` | Enable memory growth | With this option GPU memory is allocated to the model training as required. Without this option all the available GPU memory will be reserved for training from the start. Use this option in order to simultaneously train multiple models on a single GPU. |
 | `--checkpoint CHECKPOINT` | Test specified checkpoint | Use the specified checkpoint (e.g., '--checkpoint 6000') to generate target language predictions from the test set.  The specified checkpoint must be available in the `run` subfolder of the specified experiment. |
 | `--last` | Test the last checkpoint | Use the last training checkpoint to generate target language predictions. |
 | `--best` | Test the best checkpoint | Use the best training checkpoint to generate target language predictions.  The best checkpoint must be available in the `run > export` subfolder of the specified experiment. |
@@ -96,7 +92,6 @@ Arguments:
 | `--scorers [scorer [scorer ...]]` | Set scorers | Specifies the list of scorers to be used on the predictions.  Options are 'bleu' (default), 'sentencebleu', 'chrf3', 'chrf3+', 'chrf3++', 'meteor', 'ter', 'wer', and 'spbleu'. |
 | `--books BOOKS` | Books to score | Specifies one or more books/chapters to be scored.  When this option is used, the _test_ tool will generate predictions for the entire target language test set, but provide a score only for the specified book(s)/chapter(s).  Book must be specified using the 3 character abbreviations from the [USFM 3.0 standard](https://ubsicap.github.io/usfm/identification/books.html) (e.g., "GEN" for Genesis) and follow the syntax found [here](https://github.com/sillsdev/silnlp/wiki/Configure-a-model#alternative-syntax-for-corpus_books-and-test_books-to-use-chapter-specification-book-ranges-and-subtraction).|
 | `--by-book` | Score individual books | In addition to providing an overall score for all the books in the test set, provide individual scores for each book in the test set.  If this option is used in combination with the `--books` option, individual scores are provided for each of the specified books. |
-| `--eager-execution` | Enable Tensorflow eager execution | [More...](https://www.tensorflow.org/guide/eager) |
 
 ## translate
 
@@ -108,13 +103,13 @@ The _translate_ tool uses a trained neural model to translate text to a new lang
 
 The command line arguments for each of these scenarios are described below.
 
-`usage: python -m silnlp.nmt.translate [-h] [--memory-growth] [--checkpoint CHECKPOINT]`<br />
+`usage: python -m silnlp.nmt.translate [-h] [--checkpoint CHECKPOINT]`<br />
 `                    [--src SRC] [--trg TRG]`<br />
 `                    [--src-prefix SRC_PREFIX] [--trg-prefix TRG_PREFIX] [--start-seq START_SEQ] [--end-seq END_SEQ]`<br />
 `                    [--src-project SRC_PROJECT] [--trg-project TRG_PROJECT]`<br />
 `                    [--books BOOKS] [--src-iso LANG] [--trg-iso LANG]`<br />
 `                    [--include-inline-elements] [--stylesheet-field-update ACTION] [--multiple-translations]`<br />
-`                    [--eager-execution] [--clearml-queue QUEUE] [--debug] [--commit ID]`<br />
+`                    [--clearml-queue QUEUE] [--debug] [--commit ID]`<br />
 `                    experiment`<br />
 
 
@@ -127,8 +122,6 @@ Arguments:
 | Argument | Purpose | Description |
 | --- | --- | --- |
 | `experiment` | Experiment name | The name of the experiment folder with the model to be used for translating the source text.  The experiment name must correspond to a subfolder in the `SIL_NLP_DATA_PATH > MT > experiments` folder.  The model must be one that supports a single target language (i.e., there is no target language argument for this scenario). |
-| `--memory growth` | Enable memory growth | With this option GPU memory is allocated to the model training as required. Without this option all the available GPU memory will be reserved for training from the start. Use this option in order to simultaneously train multiple models on a single GPU. |
-| `--eager-execution` | Enable Tensorflow's eager execution | [More...](https://www.tensorflow.org/guide/eager) |
 | `--checkpoint CHECKPOINT` | Test specified checkpoint | Use the specified checkpoint to generate target language predictions from the test set.  A particular checkpoint number can specified (e.g., '--checkpoint 6000'), or logical checkpoint can be specified ('best', 'last', or 'avg').  The requested checkpoint must be available in the `run` subfolder of the specified experiment. |
 | `--src SRC` | Source file | Name of a text file with the source language sentences to be translated (one sentence per line).  The _translate_ tool looks for the file in the current working directory or, if a full/relative path is specified, it looks for the file in the specified folder.   Each line in the specified source file is translated and written to the specified target file. |
 | `--trg TRG` | Target file | Name of the text file where the translated sentences will be written (one per line). |
@@ -148,8 +141,6 @@ Arguments:
 | Argument | Purpose | Description |
 | --- | --- | --- |
 | `experiment` | Experiment name | The name of the experiment folder with the model to be used for translating the source text.  The experiment name must correspond to a subfolder in the `SIL_NLP_DATA_PATH > MT > experiments` folder.  The model must be one that supports a single target language (i.e., there is no target language argument for this scenario). |
-| `--memory growth` | Enable memory growth | With this option GPU memory is allocated to the model training as required. Without this option all the available GPU memory will be reserved for training from the start. Use this option in order to simultaneously train multiple models on a single GPU. |
-| `--eager-execution` | Enable Tensorflow's eager execution | [More...](https://www.tensorflow.org/guide/eager) |
 | `--checkpoint CHECKPOINT` | Test specified checkpoint | Use the specified checkpoint to generate target language predictions from the test set.  A particular checkpoint number can specified (e.g., '--checkpoint 6000'), or logical checkpoint can be specified ('best', 'last', or 'avg').  The requested checkpoint must be available in the `run` subfolder of the specified experiment. |
 | `--src-prefix SRC_PREFIX` | Source file prefix (e.g., de-news2019-) | The file name prefix for the source files.  The _translate_ tool looks for the sequence of source files in the current working directory. |
 | `--trg-prefix TRG_PREFIX` | Target file prefix (e.g., en-news2019-) | The file name prefix for the target files.  The _translate_ tool will write the translated text to a series of files with this specified file name prefix; the translated files will be written to the current working directory. |
@@ -171,8 +162,6 @@ Arguments:
 | Argument | Purpose | Description |
 | --- | --- | --- |
 | `experiment` | Experiment name | The name of the experiments to test.  The experiment name must correspond to a subfolder in the `SIL_NLP_DATA_PATH > MT > experiments` folder. |
-| `--memory growth` | Enable memory growth | With this option GPU memory is allocated to the model training as required. Without this option all the available GPU memory will be reserved for training from the start. Use this option in order to simultaneously train multiple models on a single GPU. |
-| `--eager-execution` | Enable Tensorflow's eager execution | [More...](https://www.tensorflow.org/guide/eager) |
 | `--checkpoint CHECKPOINT` | Test specified checkpoint | Use the specified checkpoint to generate target language predictions from the test set.  A particular checkpoint number can specified (e.g., '--checkpoint 6000'), or logical checkpoint can be specified ('best', 'last', or 'avg').  The requested checkpoint must be available in the `run` subfolder of the specified experiment. |
 | `--src-project SRC_PROJECT` | The source project to translate | The name of the source Paratext project.  The project name must correspond to a subfolder in the `SIL_NLP_DATA_PATH > Paratext > projects` folder. |
 | `--trg-project TRG_PROJECT` | Target project | The name of the target Paratext project that will fill in missing text for books that are not entirely translated.  The project name must correspond to a subfolder in the `SIL_NLP_DATA_PATH > Paratext > projects` folder. |
