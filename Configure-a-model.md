@@ -379,7 +379,7 @@ train:
 
 
 # How to configure translation requests for a model.
-Using the `--translate` option when running an experiment allows drafts to be created immediately following the training of a model. The configuration for each transalation request must be specified in `translate_config.yml` in the experiment folder. The behavior of this process is identical to using the `translate.py` script, and so the possible arguments for a configuration match the command line options of the script (With the exception of the `memory_growth`, `eager_execution`, `clearml_queue`, and `debug` options). The format of `translate_config.yml` is a list of dictionaries, where each dictionary represents a translation request. See example below, as well as the [`translate.py` usage documentation](https://github.com/sillsdev/silnlp/wiki/NMT:-Usage#translate) for descriptions of the arguments.
+Using the `--translate` option when running an experiment allows drafts to be created immediately following the training of a model. The configuration for each transalation request must be specified in `translate_config.yml` in the experiment folder. The behavior of this process is identical to using the `translate.py` script, and so the possible arguments for a configuration match the command line options of the script (With the exception of the `clearml_queue`, and `debug` options). The format of `translate_config.yml` is a list of dictionaries, where each dictionary represents a translation request. See example below, as well as the [`translate.py` usage documentation](https://github.com/sillsdev/silnlp/wiki/NMT:-Usage#translate) for descriptions of the arguments.
 
 ```
 translate:
