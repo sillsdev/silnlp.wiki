@@ -327,7 +327,7 @@ Other Arguments:
 `model`: Required argument. Name of base model to be used. Defined at the top level of the config, i.e. at the same level as `data`, `eval`, etc..
 
 ### Params
-HF Arguments: `adafactor`, `adam_beta1`, `adam_beta2`, `adam_epsilon`, `full_determinism`, `generation_max_length`, `generation_num_beams`, `label_smoothing_factor=0.2`, `learning_rate`, `lr_scheduler_type`, `max_grad_norm`, `optim="adamw_torch"`, `warmup_ratio`, `warmup_steps=4000`, `weight_decay`
+HF Arguments: `adafactor`, `adam_beta1`, `adam_beta2`, `adam_epsilon`, `full_determinism`, `generation_max_length`, `generation_num_beams`, `label_smoothing_factor=0.2`, `learning_rate`, `lr_scheduler_type`, `max_grad_norm`, `optim="adamw_torch"`, `warmup_ratio`, `warmup_steps=4000`, `weight_decay`, `attn_implementation="eager"`
 
 Other Arguments:
 - `activation_dropout=0.0`: Dropout rate for activation layers.
