@@ -24,7 +24,6 @@
         "module": "silnlp.nmt.translate",
         "args": [
             "experiment_dir",
-            "--memory-growth",
             "--clearml-queue",
             "jobs_backlog",
             "--src-project",
