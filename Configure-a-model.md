@@ -327,7 +327,7 @@ Other Arguments:
 `model`: Required argument. Name of base model to be used. Defined at the top level of the config, i.e. at the same level as `data`, `eval`, etc..
 
 ### Params
-HF Arguments: `adafactor`, `adam_beta1`, `adam_beta2`, `adam_epsilon`, `full_determinism`, `generation_max_length`, `generation_num_beams`, `label_smoothing_factor=0.2`, `learning_rate`, `lr_scheduler_type`, `max_grad_norm`, `optim="adamw_torch"`, `warmup_ratio`, `warmup_steps=4000`, `weight_decay`, `attn_implementation="eager"`
+HF Arguments: `adafactor`, `adam_beta1`, `adam_beta2`, `adam_epsilon`, `full_determinism`, `generation_max_length`, `generation_num_beams`, `label_smoothing_factor=0.2`, `learning_rate`, `lr_scheduler_type`, `max_grad_norm`, `optim="adamw_torch"`, `warmup_ratio`, `warmup_steps=4000`, `weight_decay`, `attn_implementation="sdpa"`
 
 Other Arguments:
 - `activation_dropout=0.0`: Dropout rate for activation layers.
@@ -344,7 +344,7 @@ HF Arguments: `gradient_accumulation_steps=4`, `gradient_checkpointing=True`, `"
 - `num_train_epochs=3.0`: Total number of training epochs to perform (if not an integer, will perform the decimal part percents of the last epoch before stopping training).
 - `per_device_train_batch_size=16`: The batch size per GPU core/CPU for training.
 - `save_steps=1000`: Number of updates steps before two checkpoint saves if save_strategy="steps". Should be an integer or a float in range [0,1). If smaller than 1, will be interpreted as ratio of total training steps.
-- `attn_implementation="eager"`: Sets the attention implementation for a model. Possible values are `"sdpa"`, `"eager"`, or `"flash_attention_2"`. Note that `"flash_attention_2"` is not currently compatible with NLLB.
+- `attn_implementation="sdpa"`: Sets the attention implementation for a model. Possible values are `"sdpa"`, `"eager"`, or `"flash_attention_2"`. Note that `"flash_attention_2"` is not currently compatible with NLLB.
 
 Other Arguments:
 - `auto_grad_acc=False`: Find and use the largest possible batch size and adjust the number of gradient accumulation steps accordingly to maintain an effective batch size of 64. The `per_device_train_batch_size` and `gradient_accumulation_steps` arguments are ignored while using this option.
