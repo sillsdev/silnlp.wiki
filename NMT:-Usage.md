@@ -56,7 +56,7 @@ Arguments:
 
 The _train_ tool trains a neural model for one or more specified experiments.  The experiment's configuration file (_config.yml_) and the data files created by the _preprocess_ tool are used to control the training process.
 
-`usage: python -m silnlp.nmt.train [-h] [--diable-mixed-precision]`<br />
+`usage: python -m silnlp.nmt.train [-h] [--disable-mixed-precision]`<br />
 `                [--num-devices NUM_DEVICES]`<br />
 `                experiments [experiments ...]`<br />
 
