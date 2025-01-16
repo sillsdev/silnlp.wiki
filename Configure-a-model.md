@@ -278,7 +278,7 @@ Definitions of every configurable experiment parameter and their default values.
   - `test_size=250`: Size of test split. If `test_size` is a float between 0 and 1, it will be interpreted as a ratio of the total size, otherwise if it is >1 or an integer, it will be interpreted as an absolute size.
   - `trg`: Required argument. List of targets. See `src`.
   - `type="train,test,val"`: What the data in the corpus pair will be used for. Possible values are any combination of `train`, `test`, and `val`.
-  - `use_test_set_from=""`: Use the set of verses in the given experiment's test set for this experiment.
+  - `use_test_set_from=""`: Use the set of verses in the given experiment's test set for this experiment. Use a `/` to separate folders in the path, `\` seems to work locally, but not on ClearML.
   - `val_size=250`: Size of evaluation split. If `val_size` is a float between 0 and 1, it will be interpreted as a ratio of the total size, otherwise if it is >1 or an integer, it will be interpreted as an absolute size.
 - `lang_codes`: Mapping of ISO language codes to their NLLB equivalents for each language included in the data. See example below.
   ```
