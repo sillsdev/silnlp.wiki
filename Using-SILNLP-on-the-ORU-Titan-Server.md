@@ -7,7 +7,7 @@ By default, the time limit for each task is set to 18 hours. However, this can b
 
 # Option 2: Jupyter Notebook Setup
 
-Login in at https://ood.orca.oru.edu/pun/sys/dashboard and start a Jupyter Lab session in the `Interactive apps > Jupyter Notebook` tab using account "sil," partition "gpu," some number of hours, and 1 node. Once in the session, open up a terminal to complete the rest of the setup.
+Login in at [ood.orca.offn.onenet.net](http://ood.orca.offn.onenet.net/) and start a Jupyter Lab session in the `Interactive apps > Jupyter Notebook` tab using account "sil," partition "gpu," some number of hours, and 1 node. Once in the session, open up a terminal to complete the rest of the setup.
 
 ## Create SILNLP caches
 
