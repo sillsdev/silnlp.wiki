@@ -42,7 +42,7 @@ The combination of the above tells us:
 
 # How the terms are used
 
-The preprocess step appends terms to the training data.
+The preprocess step appends terms to the end of the training data if the terms files exist for both the source and target languages.
 
 Using the ABP example, here are snippets from the detokenized training files where it transitions from the end of Revelation to the start of the terms. In this context we are translating from English (NIV11R) to ABP:
 
@@ -152,11 +152,3 @@ From this the file `ABP-vrefs.txt` gets this line:
 ```
 JHN 1:41	JHN 4:25
 ```
-
-# TODO
-
-To understand - in this example we were training a model from English to ABP and there were no term files for English as it came from an NIV Paratext project without those files.
-
-But because the gloss is in English, there are still terms.
-
-If the source language wasn't English and no terms are available, would it just omit adding terms to the training data?
