@@ -91,8 +91,8 @@ In this example, the 4 term files came from the paratext project for ABP by runn
 
 If the paratext project has the file `TermRenderings.xml`, then these files will be generated:
 
-- {project name}-metadata.txt
-- {iso}-{project name}-{list type}-renderings.txt (line 6)
+- `{project name}-metadata.txt`
+- `{iso}-{project name}-{list type}-renderings.txt`
 
 In the ABP example, `TermRenderings.xml` has this block for "Μεσσίας-1":
 
@@ -116,16 +116,15 @@ Other terms considered:</Notes>
   <Denials />
 </TermRendering>
 ```
-
-From that it knows the term renders to "Mesias" in ABP.
-
-This is what generates the ABP-metadata.txt and abp-ABP-Project-renderings.txt above.
+This term entry from the example `TermRenderings.xml` is reformatted and put into the `ABP-metadata.txt` and `abp-ABP-Project-renderings.txt` files, rendering the term `"Μεσσίας-1"` as `"Mesias"` for use in the training text.
 
 ### ProjectBiblicalTerms.xml
 
-If this file is present, then the English gloss and verse references for the term can be determined.
+If the Paratext project has the file `ProjectBiblicalTerms.xml`, then the gloss and verse references for the term can be determined, generating the following files:
+- `{project_name}-vrefs.txt`
+- `{iso}-{project name}-glosses.txt`
 
-For the ABP example, the term Μεσσίας-1 has this entry:
+For the ABP example, the term `Μεσσίας-1` has this entry:
 
 ```xml
 <Term Id="Μεσσίας-1">
@@ -138,10 +137,9 @@ For the ABP example, the term Μεσσίας-1 has this entry:
   </References>
 </Term>
 ```
+This term entry from the example `ProjectBiblicalTerms.xml` is reformatted, with the `<References>` section being decoded and put into `ABP-vrefs.txt` and `"Christ"` being put into `en-ABP-glosses.txt`.
 
-This generates the English gloss "Christ" for the term which goes into `en-ABP-glosses.txt`.
-
-The verse references come from pulling apart `<References>`:
+The verse references in `<References>` are decoded in this way:
 
 ```
            043  001  041  00
