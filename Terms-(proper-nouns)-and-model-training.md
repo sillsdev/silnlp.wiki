@@ -1,16 +1,14 @@
 # Terms
 
-(Draft - needs checking by an expert)
+"Terms" are primarily used to represent proper nouns found in the Bible, for example names and places. It is a concept from Paratext.
 
-"Terms" are used to represent proper nouns, for example names and places. It is a concept from paratext.
-
-At a high level, term data from paratext projects is used to help models understand how to translate proper nouns from one language to another.
+At a high level, term data from Paratext projects is used to help models understand how to translate proper nouns from one language to another.
 
 # extract_corpora
 
-The [extract_corpora.py](https://github.com/sillsdev/silnlp/blob/master/silnlp/common/extract_corpora.py) script reads a paratext project and creates extract files. In addition it can also construct up to 4 files related to terms which are put under `MT/terms` in the standard nlp data directory.
+The [extract_corpora.py](https://github.com/sillsdev/silnlp/blob/master/silnlp/common/extract_corpora.py) script reads a Paratext project and creates extract files. In addition it can also construct up to 4 files related to terms which are put under `MT/terms` in the standard nlp data directory.
 
-Below is example output from running on an ABP paratext project:
+Below is example output from running on an ABP Paratext project:
 
 ```
 MT/terms/
@@ -85,11 +83,11 @@ Note that terms aren't appended to the validation or test data.
 
 # How are term files constructed
 
-In this example, the 4 term files came from the paratext project for ABP by running `extract_corpora`. No terms were generated from the NIV11R paratext project as it is missing the term files below.
+In this example, the 4 term files came from the Paratext project for ABP by running `extract_corpora`. No terms were generated from the NIV11R Paratext project as it is missing the term files below.
 
 ### TermRenderings.xml
 
-If the paratext project has the file `TermRenderings.xml`, then these files will be generated:
+If the Paratext project has the file `TermRenderings.xml`, then these files will be generated:
 
 - `{project name}-metadata.txt`
 - `{iso}-{project name}-{list type}-renderings.txt`
@@ -157,7 +155,7 @@ JHN 1:41	JHN 4:25
 
 # TODO
 
-To understand - in this example we were training a model from English to ABP and there were no term files for English as it came from an NIV paratext project without those files.
+To understand - in this example we were training a model from English to ABP and there were no term files for English as it came from an NIV Paratext project without those files.
 
 But because the gloss is in English, there are still terms.
 
