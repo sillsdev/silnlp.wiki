@@ -152,3 +152,17 @@ From this the file `ABP-vrefs.txt` gets this line:
 ```
 JHN 1:41	JHN 4:25
 ```
+
+# Other kinds of terms
+
+Terms are not exclusively proper nouns (like names and places). Sometimes a term is a short phrase or object.
+
+Below are some examples from `S:/terms/en-Major-glosses.txt` (note some are tab delimited):
+
+- (line 2) papyrus	reeds
+- (line 46) bull	stallion
+- (line 49) strong-willed	brave	stubborn
+- (line 68) Stone of Bohan the son of Reuben
+- (line 180) miraculous sign	miracle
+- (line 343) cow	head of cattle	ox
+
