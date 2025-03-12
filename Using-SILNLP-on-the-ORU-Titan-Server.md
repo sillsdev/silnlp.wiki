@@ -1,3 +1,7 @@
+# Backblaze B2 Bucket Note
+
+Experiments running on the ORU Titan Server cannot be run from the MinIO bucket, instead you should use the Backblaze B2 bucket if you are using an S3 workspace.
+
 # Option 1: ORU Queue
 
 To use ORU's Titan Server when running clearml experiments, you can simply set the queue name for the task to `oru`. This will send it to the clearml agent on the ORU server, which will allocate a compute node and submit the task as an sbatch job. You'll still be able to view the experiment running in the ClearML Web UI and abort it if needed, just like normal.
@@ -18,7 +22,7 @@ mkdir /home/user/.cache/silnlp/projects
 
 ## Add environment variables to `.bashrc`
 
-Fill in your ClearML and AWS credentials in the corresponding variables.
+Fill in your ClearML and B2 credentials in the corresponding variables.
 ```
 echo 'export SIL_NLP_CACHE_EXPERIMENT_DIR="/home/user/.cache/silnlp/experiments"' >> ~/.bashrc
 echo 'export SIL_NLP_CACHE_PROJECT_DIR="/home/user/.cache/silnlp/projects"' >> ~/.bashrc
@@ -26,8 +30,9 @@ echo 'export SIL_NLP_DATA_PATH="/aqua-ml-data"' >> ~/.bashrc
 echo 'export CLEARML_API_HOST="https://api.sil.hosted.allegro.ai"' >> ~/.bashrc
 echo 'export CLEARML_API_ACCESS_KEY="xxxxx"' >> ~/.bashrc
 echo 'export CLEARML_API_SECRET_KEY="xxxxx"' >> ~/.bashrc
-echo 'export AWS_ACCESS_KEY_ID="xxxxx"' >> ~/.bashrc
-echo 'export AWS_SECRET_ACCESS_KEY="xxxxx"' >> ~/.bashrc
+echo 'export B2_ENDPOINT_URL=https://s3.us-east-005.backblazeb2.com' >> ~/.bashrc
+echo 'export B2_APPLICATION_KEY="xxxxx"' >> ~/.bashrc
+echo 'export B2_KEY_ID="xxxxx"' >> ~/.bashrc
 ```
 
 ## Install conda
