@@ -187,9 +187,13 @@ esac
 8. Set environment variables in `.bashrc`
     ```
     export PYTHONPATH=
-    export AWS_REGION="us-east-1"
-    export AWS_ACCESS_KEY_ID=***your access key***
-    export AWS_SECRET_ACCESS_KEY=***your secret key***
+    export MINIO_ENDPOINT_URL=https://truenas.psonet.languagetechnology.org:9000
+    export MINIO_ACCESS_KEY=xxxxxx
+    export MINIO_SECRET_KEY=xxxxxx
+    export B2_ENDPOINT_URL=https://s3.us-east-005.backblazeb2.com
+    export B2_KEY_ID=xxxxxx
+    export B2_APPLICATION_KEY=xxxxxx
+
     export SIL_NLP_DATA_PATH="/silnlp"
     export TOKENIZERS_PARALLELISM=false
     ```
@@ -278,9 +282,12 @@ ${CLEARML_POST_SETUP}
 11. Set environment variables in .bashrc
     ```
     export PYTHONPATH=
-    export AWS_REGION="us-east-1"
-    export AWS_ACCESS_KEY_ID="***your access key***"
-    export AWS_SECRET_ACCESS_KEY="***your secret key***"
+    export MINIO_ENDPOINT_URL=https://truenas.psonet.languagetechnology.org:9000
+    export MINIO_ACCESS_KEY=xxxxxx
+    export MINIO_SECRET_KEY=xxxxxx
+    export B2_ENDPOINT_URL=https://s3.us-east-005.backblazeb2.com
+    export B2_KEY_ID=xxxxxx
+    export B2_APPLICATION_KEY=xxxxxx
     export SIL_NLP_DATA_PATH="/silnlp"
     export TOKENIZERS_PARALLELISM=false
     ```
@@ -331,9 +338,12 @@ ${CLEARML_POST_SETUP}
     * Either copy it from an existing setup, or use the skeleton provided in the SILNLP repo under `scripts/clearml_agent/clearml.conf` and fill out the ClearML credentials, git credentials, worker id, worker name, and python binary (use the conda python path).
 10. Set the following environment variables
     ```
-    setx AWS_REGION "us-east-1"
-    setx AWS_ACCESS_KEY_ID "***your access key***"
-    setx AWS_SECRET_ACCESS_KEY "***your secret key***"
+    setx MINIO_ENDPOINT_URL=https://truenas.psonet.languagetechnology.org:9000
+    setx MINIO_ACCESS_KEY=xxxxxx
+    setx MINIO_SECRET_KEY=xxxxxx
+    setx B2_ENDPOINT_URL=https://s3.us-east-005.backblazeb2.com
+    setx B2_KEY_ID=xxxxxx
+    setx B2_APPLICATION_KEY=xxxxxx
     setx SIL_NLP_DATA_PATH "/silnlp"
     setx TOKENIZERS_PARALLELISM "false"
     ```
