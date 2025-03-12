@@ -48,10 +48,13 @@ and configure [NVIDIA Container Runtime for Docker](https://docs.nvidia.com/data
     * Either copy it from an existing setup, or use the skeleton provided in the SILNLP repo under `scripts/clearml_agent/clearml.conf` and fill out the ClearML credentials, git credentials, worker id, and worker name sections. Also add the following lines to the extra_docker_arguments section and fill out the access key and secret access key sections.
         ```
         extra_docker_arguments: [
-              "--env","SIL_NLP_DATA_PATH=/silnlp"
-              "--env","AWS_REGION=us-east-1",
-              "--env","AWS_ACCESS_KEY_ID=***your access key***",
-              "--env","AWS_SECRET_ACCESS_KEY=***your secret key***",
+              "--env","SIL_NLP_DATA_PATH=/silnlp",
+              "--env","B2_ENDPOINT_URL=https://s3.us-east-005.backblazeb2.com"
+              "--env","B2_KEY_ID=***your B2 access key***",
+              "--env","B2_APPLICATION_KEY=***your B2 secret key***",
+              "--env","MINIO_ENDPOINT_URL=https://truenas.psonet.languagetechnology.org:9000",
+              "--env","MINIO_ACCESS_KEY=***your MinIO access key***",
+              "--env","MINIO_SECRET_KEY=***your MinIO secret key***",
               "--env","TOKENIZERS_PARALLELISM=false",
               "-v","/home/clearml/.clearml/hf-cache:/root/.cache/huggingface"
             ]
