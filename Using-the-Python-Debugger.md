@@ -33,7 +33,7 @@
         ],
         "env": {
             "SIL_NLP_DATA_PATH": "/home/user/alternate_data_path"
-            "BUCKET_SERVICE": "B2"
+            "BUCKET_SERVICE": "minio"
         }
     },
 ],
