@@ -107,8 +107,8 @@ The command line arguments for each of these scenarios are described below.
 `                    [--src SRC] [--trg TRG]`<br />
 `                    [--src-prefix SRC_PREFIX] [--trg-prefix TRG_PREFIX] [--start-seq START_SEQ] [--end-seq END_SEQ]`<br />
 `                    [--src-project SRC_PROJECT] [--trg-project TRG_PROJECT]`<br />
-`                    [--books BOOKS] [--src-iso LANG] [--trg-iso LANG]`<br />
-`                    [--include-inline-elements] [--stylesheet-field-update ACTION] [--multiple-translations]`<br />
+`                    [--books BOOKS] [--src-iso LANG] [--trg-iso LANG] [--multiple-translations]`<br />
+`                    [--include-paragraph-markers] [--include-style-markers] [--include-embeds]`<br />
 `                    [--clearml-queue QUEUE] [--debug] [--commit ID]`<br />
 `                    experiment`<br />
 
@@ -167,9 +167,10 @@ Arguments:
 | `--trg-project TRG_PROJECT` | Target project | The name of the target Paratext project that will fill in missing text for books that are not entirely translated.  The project name must correspond to a subfolder in the `SIL_NLP_DATA_PATH > Paratext > projects` folder. |
 | `--books BOOKS` | The books to translate | A list of the books/chapters in the source Paratext project to be translated. Book identifiers should follow the [USFM 3.0 standard](https://ubsicap.github.io/usfm/identification/books.html) and the selections should follow the syntax found [here](https://github.com/sillsdev/silnlp/wiki/Configure-a-model#alternative-syntax-for-corpus_books-and-test_books-to-use-chapter-specification-book-ranges-and-subtraction). If multiple selections are being made, put the selections in quotes so that the semicolons are not misinterpreted. |
 | `--trg-iso LANG` | Target language ISO code | The ISO code for the target language. |
-| `--include-inline-elements` | Keep inline elements in USFM files | Keeps inline USFM elements such as footnotes and cross references. Default behavior is to remove these elements before translating. |
-| `--stylesheet-field-update ACTION` | Handle USFM style conflicts | What to do with the OccursUnder and TextProperties fields of a project's custom stylesheet. Possible values are 'replace', 'merge' (default), and 'ignore'. |
 | `--multiple-translations` | Produce multiple drafts | Produce a number of drafts equal to `num_drafts` in `config.yml`. The way that source and target files are specified does not need to be changed when using this. Instead, a suffix will be added to the output file, corresponding to the draft number. For example, if you specified `--books JOL`, then in the target project's `run` directory, files named `29JOL.1.SFM`, `29JOL.2.SFM`, etc. will be created. See [here](https://github.com/sillsdev/silnlp/wiki/Producing-multiple-drafts) for more details. |
+| `--include-paragraph-markers` | Place paragraph markers in verses | Uses statistical alignment to do a best-guess placement of the paragraph markers from the source USFM in the translated text. |
+| `--include-style-markers` | Place style markers in verses | Uses statistical alignment to do a best-guess placement of the style markers from the source USFM in the translated text. |
+| `--include-embeds` | Transfer embeds | Places the embeds from the source USFM at the ends of the respective verses in the output. Embeds are defined as the sections of text that we do not want to translate but are still potentially useful to have in the output. Examples of this are footnotes, cross references, and remarks. |
 | `--clearml-queue QUEUE` | ClearML queue | Run remotely on ClearML queue.  Default: None - don't register with ClearML.  The queue 'local' will run it locally and register it with ClearML. |
 | `--debug` | Show debug information | Show information about the environment variables and arguments. |
 | `--commit ID` | Commit ID | The silnlp git commit id with which to run a remote job. |
