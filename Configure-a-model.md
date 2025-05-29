@@ -308,8 +308,8 @@ Definitions of every configurable experiment parameter and their default values.
 
 
 ### Eval
-HF Arguments: `eval_accumulation_steps`, `eval_delay`, `eval_steps=1000`, `evaluation_strategy=steps`, `greater_is_better`, `include_inputs_for_metrics`, `load_best_model_at_end=True`, `per_device_eval_batch_size=16`, `predict_with_generate=True`
-- `eval_steps=1000`: Number of update steps between two evaluations if evaluation_strategy=steps. Should be an integer or a float in range [0,1). If smaller than 1, will be interpreted as ratio of total training steps.
+HF Arguments: `eval_accumulation_steps`, `eval_delay`, `eval_steps=1000`, `eval_strategy=steps`, `greater_is_better`, `include_inputs_for_metrics`, `load_best_model_at_end=True`, `per_device_eval_batch_size=16`, `predict_with_generate=True`
+- `eval_steps=1000`: Number of update steps between two evaluations if eval_strategy=steps. Should be an integer or a float in range [0,1). If smaller than 1, will be interpreted as ratio of total training steps.
 - `metric_for_best_model=bleu`: Metric to use for evaluation during training. Supported values in silnlp are 'bleu', 'chrf3', 'chrf3+', and 'chrf3++'.
 
 Other Arguments:
