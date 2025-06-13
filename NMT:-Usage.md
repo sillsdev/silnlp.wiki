@@ -177,7 +177,7 @@ Arguments:
 
 # Assessing Data Suitability for Training a Model
 
-## analyze_project_pairs
+## analyze
 
 Gets verse counts and computes alignment scores for pairs of biblical texts. Outputs the raw counts/scores and optionally summarizes the information in Excel files
 
@@ -185,7 +185,7 @@ Configuration information: The script functions the same way as an experiment in
 
 \*It will also optionally look at the "model" field to check if the model was trained on any data with the same script as the given data.
 
-`usage: python -m silnlp.nmt.analyze_project_pairs [-h] [--create-summaries] [--recalculate] `<br />
+`usage: python -m silnlp.common.analyze [-h] [--create-summaries] [--recalculate] `<br />
 `               [--deutero] [--clearml-queue QUEUE] experiment`<br />
 
 Arguments:
@@ -196,7 +196,7 @@ Arguments:
 | `--create-summaries` | Create summary Excel files | Creates two files, one more general file containing verse counts and high level alignment stats, and another with a more in-depth breakdown of the alignment scores. |
 | `--recalculate` | Force recalculation of all verse counts and alignment scores | Verse counts are cached globally but alignments will always be created from scratch the first time a given experiment is run and will be stored in the experiment folder. |
 | `--deutero` | Include books from the Deuterocanon | A warning message will be printed for each text that has books from the Deuterocanon when this option is not used. |
-| `--clearml-queue QUEUE` | ClearML queue | Run remotely on ClearML queue.  Default: None - don't register with ClearML.  The queue 'local' will run it locally and register it with ClearML. `analyze_project_pairs` is a CPU-intensive script that will not benefit from (and in fact will probably be slowed down by) a GPU-only queue. |
+| `--clearml-queue QUEUE` | ClearML queue | Run remotely on ClearML queue.  Default: None - don't register with ClearML.  The queue 'local' will run it locally and register it with ClearML. `analyze` is a CPU-intensive script that will not benefit from (and in fact will probably be slowed down by) a GPU-only queue. |
 
 # Analyzing experiment metadata
 
@@ -284,3 +284,26 @@ Arguments:
 | `--preserve-case` | Score predictions with case preserved | Preserve case when calculating the sentence-level BLEU score for the source/target sentence pairs.  By default, the tool will lower case the source and target.  Note that this behavior is secondary to the source / target case settings specified in the _config.yml_ file; if those settings specified lower casing, then this argument has no effect. |
 | `--tokenize TOKENIZE` | Sacrebleu tokenizer (none,13a,intl,zh,ja-mecab,char) | Specifies the Sacrebleu tokenizer that will be used to calculate the sentence-level BLEU score for each source/target sentence pair.  (Default: 13a) |
 | `--scorers [scorer [scorer ...]]` | List of scorers | Specifies the list of scorers to be used on the predictions.  Options are 'bleu' (default), 'sentencebleu', 'chrf3', 'chrf3+', 'chrf3++', 'meteor', 'ter', 'wer', and 'spbleu'. |
+
+# Translation Post-processing
+
+## postprocess_draft
+
+Apply some set of post-processing options to a translation of a USFM file. Can be used with none of the post-processing options to undo existing post-processing.
+
+`usage: python -m silnlp.common.postprocess_draft [-h] source_or_experiment [--draft DRAFT]  [--output-folder OUTPUT_FOLDER] [--book BOOK] `<br />
+`               [--include-paragraph-markers] [--include-style-markers] [--include-embeds] `<br />
+`               [--clearml-queue QUEUE] `<br />
+
+Arguments:
+
+| Argument | Purpose | Description |
+| --- | --- | --- |
+| `source_or_experiment` | Source USFM file or experiment name | If in a Paratext project, the project settings will be used when reading the files. If an experiment directory, will use the translate config to find source and draft files. |
+| `--draft DRAFT` | Translated file | Path of the draft USFM file that postprocessing will be applied to. Must have the exact same USFM structure as 'source_or_experiment', which it will if it is a draft from that source. This option will be ignored if 'source_or_experiment' is an experiment directory. |
+| `--output-folder OUTPUT_FOLDER` | Location of output | Defaults to the folder of the original draft. |
+| `--book BOOK` | Book ID | 3-letter book id of the book being evaluated, e.g. MAT. Only necessary if 'source_or_experiment' is a file not in a Paratext project directory. |
+| `--include-paragraph-markers` | Place paragraph markers in verses | Uses statistical alignment to do a best-guess placement of the paragraph markers from the source USFM in the translated text. |
+| `--include-style-markers` | Place style markers in verses | Uses statistical alignment to do a best-guess placement of the style markers from the source USFM in the translated text. |
+| `--include-embeds` | Transfer embeds | Places the embeds from the source USFM at the ends of the respective verses in the output. Embeds are defined as the sections of text that we do not want to translate but are still potentially useful to have in the output. Examples of this are footnotes, cross references, and remarks. |
+| `--clearml-queue QUEUE` | ClearML queue | Run remotely on ClearML queue. If using this option, 'source_or_experiment' must point to an experiment folder. Default: None - don't register with ClearML.  The queue 'local' will run it locally and register it with ClearML. `postprocess_draft` is a CPU-intensive script that will not benefit from (and in fact will probably be slowed down by) a GPU-only queue. |
