@@ -291,7 +291,8 @@ Arguments:
 
 Apply some set of post-processing options to a translation of a USFM file. Can be used with none of the post-processing options to undo existing post-processing.
 
-`usage: python -m silnlp.common.postprocess_draft [-h] source_or_experiment [--draft DRAFT]  [--output-folder OUTPUT_FOLDER] [--book BOOK] `<br />
+`usage: python -m silnlp.common.postprocess_draft [-h] source_or_experiment [--draft DRAFT] `<br />
+`               [--output-folder OUTPUT_FOLDER] [--book BOOK] `<br />
 `               [--include-paragraph-markers] [--include-style-markers] [--include-embeds] `<br />
 `               [--clearml-queue QUEUE] `<br />
 
