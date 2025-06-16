@@ -291,7 +291,8 @@ Arguments:
 
 Apply some set of post-processing options to a translation of a USFM file. Can be used with none of the post-processing options to undo existing post-processing.
 
-`usage: python -m silnlp.common.postprocess_draft [-h] source_or_experiment [--draft DRAFT] `<br />
+`usage: python -m silnlp.common.postprocess_draft [-h] `<br />
+`               [--experiment EXPERIMENT] [--source SOURCE] [--draft DRAFT] `<br />
 `               [--output-folder OUTPUT_FOLDER] [--book BOOK] `<br />
 `               [--include-paragraph-markers] [--include-style-markers] [--include-embeds] `<br />
 `               [--clearml-queue QUEUE] `<br />
@@ -300,11 +301,12 @@ Arguments:
 
 | Argument | Purpose | Description |
 | --- | --- | --- |
-| `source_or_experiment` | Source USFM file or experiment name | If in a Paratext project, the project settings will be used when reading the files. If an experiment directory, will use the translate config to find source and draft files. |
-| `--draft DRAFT` | Translated file | Path of the draft USFM file that postprocessing will be applied to. Must have the exact same USFM structure as 'source_or_experiment', which it will if it is a draft from that source. This option will be ignored if 'source_or_experiment' is an experiment directory. |
+| `--experiment EXPERIMENT` | Experiment name | Will use the experiment's translate config to find source and draft files. |
+| `--source SOURCE` | Source USFM file | If in a Paratext project, the project settings will be used when reading the files. This option will be ignored if '--experiment' is used. |
+| `--draft DRAFT` | Translated USFM file | Path of the draft USFM file that postprocessing will be applied to. Must have the exact same USFM structure as '--source', which it will if it is a draft from that source. This option will be ignored if '--experiment' is used. |
 | `--output-folder OUTPUT_FOLDER` | Location of output | Defaults to the folder of the original draft. |
-| `--book BOOK` | Book ID | 3-letter book id of the book being evaluated, e.g. MAT. Only necessary if 'source_or_experiment' is a file not in a Paratext project directory. |
+| `--book BOOK` | Book ID | 3-letter book id of the book being evaluated, e.g. MAT. Only necessary if '--source' is used and is not a file in a Paratext project directory. |
 | `--include-paragraph-markers` | Place paragraph markers in verses | Uses statistical alignment to do a best-guess placement of the paragraph markers from the source USFM in the translated text. |
 | `--include-style-markers` | Place style markers in verses | Uses statistical alignment to do a best-guess placement of the style markers from the source USFM in the translated text. |
 | `--include-embeds` | Transfer embeds | Places the embeds from the source USFM at the ends of the respective verses in the output. Embeds are defined as the sections of text that we do not want to translate but are still potentially useful to have in the output. Examples of this are footnotes, cross references, and remarks. |
-| `--clearml-queue QUEUE` | ClearML queue | Run remotely on ClearML queue. If using this option, 'source_or_experiment' must point to an experiment folder. Default: None - don't register with ClearML.  The queue 'local' will run it locally and register it with ClearML. `postprocess_draft` is a CPU-intensive script that will not benefit from (and in fact will probably be slowed down by) a GPU-only queue. |
+| `--clearml-queue QUEUE` | ClearML queue | Run remotely on ClearML queue. If using this option, '--experiment' must also be used. Default: None - don't register with ClearML.  The queue 'local' will run it locally and register it with ClearML. `postprocess_draft` is a CPU-intensive script that will not benefit from (and in fact will probably be slowed down by) a GPU-only queue. |
