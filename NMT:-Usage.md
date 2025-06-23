@@ -284,6 +284,8 @@ Arguments:
 | `--preserve-case` | Score predictions with case preserved | Preserve case when calculating the sentence-level BLEU score for the source/target sentence pairs.  By default, the tool will lower case the source and target.  Note that this behavior is secondary to the source / target case settings specified in the _config.yml_ file; if those settings specified lower casing, then this argument has no effect. |
 | `--tokenize TOKENIZE` | Sacrebleu tokenizer (none,13a,intl,zh,ja-mecab,char) | Specifies the Sacrebleu tokenizer that will be used to calculate the sentence-level BLEU score for each source/target sentence pair.  (Default: 13a) |
 | `--scorers [scorer [scorer ...]]` | List of scorers | Specifies the list of scorers to be used on the predictions.  Options are 'bleu' (default), 'sentencebleu', 'chrf3', 'chrf3+', 'chrf3++', 'meteor', 'ter', 'wer', and 'spbleu'. |
+| `--confidence` | Show confidence scores | Show confidence scores |
+| `--chapter-score` | Show scores in chapters rather than in verses | Show scores in chapters rather than in verses |
 
 # Translation Post-processing
 
