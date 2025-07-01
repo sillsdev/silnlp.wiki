@@ -391,6 +391,25 @@ translate:
 ```
 - In this example, the first request will translate 1 John from the experiment's source project to the target language. The second request will translate the specified chapters in the NASB to the target language, filling in incomplete books with text from the NNRV.
 
+## How to configure translation post-processing requests
+Similar to the `translate` section of a translate config, the `postprocess` section can contain several post-processing requests. Each post-processing request will be applied to each book drafted by each translate request. If there are some number of post-processing requests, a base draft with no post-processing applied to it will be saved for each draft.
+```
+translate:
+- src_project: NASB
+  trg_project: NNRV
+  books: 1JN
+postprocess:
+- include_paragraph_markers: True
+- include_paragraph_markers: True
+  include_style_markers: True
+  include_embeds: True
+```
+
+### Description of post-processing options
+- `include_paragraph_markers`: Uses statistical alignment to do a best-guess placement of mid-verse paragraph markers from the source USFM in the translated text.
+- `include_style_markers`: Uses statistical alignment to do a best-guess placement of the style markers from the source USFM in the translated text.
+- `include_embeds`: Places the embeds from the source USFM at the ends of the respective verses in the tranlsated text. Embeds are defined as the sections of text that we do not want to translate but are still potentially useful to have in the output. Examples of this are footnotes, cross references, and remarks.
+
 # Using the legacy learning rate configuration
 Originally, the default configuration for training a model in silnlp used a small learning rate and a large number of maximum steps, and rather than training each model for the maximum amount of steps, it used "early stopping" to detect when the model was adequately trained by comparing the model's evaluation scores over the course of training. The default configuration has since been updated to use a larger learning rate and a smaller number of maximum steps, and models are now always trained for the maximum number of steps. While models now train for much fewer steps (5k steps vs. 10-20k steps), the adjustments made to the learning rate and learning rate schedule allow the models to achieve equal performance compared to the previous setup in the majority of cases. However, there are still some situations, mainly more experimental ones, where the original configuration is better suited for the task. In that case, the original behavior can be restored by adding the below fields to their respective sections in the configuration file of an experiment. The current default values are also given for comparison.
 
