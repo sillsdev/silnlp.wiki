@@ -14,13 +14,21 @@ To connect to GPUs in the Dallas server, you will need a VPN connection.
 ### Usage
 Launch a sesison with silnlp's published docker image to have a pre-configured environment to work in:
 ```
-clearml-session --docker ghcr.io/sillsdev/silnlp:0.1.12
+clearml-session --docker ghcr.io/sillsdev/silnlp:latest
 ```
-* Replace the above version number with the most recent release.
 
 Once the session has been set up, you will be given links to the JupyterLab and VS Code sessions, as well as a port number and password for SSH.
 
-Once in the session, run `git pull` in a terminal to get the most recent version of silnlp.
+### Running silnlp scripts
 
-### Known issues
-1. Launching a session with version "latest" rather than an explicit number will cause the session to fail.
+1. Get latest code
+    * Run `git pull` in a terminal to get the most recent version of silnlp
+    * To work on a specific branch, run `git fetch origin` and `git checkout branch_name`
+2. Install necessary libraries
+    ```
+    curl -sSL https://install.python-poetry.org | python - --version 1.7.1
+    export PATH="/root/.local/bin:$PATH"
+    poetry export -f requirements.txt --output requirements.txt
+    pip install -r requirements.txt
+    ```
+3. Run scripts with `--clearml-queue local` to have them logged on ClearML without sending the job to another GPU.
