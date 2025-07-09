@@ -404,6 +404,7 @@ postprocess:
   include_style_markers: True
   include_embeds: True
 ```
+- In this example, 3 versions of the same 1JN draft will be produced: a base draft, a draft with paragraph markers placed, and a draft with paragraph and style markers placed and embeds included at the ends of verses.
 
 ### Description of post-processing options
 - `include_paragraph_markers`: Uses statistical alignment to do a best-guess placement of mid-verse paragraph markers from the source USFM in the translated text.
