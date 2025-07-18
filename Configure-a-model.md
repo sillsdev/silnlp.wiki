@@ -399,17 +399,17 @@ translate:
   trg_project: NNRV
   books: 1JN
 postprocess:
-- include_paragraph_markers: True
-- include_paragraph_markers: True
+- paragraph_behavior: place
+- paragraph_behavior: place
   include_style_markers: True
   include_embeds: True
 ```
 - In this example, 3 versions of the same 1JN draft will be produced: a base draft, a draft with paragraph markers placed, and a draft with paragraph and style markers placed and embeds included at the ends of verses.
 
 ### Description of post-processing options
-- `include_paragraph_markers`: Uses statistical alignment to do a best-guess placement of mid-verse paragraph markers from the source USFM in the translated text.
-- `include_style_markers`: Uses statistical alignment to do a best-guess placement of the style markers from the source USFM in the translated text.
-- `include_embeds`: Places the embeds from the source USFM at the ends of the respective verses in the tranlsated text. Embeds are defined as the sections of text that we do not want to translate but are still potentially useful to have in the output. Examples of this are footnotes, cross references, and remarks.
+- `paragraph_behavior='end'`: Possible values are 'end', 'place', and 'strip'. The 'place' option uses statistical alignment to do a best-guess placement of mid-verse paragraph markers from the source USFM in the translated text. 'end' moves mid-verse paragraph markers to the ends of verses and 'strip' removes them completely.
+- `include_style_markers=False`: If `True`, uses statistical alignment to do a best-guess placement of the style markers from the source USFM in the translated text.
+- `include_embeds=False`: If `True`, places the embeds from the source USFM at the ends of the respective verses in the translated text. Embeds are defined as the sections of text that we do not want to translate but are still potentially useful to have in the output. Examples of this are footnotes, cross references, and remarks.
 
 # Using the legacy learning rate configuration
 Originally, the default configuration for training a model in silnlp used a small learning rate and a large number of maximum steps, and rather than training each model for the maximum amount of steps, it used "early stopping" to detect when the model was adequately trained by comparing the model's evaluation scores over the course of training. The default configuration has since been updated to use a larger learning rate and a smaller number of maximum steps, and models are now always trained for the maximum number of steps. While models now train for much fewer steps (5k steps vs. 10-20k steps), the adjustments made to the learning rate and learning rate schedule allow the models to achieve equal performance compared to the previous setup in the majority of cases. However, there are still some situations, mainly more experimental ones, where the original configuration is better suited for the task. In that case, the original behavior can be restored by adding the below fields to their respective sections in the configuration file of an experiment. The current default values are also given for comparison.
