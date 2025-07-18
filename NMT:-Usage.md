@@ -108,7 +108,7 @@ The command line arguments for each of these scenarios are described below.
 `                    [--src-prefix SRC_PREFIX] [--trg-prefix TRG_PREFIX] [--start-seq START_SEQ] [--end-seq END_SEQ]`<br />
 `                    [--src-project SRC_PROJECT] [--trg-project TRG_PROJECT]`<br />
 `                    [--books BOOKS] [--src-iso LANG] [--trg-iso LANG] [--multiple-translations]`<br />
-`                    [--include-paragraph-markers] [--include-style-markers] [--include-embeds]`<br />
+`                    [--paragraph-behavior BEHAVIOR] [--include-style-markers] [--include-embeds]`<br />
 `                    [--clearml-queue QUEUE] [--debug] [--commit ID]`<br />
 `                    experiment`<br />
 
@@ -168,7 +168,7 @@ Arguments:
 | `--books BOOKS` | The books to translate | A list of the books/chapters in the source Paratext project to be translated. Book identifiers should follow the [USFM 3.0 standard](https://ubsicap.github.io/usfm/identification/books.html) and the selections should follow the syntax found [here](https://github.com/sillsdev/silnlp/wiki/Configure-a-model#alternative-syntax-for-corpus_books-and-test_books-to-use-chapter-specification-book-ranges-and-subtraction). If multiple selections are being made, put the selections in quotes so that the semicolons are not misinterpreted. |
 | `--trg-iso LANG` | Target language ISO code | The ISO code for the target language. |
 | `--multiple-translations` | Produce multiple drafts | Produce a number of drafts equal to `num_drafts` in `config.yml`. The way that source and target files are specified does not need to be changed when using this. Instead, a suffix will be added to the output file, corresponding to the draft number. For example, if you specified `--books JOL`, then in the target project's `run` directory, files named `29JOL.1.SFM`, `29JOL.2.SFM`, etc. will be created. See [here](https://github.com/sillsdev/silnlp/wiki/Producing-multiple-drafts) for more details. |
-| `--include-paragraph-markers` | Place paragraph markers in verses | Uses statistical alignment to do a best-guess placement of the paragraph markers from the source USFM in the translated text. |
+| `--paragraph-behavior BEHAVIOR` | Behavior of mid-verse paragraph markers | Possible values are \['end'\], 'place', and 'strip'. If 'place', uses statistical alignment to do a best-guess placement of the paragraph markers from the source USFM in the translated text. 'end' moves paragraph markers to the ends of verses and 'strip' removes them entirely. |
 | `--include-style-markers` | Place style markers in verses | Uses statistical alignment to do a best-guess placement of the style markers from the source USFM in the translated text. |
 | `--include-embeds` | Transfer embeds | Places the embeds from the source USFM at the ends of the respective verses in the output. Embeds are defined as the sections of text that we do not want to translate but are still potentially useful to have in the output. Examples of this are footnotes, cross references, and remarks. |
 | `--clearml-queue QUEUE` | ClearML queue | Run remotely on ClearML queue.  Default: None - don't register with ClearML.  The queue 'local' will run it locally and register it with ClearML. |
@@ -312,7 +312,7 @@ Apply some set of post-processing options to a translation of a USFM file. The m
 `usage: python -m silnlp.common.postprocess_draft [-h] `<br />
 `               [--experiment EXPERIMENT] [--source SOURCE] [--draft DRAFT] `<br />
 `               [--output-folder OUTPUT_FOLDER] [--book BOOK] `<br />
-`               [--include-paragraph-markers] [--include-style-markers] [--include-embeds] `<br />
+`               [--paragraph-behavior BEHAVIOR] [--include-style-markers] [--include-embeds] `<br />
 `               [--clearml-queue QUEUE] `<br />
 
 Arguments:
@@ -324,7 +324,7 @@ Arguments:
 | `--draft DRAFT` | Translated USFM file | Path of the draft USFM file that post-processing will be applied to. Must have the exact same USFM structure as '--source', which it will if it is a draft from that source. This option will be ignored if '--experiment' is used. |
 | `--output-folder OUTPUT_FOLDER` | Location of output | Defaults to the folder of the original draft. |
 | `--book BOOK` | Book ID | 3-letter book id of the book being evaluated, e.g. MAT. Only necessary if '--source' is used and is not a file in a Paratext project directory. |
-| `--include-paragraph-markers` | Place paragraph markers in verses | Uses statistical alignment to do a best-guess placement of mid-verse paragraph markers from the source USFM in the translated text. |
+| `--paragraph-behavior BEHAVIOR` | Behavior of mid-verse paragraph markers | Possible values are \['end'\], 'place', and 'strip'. If 'place', uses statistical alignment to do a best-guess placement of the paragraph markers from the source USFM in the translated text. 'end' moves paragraph markers to the ends of verses and 'strip' removes them entirely. |
 | `--include-style-markers` | Place style markers in verses | Uses statistical alignment to do a best-guess placement of the style markers from the source USFM in the translated text. |
 | `--include-embeds` | Transfer embeds | Places the embeds from the source USFM at the ends of the respective verses in the tranlsated text. Embeds are defined as the sections of text that we do not want to translate but are still potentially useful to have in the output. Examples of this are footnotes, cross references, and remarks. |
 | `--clearml-queue QUEUE` | ClearML queue | Run remotely on ClearML queue. If using this option, '--experiment' must also be used. Default: None - don't register with ClearML.  The queue 'local' will run it locally and register it with ClearML. `postprocess_draft` is a CPU-intensive script that will not benefit from (and in fact will probably be slowed down by) a GPU-only queue. |
