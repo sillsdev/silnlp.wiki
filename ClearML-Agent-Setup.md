@@ -71,7 +71,7 @@ and configure [NVIDIA Container Runtime for Docker](https://docs.nvidia.com/data
     /home/clearml/.local/bin/clearml-agent daemon --use-owner-token --detached --docker --force-current-version --create-queue --gpus 1   --queue 94gb_queue
     ```
 12. Set up the app-armor profile
-    1. Copy the `docker-apparmor` file in the silnlp repo to the `/etc/apparmor.d/containers/` directory.
+    1. Copy the `docker-apparmor` file in the silnlp repo to the `/etc/apparmor.d/` directory.
     2. Load the profile with `sudo apparmor_parser -r -W docker-apparmor`
 13. Start the agents
     ```
