@@ -9,7 +9,7 @@ The _experiment_ tool runs the _preprocess_, _train_, and _test_ tools in succes
 `usage: python -m silnlp.nmt.experiment [-h] [--stats] [--force-align] [--disable-mixed-precision]`<br />
 `                [--num-devices NUM_DEVICES] [--clearml-queue QUEUE] [--save-checkpoints]`<br />
 `                [--preprocess] [--train] [--test] [--translate] [--score-by-book] [--mt-dir DIR] [--debug]`<br />
-`                [--commit ID] [--scorers [scorer [scorer ...]]] [--multiple-translations]`<br />
+`                [--commit ID] [--scorers [scorer [scorer ...]]] [--multiple-translations] [--save-confidences]`<br />
 `                experiment`<br />
 
 Arguments:
@@ -33,6 +33,7 @@ Arguments:
 | `--commit ID` | Commit ID | The silnlp git commit id with which to run a remote job. |
 | `--scorers [scorer [scorer ...]]` | Set scorers | Specifies the list of scorers to be used on the predictions. Default is ['bleu', 'sentencebleu', 'chrf3', 'chrf3++', 'wer', 'ter', 'spbleu']. Additional options are 'chrf+' and 'meteor'. |
 | `--multiple-translations` | Produce multiple drafts | If the translate or test steps are being performed, produce multiple drafts of the input data or test data, respectively. When translating, the system will produce multiple output files, one for each draft. In testing, a new column has been added to the output to specify the draft number (1, 2, etc.). See [here](https://github.com/sillsdev/silnlp/wiki/Producing-multiple-drafts) for more details. |
+| `--save-confidences` | Generate confidence files for test and/or translate step. | Generate confidence files for the test and/or translate step. See the --save-confidences flag for test and translate for more info. |
 
 ## preprocess
 
@@ -75,7 +76,7 @@ The _test_ tool tests the neural model for an experiment. If no trained model ex
 `usage: python -m silnlp.nmt.test [-h] [--checkpoint CHECKPOINT]`<br />
 `               [--last] [--best] [--avg] [--ref-projects [project [project ...]]]`<br />
 `               [--force-infer] [--scorers [scorer [scorer ...]]]`<br />
-`               [--books BOOKS] [--by-book]`<br />
+`               [--books BOOKS] [--by-book] [--save-confidences]`<br />
 `               experiment`<br />
 
 Arguments:
@@ -92,6 +93,7 @@ Arguments:
 | `--scorers [scorer [scorer ...]]` | Set scorers | Specifies the list of scorers to be used on the predictions.  Options are 'bleu' (default), 'sentencebleu', 'chrf3', 'chrf3+', 'chrf3++', 'meteor', 'ter', 'wer', and 'spbleu'. |
 | `--books BOOKS` | Books to score | Specifies one or more books/chapters to be scored.  When this option is used, the _test_ tool will generate predictions for the entire target language test set, but provide a score only for the specified book(s)/chapter(s).  Book must be specified using the 3 character abbreviations from the [USFM 3.0 standard](https://ubsicap.github.io/usfm/identification/books.html) (e.g., "GEN" for Genesis) and follow the syntax found [here](https://github.com/sillsdev/silnlp/wiki/Configure-a-model#alternative-syntax-for-corpus_books-and-test_books-to-use-chapter-specification-book-ranges-and-subtraction).|
 | `--by-book` | Score individual books | In addition to providing an overall score for all the books in the test set, provide individual scores for each book in the test set.  If this option is used in combination with the `--books` option, individual scores are provided for each of the specified books. |
+| `--save-confidences` | Generate file with verse confidences. | Creates a file with pairs of rows. The first row contains the sequence number followed by each token in the sequence. The second row contains the sequence confidence score followed by each token's confidence score. |
 
 ## translate
 
@@ -107,7 +109,8 @@ The command line arguments for each of these scenarios are described below.
 `                    [--src SRC] [--trg TRG]`<br />
 `                    [--src-prefix SRC_PREFIX] [--trg-prefix TRG_PREFIX] [--start-seq START_SEQ] [--end-seq END_SEQ]`<br />
 `                    [--src-project SRC_PROJECT] [--trg-project TRG_PROJECT]`<br />
-`                    [--books BOOKS] [--src-iso LANG] [--trg-iso LANG] [--multiple-translations]`<br />
+`                    [--books BOOKS] [--src-iso LANG] [--trg-iso LANG]`<br />
+`                    [--multiple-translations] [--save-confidences]`<br />
 `                    [--paragraph-behavior BEHAVIOR] [--include-style-markers] [--include-embeds]`<br />
 `                    [--clearml-queue QUEUE] [--debug] [--commit ID]`<br />
 `                    experiment`<br />
@@ -128,6 +131,7 @@ Arguments:
 | `--src-iso LANG` | Source language ISO code | The ISO code for the source language. |
 | `--trg-iso LANG` | Target language ISO code | The ISO code for the target language. |
 | `--multiple-translations` | Produce multiple drafts | Produce a number of drafts equal to `num_drafts` in `config.yml`. The way that source and target files are specified does not need to be changed when using this. Instead, a suffix will be added to the output file, corresponding to the draft number. For example, if you specified `--trg output.txt`, files named `output.1.txt`, `output.2.txt`, etc. will be created. See [here](https://github.com/sillsdev/silnlp/wiki/Producing-multiple-drafts) for more details. |
+| `--save-confidences` | Generates confidence files. | Generate two confidence files, one for sequence/verse and one for trg file confidences. The sequence confidence file consists of pairs of rows. The first row contains the sequence number followed by each token in the sequence. The second row contains the sequence confidence score followed by each token's confidence score. The file for the trg file confidences has two columns. The first column is the name of the trg file and the second column is the confidence score for the entire corpus in the trg file. |
 | `--clearml-queue QUEUE` | ClearML queue | Run remotely on ClearML queue.  Default: None - don't register with ClearML.  The queue 'local' will run it locally and register it with ClearML. |
 | `--debug` | Show debug information | Show information about the environment variables and arguments. |
 | `--commit ID` | Commit ID | The silnlp git commit id with which to run a remote job. |
@@ -149,6 +153,7 @@ Arguments:
 | `--src-iso LANG` | Source language ISO code | The ISO code for the source language. |
 | `--trg-iso LANG` | Target language ISO code | The ISO code for the target language. |
 | `--multiple-translations` | Produce multiple drafts | Produce a number of drafts equal to `num_drafts` in `config.yml`. The way that source and target files are specified does not need to be changed when using this. Instead, a suffix will be added to the output file, corresponding to the draft number. For example, if you specified `--trg-prefix output_` and `--end-seq 2`, files named `output_0000.1.txt`, `output_0000.2.txt`, `output_0001.1.txt`, etc. will be created. See [here](https://github.com/sillsdev/silnlp/wiki/Producing-multiple-drafts) for more details. |
+| `--save-confidences` | Generates confidence files. | Generate two confidence files, one for sequence/verse and one for trg file confidences. The sequence confidence file consists of pairs of rows. The first row contains the sequence number followed by each token in the sequence. The second row contains the sequence confidence score followed by each token's confidence score. The file for the trg file confidences has two columns. The first column is the name of the trg file and the second column is the confidence score for the entire corpus in the trg file. |
 | `--clearml-queue QUEUE` | ClearML queue | Run remotely on ClearML queue.  Default: None - don't register with ClearML.  The queue 'local' will run it locally and register it with ClearML. |
 | `--debug` | Show debug information | Show information about the environment variables and arguments. |
 | `--commit ID` | Commit ID | The silnlp git commit id with which to run a remote job. |
@@ -168,6 +173,7 @@ Arguments:
 | `--books BOOKS` | The books to translate | A list of the books/chapters in the source Paratext project to be translated. Book identifiers should follow the [USFM 3.0 standard](https://ubsicap.github.io/usfm/identification/books.html) and the selections should follow the syntax found [here](https://github.com/sillsdev/silnlp/wiki/Configure-a-model#alternative-syntax-for-corpus_books-and-test_books-to-use-chapter-specification-book-ranges-and-subtraction). If multiple selections are being made, put the selections in quotes so that the semicolons are not misinterpreted. |
 | `--trg-iso LANG` | Target language ISO code | The ISO code for the target language. |
 | `--multiple-translations` | Produce multiple drafts | Produce a number of drafts equal to `num_drafts` in `config.yml`. The way that source and target files are specified does not need to be changed when using this. Instead, a suffix will be added to the output file, corresponding to the draft number. For example, if you specified `--books JOL`, then in the target project's `run` directory, files named `29JOL.1.SFM`, `29JOL.2.SFM`, etc. will be created. See [here](https://github.com/sillsdev/silnlp/wiki/Producing-multiple-drafts) for more details. |
+| `--save-confidences` | Generates confidence files. | Generate three confidence files, one for verses, one for chapters, and one for books. The verse confidence file consists of pairs of rows. The first row contains the sequence number followed by each token in the sequence. The second row contains the sequence confidence score followed by each token's confidence score. The chapter confidence file has two columns. The first column is the chapter number and the second column is the chapter confidence score. The book confidence file also has two columns, with the first column being the book id and the second column being the book confidence score. |
 | `--paragraph-behavior BEHAVIOR` | Behavior of mid-verse paragraph markers | Possible values are \['end'\], 'place', and 'strip'. If 'place', uses statistical alignment to do a best-guess placement of the paragraph markers from the source USFM in the translated text. 'end' moves paragraph markers to the ends of verses and 'strip' removes them entirely. |
 | `--include-style-markers` | Place style markers in verses | Uses statistical alignment to do a best-guess placement of the style markers from the source USFM in the translated text. |
 | `--include-embeds` | Transfer embeds | Places the embeds from the source USFM at the ends of the respective verses in the output. Embeds are defined as the sections of text that we do not want to translate but are still potentially useful to have in the output. Examples of this are footnotes, cross references, and remarks. |
