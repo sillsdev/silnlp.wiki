@@ -45,6 +45,6 @@ verse_counts:
 
 ### collect_verse_counts
 - `output_folder=path_to_output_folder`: Folder to store the verse counts.
-- `files=<project>`: Semicolon-delimited list of patterns of extract file names to count (e.g. 'en-*.txt;fr-NT.txt).
+- `files=*.txt`: Semicolon-delimited list of patterns of extract file names to count (e.g. 'en-*.txt;fr-NT.txt).
 - `deutero=False`: If true, include counts for Deuterocanon books.
 - `recount=False`: If true, force recount of verse counts.
