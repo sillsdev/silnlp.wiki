@@ -15,7 +15,7 @@ Arguments:
 | --- | --- | --- |
 | `project` | Paratext project name | (Required) The project will be stored on the bucket at `Paratext/projects/project`. |
 | `--copy-from local_project` | (Required) Path to a downloaded Paratext project folder. | This local project will be copied to the bucket. |
-| `--config path_to_config` | (Required) Path to a config.yml file | This is used to configure what optional Onboarding tasks will run. |
+| `--config path_to_config` | Path to a config.yml file | This is used to configure what optional Onboarding tasks will run. |
 | `--extract-corpora` | Runs silnlp.common.extract_corpora | Extracts corpora. See [here](https://github.com/sillsdev/silnlp/wiki/Terms-and-model-training#extract_corpora) for more information. |
 | `--collect-verse-counts` | Runs silnlp.common.collect_verse_counts | Collects verse counts. |
 # config file
