@@ -14,7 +14,7 @@ To connect to GPUs in the Dallas server, you will need a VPN connection.
 ### Usage
 Launch a sesison with silnlp's published docker image to have a pre-configured environment to work in:
 ```
-clearml-session --docker ghcr.io/sillsdev/silnlp:latest
+clearml-session --docker ghcr.io/sillsdev/silnlp:latest --docker-args "--shm-size=1g --ulimit memlock=-1"
 ```
 
 Once the session has been set up, you will be given links to the JupyterLab and VS Code sessions, as well as a port number and password for SSH.
