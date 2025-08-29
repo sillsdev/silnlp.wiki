@@ -294,6 +294,36 @@ Arguments:
 | `--chapter-score` | Show scores in chapters rather than in verses | Show scores in chapters rather than in verses. |
 | `--scorers [scorer [scorer ...]]` | List of scorers | Specifies the list of scorers to be used on the predictions.  Options are 'bleu' (default), 'sentencebleu', 'chrf3', 'chrf3+', 'chrf3++', 'meteor', 'ter', 'wer', and 'spbleu'. |
 
+## exp_summary
+
+The _exp_summary_ tool can be used to extract the experiment chapter-level results for a single test book from _diff_predictions_ tool results into a single spreadsheet for further comparison and analysis. Potential experiments may include multiple experiment groups that are trained with partial chapters of one book and tested on the remaining. It can also be used to pull results from a single experiment where no chapter of the test book is included in the train set. This scenario is called the baseline. 
+
+An experiment that can be extracted by this tool should have a path in the following format: 
+
+`baseline/lang_pair/exp_group/diff_predictions.xlsx` or `baseline/lang_pair/diff_predictions.xlsx` for a single experiment.         
+`exp/lang_pair/exp_groups/diff_predictions.xlsx` for multiple experiment groups.
+
+
+The tool generates a spreadsheet in a new folder (_/a_result_folder/_) in the assigned experiment directory. The first column is for language pairs, and the experiment results will be pulled for different language pairs. The second column is for chapters in the test book. Starting from the third column, the results will be displayed from baseline (if assigned) to the last experiment group, along with the indicated metrics, a rank, and differences in the metrics between experiment groups for each chapter and language pair.
+
+There should be a directory containing the experiment groups or one containing a single experiment. At least one of these two directories should be specified in `--exp` or `--baseline`, respectively.
+
+
+`usage: python -m silnlp.nmt.exp_summary [-h] [--exp]`<br />
+`                    --trained-books [trained_book [trained_book...]] --target-book`<br />
+`                    [--metrics [metric [metric ...]]] [--key-word] [--baseline]`<br />
+
+Arguments:
+
+| Argument | Purpose | Description |
+| --- | --- | --- |
+| `--exp` | Name of the experiment with experiment groups | The name of the experiment that contains experiment groups in it to be extracted.  The experiment name must correspond to a subfolder in the `SIL_NLP_DATA_PATH > MT > experiments` folder. |
+| `--trained-books [trained_book [trained_book ...]]` | List of books in the train set | Books that are used to train the model in the experiment. |
+| `--target-book` | Any one book in the test set | Book that is used to test the model in the experiment. |
+| `--metrics [metric [metric ...]]` | List of metrics | Specifies the metrics that will be analyzed with.  Options are 'bleu', 'sentencebleu', 'chrf3' (default), 'chrf3+', 'chrf3++', 'meteor', 'ter', 'wer', 'spbleu', and 'confidence' (default). |
+| `--key-word` | Key word in the name of the experiment groups | Use the key word to specify which experiment group should be included. |
+| `--baseline` | Name of a single experiment | The name of a single experiment to be extracted.  The experiment name must correspond to a subfolder in the `SIL_NLP_DATA_PATH > MT > experiments` folder. |
+
 # Translation Post-processing
 
 ## postprocess
