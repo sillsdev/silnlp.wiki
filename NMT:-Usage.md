@@ -22,8 +22,8 @@ Arguments:
 | `--disable-mixed-precision` | Disable mixed precision | Only use this option if your GPU doesn't support mixed precision. It is considerably faster than full precision and has lower memory requirements allowing you to train larger models. It has a negligible effect on the final model. [More...](https://docs.nvidia.com/deeplearning/performance/mixed-precision-training/index.html) |
 | `--num-devices NUM_DEVICES` | Number of devices to train on | To split a model across multiple GPUs, use this option to set how many GPUs to use. Currently, the available options are only 1 or 2 devices, and only for the NLLB model. If the GPUs are not automatically detected, you may need to ensure that the environment variable CUDA_VISIBLE_DEVICES is also set so that multiple GPUs are visible. eg. if using `--num-devices 2` then `set CUDA_VISIBLE_DEVICES=0,1` |
 | `--clearml-queue QUEUE` | ClearML queue | Run remotely on ClearML queue.  Default: None - don't register with ClearML.  The queue 'local' will run it locally and register it with ClearML. |
-| `--save-checkpoints` | Save checkpoints to s3 bucket | Save checkpoints to s3 bucket. |
-| `--preprocess` | Run the preprocess step | Run the preprocess step. |
+| `--save-checkpoints` | Save checkpoints to bucket | Save checkpoints to bucket. |
+| `--preprocess` | Run the preprocess step | Run the preprocess step. Only used if running the train step. |
 | `--train` | Run the train step | Run the train step. |
 | `--test` | Run the test step | Run the test step. |
 | `--translate` | Create drafts | See [here](https://github.com/sillsdev/silnlp/wiki/Configure-a-model#how-to-configure-translation-requests-for-a-model) for more details. |
