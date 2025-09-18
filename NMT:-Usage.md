@@ -112,6 +112,7 @@ The command line arguments for each of these scenarios are described below.
 `                    [--books BOOKS] [--src-iso LANG] [--trg-iso LANG]`<br />
 `                    [--multiple-translations] [--save-confidences]`<br />
 `                    [--paragraph-behavior BEHAVIOR] [--include-style-markers] [--include-embeds]`<br />
+`                    [--denormalize-quotation-marks] [--source-quote-convention NAME] [--target-quote-convention NAME]`<br />
 `                    [--clearml-queue QUEUE] [--debug] [--commit ID]`<br />
 `                    experiment`<br />
 
@@ -132,6 +133,9 @@ Arguments:
 | `--trg-iso LANG` | Target language ISO code | The ISO code for the target language. |
 | `--multiple-translations` | Produce multiple drafts | Produce a number of drafts equal to `num_drafts` in `config.yml`. The way that source and target files are specified does not need to be changed when using this. Instead, a suffix will be added to the output file, corresponding to the draft number. For example, if you specified `--trg output.txt`, files named `output.1.txt`, `output.2.txt`, etc. will be created. See [here](https://github.com/sillsdev/silnlp/wiki/Producing-multiple-drafts) for more details. |
 | `--save-confidences` | Generates confidence files. | Generate two confidence files, one for sequence/verse and one for trg file confidences. The sequence confidence file consists of pairs of rows. The first row contains the sequence number followed by each token in the sequence. The second row contains the sequence confidence score followed by each token's confidence score. The file for the trg file confidences has two columns. The first column is the name of the trg file and the second column is the confidence score for the entire corpus in the trg file. |
+| `--denormalize-quotation-marks` | Denormalizes quotation marks. | Transforms quotation marks to match the target project's quote convention. This will only be applied when translating a USFM document, either as part of a Paratext project or a standalone USFM file. |
+| `--source-quote-convention NAME` | Source project quote convention name. | The name of the quote convention used in the source project. If this parameter is not included or has the value of `detect`, the source project's quote convention will be automatically detected. |
+| `--target-quote-convention NAME` | Target project quote convention name. | The name of the quote convention used in the target project. If this parameter is not included or has the value of `detect`, the target project's quote convention will be automatically detected. |
 | `--clearml-queue QUEUE` | ClearML queue | Run remotely on ClearML queue.  Default: None - don't register with ClearML.  The queue 'local' will run it locally and register it with ClearML. |
 | `--debug` | Show debug information | Show information about the environment variables and arguments. |
 | `--commit ID` | Commit ID | The silnlp git commit id with which to run a remote job. |
