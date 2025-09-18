@@ -353,7 +353,8 @@ Apply some set of post-processing options to a translation of a USFM file. The m
 `               [--experiment EXPERIMENT] [--source SOURCE] [--draft DRAFT] `<br />
 `               [--output-folder OUTPUT_FOLDER] [--book BOOK] `<br />
 `               [--paragraph-behavior BEHAVIOR] [--include-style-markers] [--include-embeds] `<br />
-`               [--clearml-queue QUEUE] `<br />
+`               [--denormalize-quotation-marks] [--source-quote-convention NAME] [--target-quote-convention NAME]`<br />
+`               [--source-project PROJ] [--clearml-queue QUEUE] `<br />
 
 Arguments:
 
@@ -367,4 +368,8 @@ Arguments:
 | `--paragraph-behavior BEHAVIOR` | Behavior of mid-verse paragraph markers | Possible values are \['end'\], 'place', and 'strip'. If 'place', uses statistical alignment to do a best-guess placement of the paragraph markers from the source USFM in the translated text. 'end' moves paragraph markers to the ends of verses and 'strip' removes them entirely. |
 | `--include-style-markers` | Place style markers in verses | Uses statistical alignment to do a best-guess placement of the style markers from the source USFM in the translated text. |
 | `--include-embeds` | Transfer embeds | Places the embeds from the source USFM at the ends of the respective verses in the tranlsated text. Embeds are defined as the sections of text that we do not want to translate but are still potentially useful to have in the output. Examples of this are footnotes, cross references, and remarks. |
+| `--denormalize-quotation-marks` | Denormalizes quotation marks. | Transforms quotation marks to match the target project's quote convention. |
+| `--source-quote-convention NAME` | Source project quote convention name. | The name of the quote convention used in the source project. If this parameter is not included or has the value of `detect`, the source project's quote convention will be automatically detected. |
+| `--target-quote-convention NAME` | Target project quote convention name. | The name of the quote convention used in the target project. If this parameter is not included or has the value of `detect`, the target project's quote convention will be automatically detected. |
+| `--source-project PROJ` | Training source project. | The name of the source project used in training. When the source quote convention is set to 'detect' or not specified, this project will be used to detect the source quote convention. |
 | `--clearml-queue QUEUE` | ClearML queue | Run remotely on ClearML queue. If using this option, '--experiment' must also be used. Default: None - don't register with ClearML.  The queue 'local' will run it locally and register it with ClearML. `postprocess_draft` is a CPU-intensive script that will not benefit from (and in fact will probably be slowed down by) a GPU-only queue. |
