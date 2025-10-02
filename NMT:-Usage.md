@@ -7,9 +7,9 @@ The tools described in this section are the tools that are most commonly used in
 The _experiment_ tool runs the _preprocess_, _train_, and _test_ tools in succession if none of the individual parts are specified.
 
 `usage: python -m silnlp.nmt.experiment [-h] [--stats] [--force-align] [--disable-mixed-precision]`<br />
-`                [--num-devices NUM_DEVICES] [--clearml-queue QUEUE] [--save-checkpoints]`<br />
+`                [--num-devices NUM_DEVICES] [--clearml-queue QUEUE] [--clearml-tag tag] [--commit ID] [--save-checkpoints]`<br />
 `                [--preprocess] [--train] [--test] [--translate] [--score-by-book] [--mt-dir DIR] [--debug]`<br />
-`                [--commit ID] [--scorers [scorer [scorer ...]]] [--multiple-translations] [--save-confidences]`<br />
+`                [--scorers [scorer [scorer ...]]] [--multiple-translations] [--save-confidences]`<br />
 `                experiment`<br />
 
 Arguments:
@@ -22,6 +22,8 @@ Arguments:
 | `--disable-mixed-precision` | Disable mixed precision | Only use this option if your GPU doesn't support mixed precision. It is considerably faster than full precision and has lower memory requirements allowing you to train larger models. It has a negligible effect on the final model. [More...](https://docs.nvidia.com/deeplearning/performance/mixed-precision-training/index.html) |
 | `--num-devices NUM_DEVICES` | Number of devices to train on | To split a model across multiple GPUs, use this option to set how many GPUs to use. Currently, the available options are only 1 or 2 devices, and only for the NLLB model. If the GPUs are not automatically detected, you may need to ensure that the environment variable CUDA_VISIBLE_DEVICES is also set so that multiple GPUs are visible. eg. if using `--num-devices 2` then `set CUDA_VISIBLE_DEVICES=0,1` |
 | `--clearml-queue QUEUE` | ClearML queue | Run remotely on ClearML queue.  Default: None - don't register with ClearML.  The queue 'local' will run it locally and register it with ClearML. |
+| `--clearml-tag tag` | ClearML tag | Tag to add to the ClearML Task. Possible tags: 'research', 'dev', 'eitl', 'onboarding' |
+| `--commit ID` | Commit ID | The silnlp git commit id with which to run a remote job. |
 | `--save-checkpoints` | Save checkpoints to bucket | Save checkpoints to bucket. |
 | `--preprocess` | Run the preprocess step | Run the preprocess step. Only used if running the train step. |
 | `--train` | Run the train step | Run the train step. |
@@ -30,7 +32,6 @@ Arguments:
 | `--score-by-book` | Score individual books | In addition to providing an overall score for all the books in the test set, provide individual scores for each book in the test set. |
 | `--mt-dir DIR` | The machine translation directory | Use an alternative machine translation directory for the location of the experiment. |
 | `--debug` | Show debug information | Show information about the environment variables and arguments. |
-| `--commit ID` | Commit ID | The silnlp git commit id with which to run a remote job. |
 | `--scorers [scorer [scorer ...]]` | Set scorers | Specifies the list of scorers to be used on the predictions. Default is ['bleu', 'sentencebleu', 'chrf3', 'chrf3++', 'wer', 'ter', 'spbleu']. Additional options are 'chrf+' and 'meteor'. |
 | `--multiple-translations` | Produce multiple drafts | If the translate or test steps are being performed, produce multiple drafts of the input data or test data, respectively. When translating, the system will produce multiple output files, one for each draft. In testing, a new column has been added to the output to specify the draft number (1, 2, etc.). See [here](https://github.com/sillsdev/silnlp/wiki/Producing-multiple-drafts) for more details. |
 | `--save-confidences` | Generate confidence files for test and/or translate step. | Generate confidence files for the test and/or translate step. See the --save-confidences flag for test and translate for more info. |
@@ -113,7 +114,7 @@ The command line arguments for each of these scenarios are described below.
 `                    [--multiple-translations] [--save-confidences]`<br />
 `                    [--paragraph-behavior BEHAVIOR] [--include-style-markers] [--include-embeds]`<br />
 `                    [--denormalize-quotation-marks] [--source-quote-convention NAME] [--target-quote-convention NAME]`<br />
-`                    [--clearml-queue QUEUE] [--debug] [--commit ID]`<br />
+`                    [--clearml-queue QUEUE] [--clearml-tag tag] [--commit ID] [--debug]`<br />
 `                    experiment`<br />
 
 
@@ -134,8 +135,9 @@ Arguments:
 | `--multiple-translations` | Produce multiple drafts | Produce a number of drafts equal to `num_drafts` in `config.yml`. The way that source and target files are specified does not need to be changed when using this. Instead, a suffix will be added to the output file, corresponding to the draft number. For example, if you specified `--trg output.txt`, files named `output.1.txt`, `output.2.txt`, etc. will be created. See [here](https://github.com/sillsdev/silnlp/wiki/Producing-multiple-drafts) for more details. |
 | `--save-confidences` | Generates confidence files. | Generate two confidence files, one for sequence/verse and one for trg file confidences. The sequence confidence file consists of pairs of rows. The first row contains the sequence number followed by each token in the sequence. The second row contains the sequence confidence score followed by each token's confidence score. The file for the trg file confidences has two columns. The first column is the name of the trg file and the second column is the confidence score for the entire corpus in the trg file. |
 | `--clearml-queue QUEUE` | ClearML queue | Run remotely on ClearML queue.  Default: None - don't register with ClearML.  The queue 'local' will run it locally and register it with ClearML. |
-| `--debug` | Show debug information | Show information about the environment variables and arguments. |
+| `--clearml-tag tag` | ClearML tag | Tag to add to the ClearML Task. Possible tags: 'research', 'dev', 'eitl', 'onboarding' |
 | `--commit ID` | Commit ID | The silnlp git commit id with which to run a remote job. |
+| `--debug` | Show debug information | Show information about the environment variables and arguments. |
 
 ### Sequence of Text Files
 
@@ -156,8 +158,9 @@ Arguments:
 | `--multiple-translations` | Produce multiple drafts | Produce a number of drafts equal to `num_drafts` in `config.yml`. The way that source and target files are specified does not need to be changed when using this. Instead, a suffix will be added to the output file, corresponding to the draft number. For example, if you specified `--trg-prefix output_` and `--end-seq 2`, files named `output_0000.1.txt`, `output_0000.2.txt`, `output_0001.1.txt`, etc. will be created. See [here](https://github.com/sillsdev/silnlp/wiki/Producing-multiple-drafts) for more details. |
 | `--save-confidences` | Generates confidence files. | Generate two confidence files, one for sequence/verse and one for trg file confidences. The sequence confidence file consists of pairs of rows. The first row contains the sequence number followed by each token in the sequence. The second row contains the sequence confidence score followed by each token's confidence score. The file for the trg file confidences has two columns. The first column is the name of the trg file and the second column is the confidence score for the entire corpus in the trg file. |
 | `--clearml-queue QUEUE` | ClearML queue | Run remotely on ClearML queue.  Default: None - don't register with ClearML.  The queue 'local' will run it locally and register it with ClearML. |
-| `--debug` | Show debug information | Show information about the environment variables and arguments. |
+| `--clearml-tag tag` | ClearML tag | Tag to add to the ClearML Task. Possible tags: 'research', 'dev', 'eitl', 'onboarding' |
 | `--commit ID` | Commit ID | The silnlp git commit id with which to run a remote job. |
+| `--debug` | Show debug information | Show information about the environment variables and arguments. |
 
 ### Paratext book (USFM file)
 
@@ -182,8 +185,9 @@ Arguments:
 | `--source-quote-convention NAME` | Source project quote convention name. | The name of the quote convention used in the source project. If this parameter is not included or has the value of `detect`, the source project's quote convention will be automatically detected. The list of named quote conventions can be found [here](https://github.com/sillsdev/silnlp/wiki/Quote-Conventions) |
 | `--target-quote-convention NAME` | Target project quote convention name. | The name of the quote convention used in the target project. If this parameter is not included or has the value of `detect`, the target project's quote convention will be automatically detected. The list of named quote conventions can be found [here](https://github.com/sillsdev/silnlp/wiki/Quote-Conventions) |
 | `--clearml-queue QUEUE` | ClearML queue | Run remotely on ClearML queue.  Default: None - don't register with ClearML.  The queue 'local' will run it locally and register it with ClearML. |
-| `--debug` | Show debug information | Show information about the environment variables and arguments. |
+| `--clearml-tag tag` | ClearML tag | Tag to add to the ClearML Task. Possible tags: 'research', 'dev', 'eitl', 'onboarding' |
 | `--commit ID` | Commit ID | The silnlp git commit id with which to run a remote job. |
+| `--debug` | Show debug information | Show information about the environment variables and arguments. |
 
 # Assessing Data Suitability for Training a Model
 
@@ -196,7 +200,7 @@ Configuration information: The script functions the same way as an experiment in
 \*It will also optionally look at the "model" field to check if the model was trained on any data with the same script as the given data.
 
 `usage: python -m silnlp.common.analyze [-h] [--create-summaries] [--recalculate] `<br />
-`               [--deutero] [--clearml-queue QUEUE] experiment`<br />
+`               [--deutero] [--clearml-queue QUEUE] [--clearml-tag tag] experiment`<br />
 
 Arguments:
 
@@ -207,6 +211,7 @@ Arguments:
 | `--recalculate` | Force recalculation of all verse counts and alignment scores | Verse counts are cached globally but alignments will always be created from scratch the first time a given experiment is run and will be stored in the experiment folder. |
 | `--deutero` | Include books from the Deuterocanon | A warning message will be printed for each text that has books from the Deuterocanon when this option is not used. |
 | `--clearml-queue QUEUE` | ClearML queue | Run remotely on ClearML queue.  Default: None - don't register with ClearML.  The queue 'local' will run it locally and register it with ClearML. `analyze` is a CPU-intensive script that will not benefit from (and in fact will probably be slowed down by) a GPU-only queue. |
+| `--clearml-tag tag` | ClearML tag | Tag to add to the ClearML Task. Possible tags: 'research', 'dev', 'eitl', 'onboarding' |
 
 # Analyzing experiment metadata
 
@@ -335,7 +340,7 @@ Arguments:
 Apply some set of post-processing options to a translation of a USFM file. While post-processing is automatically applied at the end of the translate step based on the experiment's `translate_config.yml`, this script can be used to apply those steps after-the-fact, if for example the post-processing steps are defined after the intial translation run. See [here](https://github.com/sillsdev/silnlp/wiki/Configure-a-model#how-to-configure-translation-requests-for-a-model) for more details on the translate config.
 
 `usage: python -m silnlp.nmt.postprocess [-h] `<br />
-`               [experiment] [--clearml-queue QUEUE] `<br />
+`               [experiment] [--clearml-queue QUEUE] [--clearml-tag tag] `<br />
 
 Arguments:
 
@@ -343,6 +348,7 @@ Arguments:
 | --- | --- | --- |
 | `--experiment EXPERIMENT` | Experiment name | The name of the experiment to post-process. |
 | `--clearml-queue QUEUE` | ClearML queue | Run remotely on ClearML queue. Default: None - don't register with ClearML.  The queue 'local' will run it locally and register it with ClearML. |
+| `--clearml-tag tag` | ClearML tag | Tag to add to the ClearML Task. Possible tags: 'research', 'dev', 'eitl', 'onboarding' |
 
 
 ## postprocess_draft
@@ -354,7 +360,7 @@ Apply some set of post-processing options to a translation of a USFM file. The m
 `               [--output-folder OUTPUT_FOLDER] [--book BOOK] `<br />
 `               [--paragraph-behavior BEHAVIOR] [--include-style-markers] [--include-embeds] `<br />
 `               [--denormalize-quotation-marks] [--source-quote-convention NAME] [--target-quote-convention NAME]`<br />
-`               [--source-project PROJ] [--clearml-queue QUEUE] `<br />
+`               [--source-project PROJ] [--clearml-queue QUEUE] [--clearml-tag tag] `<br />
 
 Arguments:
 
@@ -373,3 +379,4 @@ Arguments:
 | `--target-quote-convention NAME` | Target project quote convention name. | The name of the quote convention used in the target project. If this parameter is not included or has the value of `detect`, the target project's quote convention will be automatically detected. |
 | `--source-project PROJ` | Training source project. | The name of the source project used in training. When the source quote convention is set to 'detect' or not specified, this project will be used to detect the source quote convention. |
 | `--clearml-queue QUEUE` | ClearML queue | Run remotely on ClearML queue. If using this option, '--experiment' must also be used. Default: None - don't register with ClearML.  The queue 'local' will run it locally and register it with ClearML. `postprocess_draft` is a CPU-intensive script that will not benefit from (and in fact will probably be slowed down by) a GPU-only queue. |
+| `--clearml-tag tag` | ClearML tag | Tag to add to the ClearML Task. Possible tags: 'research', 'dev', 'eitl', 'onboarding' |
