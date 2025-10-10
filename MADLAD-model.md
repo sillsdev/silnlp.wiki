@@ -5,7 +5,7 @@ A few notes about working with the MADLAD model.
 * MADLAD uses the same set of ISO codes as NLLB (meaning they follow the same standard, not that they were trained on the same set of languages)
 
 Update (10/10/25):
-* MADLAB does not work with SDPA attention, which is the current default in silnlp. To use MADLAD, you must specify `eager` attention. Here's a sample config file:
+* MADLAD does not work with SDPA attention, which is the current default in silnlp. To use MADLAD, you must specify `eager` attention. Here's a sample config file:
 
 ```
 data:
