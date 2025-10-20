@@ -7,9 +7,8 @@ Alignment experiment folders only require `src.txt` and `trg.txt` files to be ru
 Aligns the parallel corpora for the designated experiments.
 
 `usage: python -m silnlp.alignment.align [-h] [--aligners [aligner [aligner ...]]]`<br />
-`                    [--skip-align] [--skip-extract-lexicon]`<br />
-`                    experiments`<br />
-
+`                    [--skip-align] [--skip-extract-lexicon] [--clearml-queue QUEUE]` <br />
+`                    [--clearml-tag tag] experiments`<br />
 Arguments:
 
 | Argument | Purpose | Description |
@@ -18,6 +17,8 @@ Arguments:
 | `--aligners [aligner [aligner ...]]` | List of aligners | List of aligners to use to align each corpus. |
 | `--skip-align` | Skip aligning corpora | Skip aligning corpora. |
 | `--skip-extract-lexicon` | Skip extracting lexicons | Skip extracting lexicons. |
+| `--clearml-queue QUEUE` | ClearML queue | Run remotely on ClearML queue.  Default: None - don't register with ClearML.  The queue 'local' will run it locally and register it with ClearML. |
+| `--clearml-tag tag` | ClearML tag | Tag to add to the ClearML Task. Possible tags: 'research', 'dev', 'eitl', 'onboarding' |
 
 ## bulk_align
 
@@ -25,6 +26,7 @@ Aligns source Bible to defined set of Bibles.
 
 `usage: python -m silnlp.alignment.bulk_align [-h] src_path trg_dir`<br />
 `                    output_dir [--aligner ALIGNER] [--multiprocess]`<br />
+`                    [--clearml-queue QUEUE] [--clearml-tag tag]`<br />
 
 Arguments:
 
@@ -35,6 +37,8 @@ Arguments:
 | `output_dir` | Folder to contain Bible alignments | Folder to contain Bible alignments. |
 | `--aligner ALIGNER` | Aligner to use | Aligner to use for extraction. Default is "fast_align". |
 | `--multiprocess` | Use multiple processes | Use multiple processes, that is if the chosen alignement algorithm does not do so already. |
+| `--clearml-queue QUEUE` | ClearML queue | Run remotely on ClearML queue.  Default: None - don't register with ClearML.  The queue 'local' will run it locally and register it with ClearML. |
+| `--clearml-tag tag` | ClearML tag | Tag to add to the ClearML Task. Possible tags: 'research', 'dev', 'eitl', 'onboarding' |
 
 ## test
 
@@ -60,13 +64,15 @@ Arguments:
 
 Preprocesses Clear gold standard alignments.
 
-`usage: python -m silnlp.alignment.preprocess [-h] experiments`<br />
+`usage: python -m silnlp.alignment.preprocess [-h] [--clearml-queue QUEUE] [--clearml-tag tag] experiments`<br />
 
 Arguments:
 
 | Argument | Purpose | Description |
 | --- | --- | --- |
 | `experiments` | Experiment pattern | The pattern of the experiment subfolders where the configuration files will be generated.  The subfolders must be located in the `SIL_NLP_DATA_PATH > Alignment > experiments` folder. |
+| `--clearml-queue QUEUE` | ClearML queue | Run remotely on ClearML queue.  Default: None - don't register with ClearML.  The queue 'local' will run it locally and register it with ClearML. |
+| `--clearml-tag tag` | ClearML tag | Tag to add to the ClearML Task. Possible tags: 'research', 'dev', 'eitl', 'onboarding' |
 
 ## generate_clear_models
 
