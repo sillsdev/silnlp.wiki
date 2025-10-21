@@ -60,6 +60,7 @@ The _train_ tool trains a neural model for one or more specified experiments.  T
 
 `usage: python -m silnlp.nmt.train [-h] [--disable-mixed-precision]`<br />
 `                [--num-devices NUM_DEVICES]`<br />
+`                [--clearml-queue QUEUE] [--clearml-tag tag]`<br />
 `                experiments [experiments ...]`<br />
 
 Arguments:
@@ -69,6 +70,8 @@ Arguments:
 | `experiments` | Experiment names | The names of the experiments to train.  Each experiment name must correspond to a subfolder in the `SIL_NLP_DATA_PATH > MT > experiments` folder. |
 | `--disable-mixed-precision` | Disable mixed precision | Only use this option if your GPU doesn't support mixed precision. It is considerably faster than full precision and has lower memory requirements allowing you to train larger models. It has a negligible effect on the final model. [More...](https://docs.nvidia.com/deeplearning/performance/mixed-precision-training/index.html) |
 | `--num-devices NUM_DEVICES` | Number of devices to train on | To train a single model on multiple GPUs use this option to set how many GPUs to use. Ensure that the environment variable CUDA_VISIBLE_DEVICES is also set so that multiple GPUs are visible. eg. if using `--num-devices 2` then `set CUDA_VISIBLE_DEVICES=0,1` |
+| `--clearml-queue QUEUE` | ClearML queue | Run remotely on ClearML queue.  Default: None - don't register with ClearML.  The queue 'local' will run it locally and register it with ClearML. |
+| `--clearml-tag tag` | ClearML tag | Tag to add to the ClearML Task. Possible tags: 'research', 'dev', 'eitl', 'onboarding' |
 
 ## test
 
@@ -78,6 +81,7 @@ The _test_ tool tests the neural model for an experiment. If no trained model ex
 `               [--last] [--best] [--avg] [--ref-projects [project [project ...]]]`<br />
 `               [--force-infer] [--scorers [scorer [scorer ...]]]`<br />
 `               [--books BOOKS] [--by-book] [--save-confidences]`<br />
+`               [--clearml-queue QUEUE] [--clearml-tag tag]`<br />
 `               experiment`<br />
 
 Arguments:
@@ -95,6 +99,8 @@ Arguments:
 | `--books BOOKS` | Books to score | Specifies one or more books/chapters to be scored.  When this option is used, the _test_ tool will generate predictions for the entire target language test set, but provide a score only for the specified book(s)/chapter(s).  Book must be specified using the 3 character abbreviations from the [USFM 3.0 standard](https://ubsicap.github.io/usfm/identification/books.html) (e.g., "GEN" for Genesis) and follow the syntax found [here](https://github.com/sillsdev/silnlp/wiki/Configure-a-model#alternative-syntax-for-corpus_books-and-test_books-to-use-chapter-specification-book-ranges-and-subtraction).|
 | `--by-book` | Score individual books | In addition to providing an overall score for all the books in the test set, provide individual scores for each book in the test set.  If this option is used in combination with the `--books` option, individual scores are provided for each of the specified books. |
 | `--save-confidences` | Generate file with verse confidences. | Creates a file with pairs of rows. The first row contains the sequence number followed by each token in the sequence. The second row contains the sequence confidence score followed by each token's confidence score. |
+| `--clearml-queue QUEUE` | ClearML queue | Run remotely on ClearML queue.  Default: None - don't register with ClearML.  The queue 'local' will run it locally and register it with ClearML. |
+| `--clearml-tag tag` | ClearML tag | Tag to add to the ClearML Task. Possible tags: 'research', 'dev', 'eitl', 'onboarding' |
 
 ## translate
 
