@@ -68,4 +68,4 @@ zip_password:
 - See the [Wildebeest Repo](https://github.com/uhermjakob/wildebeest) for more info
 
 ### zip_password
-- Stores the project name and its corresponding password for a zip file
+- Stores the project names and the respective passwords for any encrypted zip files
