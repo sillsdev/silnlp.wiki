@@ -6,19 +6,19 @@ This page details the silnlp.common.onboard_project script's usage and the confi
 
 Cleans and uploads a Paratext project from a local machine to the MinIO bucket. Optionally performs other Onboarding tasks.
 
-`usage: python -m silnlp.common.onboard_project [--copy-from local_project] [--config path_to_config]`<br />
-`                    [--extract-corpora] [--collect-verse-counts] [--clean-project] [--timestamp] [--wildebeest] project`<br />
+`usage: python -m silnlp.common.onboard_project [--copy-from [local_dir]] [--config path_to_config]`<br />
+`                    [--extract-corpora] [--collect-verse-counts] [--clean-project] [--timestamp] [--wildebeest] projects ...`<br />
 
 Arguments:
 
 | Argument | Purpose | Description |
 | --- | --- | --- |
-| `project` | Paratext project name | (Required) The project will be stored on the bucket at `Paratext/projects/project`. |
-| `--copy-from local_project` | (Required) Path to a downloaded Paratext project folder. | This local project will be copied to the bucket. |
+| `projects` | list of Paratext project names | (Required) These projects will be stored on the bucket at `Paratext/projects`. |
+| `--copy-from [local_dir]` | Path to a directory with a Paratext project. | The local project(s) will be copied to the bucket. Default if included without a local_dir is the user's `Downloads` folder |
 | `--config path_to_config` | Path to a config.yml file | This is used to configure what optional Onboarding tasks will run. |
 | `--extract-corpora` | Runs silnlp.common.extract_corpora | Extracts corpora. See [here](https://github.com/sillsdev/silnlp/wiki/Terms-and-model-training#extract_corpora) for more information. |
 | `--collect-verse-counts` | Runs silnlp.common.collect_verse_counts | Collects verse counts. |
-| `--clean-project` | Runs silnlp.scripts.clean_projects | Cleans the Paratext project folder by removing unnecessary files and folders. |
+| `--clean-project` | Runs silnlp.common.clean_projects | Cleans the Paratext project folder by removing unnecessary files and folders. |
 | `--timestamp` | Appends a current timestamp to the project name | Adds a timestamp to the project folder name when creating a new Paratext project folder. |
 | `--wildebeest` | Runs a Wildebeest analysis on the extracted corpora. | Produces a Wildebeest report for the project. |
 
@@ -36,6 +36,13 @@ verse_counts:
   files: *.txt
   deutero: false
   recount: false
+wildebeest:
+  x: 500
+  n: 500
+  r: vref.txt
+zip_password:
+  project_1: password_1
+  project_2: password_2
 ```
 
 ## Parameter Definitions
@@ -52,3 +59,9 @@ verse_counts:
 - `files=*.txt`: Semicolon-delimited list of patterns of extract file names to count (e.g. 'en-*.txt;fr-NT.txt).
 - `deutero=False`: If true, include counts for Deuterocanon books.
 - `recount=False`: If true, force recount of verse counts.
+
+### wildebeest
+- `x=500`: max number of examples per line
+- `n=500`: max number of cases per group
+- `r=vref.txt`: file with sentence reference IDs
+- See the [Wildebeest Repo](https://github.com/uhermjakob/wildebeest) for more info
