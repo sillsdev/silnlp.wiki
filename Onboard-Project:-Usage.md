@@ -42,8 +42,8 @@ wildebeest:
   n: 500
   r: vref.txt
 zip_password:
-  project_1: password_1
-  project_2: password_2
+  project_name_1: password_1
+  project_name_2: password_2
 ```
 
 ## Parameter Definitions
@@ -66,3 +66,6 @@ zip_password:
 - `n=500`: max number of cases per group
 - `r=vref.txt`: file with sentence reference IDs
 - See the [Wildebeest Repo](https://github.com/uhermjakob/wildebeest) for more info
+
+### zip_password
+- Stores the project name and its corresponding password for a zip file
