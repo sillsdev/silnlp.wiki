@@ -34,7 +34,7 @@ extract_corpora:
   include: NT
   exclude: OT
 verse_counts:
-  output_folder: /root/M/MT/experiments/test_onboard_project
+  output_folder: verse_counts/test_onboard_project
   files: *.txt
   deutero: false
   recount: false
