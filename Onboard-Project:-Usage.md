@@ -8,7 +8,7 @@ Cleans and uploads a Paratext project from a local machine to the MinIO bucket. 
 
 `usage: python -m silnlp.common.onboard_project [--copy-from [local_dir]] [--config path_to_config]`<br />
 `                    [--extract-corpora] [--collect-verse-counts] [--clean-project] [--timestamp] [--wildebeest]`<br />
-`                    projects ...`<br />
+`                    [--stats] projects ...`<br />
 
 Arguments:
 
@@ -22,6 +22,7 @@ Arguments:
 | `--clean-project` | Runs silnlp.common.clean_projects | Cleans the Paratext project folder by removing unnecessary files and folders before copying. Only used if --copy-from is provided. |
 | `--timestamp` | Appends a current timestamp to the project name | Adds a timestamp to the project folder name when creating a new Paratext project folder. |
 | `--wildebeest` | Runs a Wildebeest analysis on the extracted corpora. | Produces a Wildebeest report for the project. |
+| `--stats` | Compute tokenization statistics | Compute tokenization statistics. |
 
 # config file
 The config file contains the parameters for all of the optional onboarding tasks this script can execute.
@@ -44,6 +45,15 @@ wildebeest:
 zip_password:
   project_name_1: password_1
   project_name_2: password_2
+stats:
+  use_default_model_dir: False
+  data:
+     corpus_pairs:
+       type: train
+       src: project_extract_file
+       trg: project_extract_file
+       lang_codes:
+          iso_code: nllb_tag
 ```
 
 ## Parameter Definitions
@@ -69,3 +79,8 @@ zip_password:
 
 ### zip_password
 - Stores the project names and the respective passwords for any encrypted zip files
+
+### stats
+- Configures the Tokenizer used for tokenization statistics.
+- The example shows the default used when the `stats` section is empty.
+- See [Configure A Model](https://github.com/sillsdev/silnlp/wiki/Configure-a-model) for a full list of parameter definitions
