@@ -236,7 +236,6 @@ eval:
   early_stopping: null
 infer:
   infer_batch_size: 16
-model: facebook/nllb-200-distilled-1.3B
 params:
   attn_implementation: sdpa
   label_smoothing_factor: 0.2
