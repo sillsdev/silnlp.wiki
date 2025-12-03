@@ -192,7 +192,10 @@ These are three ways of indicating the same list:
 
 ```
 
-The hyphen and space `- ` on the line after the `corpus_pairs` parameter indicates that these settings are part of a list. In the examples above only one corpus pair is specified. Here is an example of a complete config.yml file. There are three corpus pairs one for each of the Training, Validation and Test sets.
+The hyphen and space `- ` on the line after the `corpus_pairs` parameter indicates that these settings are part of a list. 
+
+## Sample Config
+In the examples above only one corpus pair is specified. Here is an example of a complete config.yml file. There are three corpus pairs one for each of the Training, Validation and Test sets.
 ```
 model: facebook/nllb-200-distilled-1.3B
 data:
