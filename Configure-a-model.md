@@ -11,6 +11,7 @@ infer:
 model:
 params:
 train:
+tokenizer:
 ```
 
 It is not necessary to specify options for all of these sections for every training. Only those with parameters which differ from the default values need to be specified. See [Parameter Definitions](https://github.com/sillsdev/silnlp/wiki/Configure-a-model#parameter-definitions) for a full list of supported parameters and their definitions.
@@ -178,9 +179,9 @@ These are three ways of indicating the same list:
 
 ```
 
-The hyphen and space `- ` on the line after the `corpus_pairs` parameter indicates that these settings are part of a list. In the examples above only one corpus pair is specified. Here is an example of a complete config.yml file, the one we used to train our German to English parent model. There are three corpus pairs one for each of the Training, Validation and Test sets.
+The hyphen and space `- ` on the line after the `corpus_pairs` parameter indicates that these settings are part of a list. In the examples above only one corpus pair is specified. Here is an example of a complete config.yml file. There are three corpus pairs one for each of the Training, Validation and Test sets.
 ```
-model: SILTransformerBaseAlignmentEnhanced
+model: facebook/nllb-200-distilled-1.3B
 data:
   terms:
     dictionary: true
@@ -213,6 +214,14 @@ eval:
   early_stopping: null 
   export_format: checkpoint
   max_exports_to_keep: 100
+tokenizer:
+    init_unk: false
+    share_vocab: false
+    src_vocab_size: 2000
+    trained_tokens: false
+    trg_vocab_size: 2000
+    update_src: true
+    update_trg: true
 ```
 
 ## Preprocessing.
