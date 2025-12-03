@@ -6,8 +6,6 @@ The file uses the YAML format. Related settings are grouped together in sections
 These are the sections of a config file.
 ```
 data:
-   terms:
-   tokenizer:
 eval:
 infer:
 model:
@@ -95,7 +93,7 @@ NT;-3JN
 ```
 
 ## Using Multiple Sources
-There are several ways to use more than one source in your experiment data. If you want to use different sources to get data from different parts of a text, you can define mulitple corpus pairs. This is useful when a source has incomplete data, or when you want to use different sources for training vs evaluation and testing.
+There are several ways to use more than one source in your experiment data. If you want to use different sources to get data from different parts of a text, you can define multiple corpus pairs. This is useful when a source has incomplete data, or when you want to use different sources for training vs evaluation and testing.
 ```
 data:
   corpus_pairs:
@@ -138,6 +136,20 @@ data:
     corpus_books: GEN,EXO
     test_books: LEV
 ```
+## Tokenizer Settings
+The `tokenizer` settings (under `data`) allow for customized handling of tokens and characters. Setting `trained_tokens` to `true` causes all the pre-trained NLLB tokens to be replaced with text-specific tokens. In general, this setting should only be used with scripts that are unknown to NLLB where no pre-trained tokens can be used. Setting `update_src` and `update_trg` to `true` is recommended for most models. This allows unknown characters to be included in tokens rather than always forming a separate token. Where there are unknown characters, the `vocab_size` parameters should be set to minimize both the number of new tokens and the number of truncated segments (segments over 200 tokens).  A recommended starting vocab size is 100. Setting the `--stats` flag on `experiment.py` supplies a `tokenization_stats.csv` file for monitoring these counts. (The default for both `init_unk` and `share_vocab` is `false` and is recommended for most models.)
+```
+data:
+  tokenizer:
+    init_unk: false
+    share_vocab: false
+    src_vocab_size: 2000
+    trained_tokens: false
+    trg_vocab_size: 2000
+    update_src: true
+    update_trg: true
+```
+
 
 ## A complete list of the possible abbreviations for the books of the Bible recognized by the code.
 
@@ -186,14 +198,6 @@ model: facebook/nllb-200-distilled-1.3B
 data:
   terms:
     dictionary: true
-  tokenizer:
-    init_unk: false
-    share_vocab: false
-    src_vocab_size: 500
-    trained_tokens: false
-    trg_vocab_size: 500
-    update_src: true
-    update_trg: true
   corpus_pairs:
   - type: train
     src: de-WMT2020+Bibles
@@ -204,25 +208,55 @@ data:
   - type: test
     src: de-newstest2017_ende
     trg: en-newstest2017_ende
+  lang_codes:
+    en: eng_Latn
+    de: deu_Latn
   seed: 111
-  share_vocab: false
-  src_casing: lower
-  src_vocab_size: 32000
-  trg_casing: preserve
-  trg_vocab_size: 32000
+  terms:
+    dictionary: false
+    include_glosses: true
+    train: true
+#  share_vocab: false
+#  src_casing: lower
+#  src_vocab_size: 32000
+#  trg_casing: preserve
+#  trg_vocab_size: 32000
+  tokenizer:
+    init_unk: false
+    share_vocab: false
+    src_vocab_size: 2000
+    trained_tokens: false
+    trg_vocab_size: 2000
+    update_src: true
+    update_trg: true
+eval:
+  early_stopping: null
+infer:
+  infer_batch_size: 16
+model: facebook/nllb-200-distilled-1.3B
 params:
-  coverage_penalty: 0.1
-  word_dropout: 0
+  attn_implementation: sdpa
+  label_smoothing_factor: 0.2
+  learning_rate: 0.0002
+  lr_scheduler_type: cosine
+  warmup_steps: 1000
 train:
-  keep_checkpoint_max: 5
-  max_step: 1000000
-  sample_buffer_size: 10000000
-eval:      
-  steps: 10000
-  export_on_best: bleu
-  early_stopping: null 
-  export_format: checkpoint
-  max_exports_to_keep: 100
+  auto_grad_acc: true
+  max_steps: 5000
+  save_steps: 5000
+#params:
+#  coverage_penalty: 0.1
+#  word_dropout: 0
+#train:
+#  keep_checkpoint_max: 5
+#  max_step: 1000000
+#  sample_buffer_size: 10000000
+#eval:      
+#  steps: 10000
+#  export_on_best: bleu
+#  early_stopping: null 
+#  export_format: checkpoint
+#  max_exports_to_keep: 100
 ```
 
 ## Preprocessing.
