@@ -137,7 +137,7 @@ data:
     test_books: LEV
 ```
 ## Tokenizer Settings
-The `tokenizer` settings (under `data`) allow for customized handling of tokens and characters. Setting `trained_tokens` to `true` causes all the pre-trained NLLB tokens to be replaced with text-specific tokens. In general, this setting should only be used with scripts that are unknown to NLLB where no pre-trained tokens can be used. Setting `update_src` and `update_trg` to `true` is recommended for most models. This allows unknown characters to be included in tokens rather than always forming a separate token. Where there are unknown characters, the `vocab_size` parameters should be set to minimize both the number of new tokens and the number of truncated segments (segments over 200 tokens).  A recommended starting vocab size is 100. Setting the `--stats` flag on `experiment.py` supplies a `tokenization_stats.csv` file for monitoring these counts. (The default for both `init_unk` and `share_vocab` is `false` and is recommended for most models.)
+The `tokenizer` settings (under `data`) allow for customized handling of tokens and characters. Setting `update_src` and `update_trg` to `true` is recommended for most models. This allows unknown characters to be included in tokens rather than always forming a separate token. Where there are unknown characters within a known script, the `vocab_size` parameters should be set to minimize both the number of new tokens and the number of truncated segments (segments over 200 tokens).  A recommended starting vocab size is 100. Setting the `--stats` flag on `experiment.py` supplies a `tokenization_stats.csv` file for monitoring these counts. Setting `trained_tokens` to `true` causes all the pre-trained NLLB tokens to be replaced with text-specific tokens. In general, this setting should only be used with scripts that are unknown to NLLB where no pre-trained tokens can be used. For an unknown script, initial suggested trg_vocab_size is 500. (The default for both `init_unk` and `share_vocab` is `false` and is recommended for most models.)
 ```
 data:
   tokenizer:
@@ -197,7 +197,6 @@ The hyphen and space `- ` on the line after the `corpus_pairs` parameter indicat
 ## Sample Config
 In the examples above only one corpus pair is specified. Here is an example of a complete config.yml file. There are three corpus pairs one for each of the Training, Validation and Test sets.
 ```
-model: facebook/nllb-200-distilled-1.3B
 data:
   terms:
     dictionary: true
@@ -219,11 +218,6 @@ data:
     dictionary: false
     include_glosses: true
     train: true
-#  share_vocab: false
-#  src_casing: lower
-#  src_vocab_size: 32000
-#  trg_casing: preserve
-#  trg_vocab_size: 32000
   tokenizer:
     init_unk: false
     share_vocab: false
@@ -236,6 +230,7 @@ eval:
   early_stopping: null
 infer:
   infer_batch_size: 16
+model: facebook/nllb-200-distilled-1.3B
 params:
   attn_implementation: sdpa
   label_smoothing_factor: 0.2
@@ -246,19 +241,6 @@ train:
   auto_grad_acc: true
   max_steps: 5000
   save_steps: 5000
-#params:
-#  coverage_penalty: 0.1
-#  word_dropout: 0
-#train:
-#  keep_checkpoint_max: 5
-#  max_step: 1000000
-#  sample_buffer_size: 10000000
-#eval:      
-#  steps: 10000
-#  export_on_best: bleu
-#  early_stopping: null 
-#  export_format: checkpoint
-#  max_exports_to_keep: 100
 ```
 
 ## Preprocessing.
