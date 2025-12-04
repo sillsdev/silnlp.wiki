@@ -326,11 +326,11 @@ Definitions of every configurable experiment parameter and their default values.
   - `filter_books=[]`: Which books of key terms to include. See [Selection of books or chapters for training on Scripture data](https://github.com/sillsdev/silnlp/wiki/Configure-a-model#selection-of-books-or-chapters-for-training-on-scripture-data).
 - `tokenize=True`: Tokenize data.
 - `tokenizer`:
-  - `update_src=False`: Update the tokenizer for the source language.
-  - `update_trg=False`: Update the tokenizer for the target language.
+  - `update_src=True`: Update the tokenizer for the source language.
+  - `update_trg=True`: Update the tokenizer for the target language.
   - `trained_tokens=False`: If True, train a new tokenizer on the source and/or target (specified by the `update_src` and `update_trg` parameters) to obtain trained tokens tailored to the source and/or target. All of the resulting tokens that are not present in the existing tokenizer are then added to the existing tokenizer. If False, only individual characters that are present in the source and/or target text and not present in the existing tokenizer will be added to the existing tokenizer, rather than trained tokens.
-  - `src_vocab_size`: Only applicable if `update_src` and `trained_tokens` are True. This sets the vocab size for the new tokenizer for the source side. There is no default value, so it must be explicitly specified when `update_src` and `trained_tokens` are True.
-  - `trg_vocab_size`: Only applicable if `update_trg` and `trained_tokens` are True. This sets the vocab size for the new tokenizer for the target side. There is no default value, so it must be explicitly specified when `update_trg` and `trained_tokens` are True.
+  - `src_vocab_size=500`: Only applicable if `update_src` and `trained_tokens` are True. This sets the vocab size for the new tokenizer for the source side. There is no default value, so it must be explicitly specified when `update_src` and `trained_tokens` are True.
+  - `trg_vocab_size=500`: Only applicable if `update_trg` and `trained_tokens` are True. This sets the vocab size for the new tokenizer for the target side. There is no default value, so it must be explicitly specified when `update_trg` and `trained_tokens` are True.
   - `share_vocab=False`: Only applicable if `update_src`, `update_trg`, and `trained_tokens` are True. Rather than create new tokenizers for the source and target separately, use a single new tokenizer for both the source and target combined with a vocab size of `src_vocab_size` + `trg_vocab_size`.
   - `init_unk=False`: Initialize new token embeddings using the embedding for the unk token rather than using the model's default initialization behavior.
 
