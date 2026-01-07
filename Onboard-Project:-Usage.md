@@ -21,7 +21,7 @@ Arguments:
 | `--collect-verse-counts` | Runs silnlp.common.collect_verse_counts | Collects verse counts. Stores results in MT/experiments/verse_counts/project_name by default. |
 | `--no-clean` | Skips running silnlp.common.clean_projects | Does not clean the local project before uploading to the bucket. |
 | `--timestamp` | Appends a current timestamp to the project name | Adds a timestamp to the project folder name when creating a new Paratext project folder. |
-| `--wildebeest` | Runs a Wildebeest analysis on the extracted corpora. | Produces a Wildebeest report for the project. Stores results as project_name_wildebeest in the current working directory by deafult. |
+| `--wildebeest` | Runs a Wildebeest analysis on the extracted corpora. | Produces a Wildebeest report for the project. Stores results in MT/experiments/wildebeest/project_name. |
 | `--stats` | Compute tokenization statistics | Compute tokenization statistics. Stores results in stats/project_name in the current working directory by deafult. |
 
 # config file
