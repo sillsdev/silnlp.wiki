@@ -7,7 +7,7 @@ This page details the silnlp.common.onboard_project script's usage and the confi
 Cleans and uploads a Paratext project from a local machine to the MinIO bucket. Optionally performs other Onboarding tasks.
 
 `usage: python -m silnlp.common.onboard_project [--copy-from [local_dir]] [--config path_to_config]`<br />
-`                    [--extract-corpora] [--collect-verse-counts] [--no-clean] [--timestamp] [--wildebeest]`<br />
+`                    [--extract-corpora] [--collect-verse-counts] [--no-clean] [--datestamp] [--wildebeest]`<br />
 `                    [--stats] projects ...`<br />
 
 Arguments:
@@ -20,7 +20,7 @@ Arguments:
 | `--extract-corpora` | Runs silnlp.common.extract_corpora | Extracts corpora. See [here](https://github.com/sillsdev/silnlp/wiki/Terms-and-model-training#extract_corpora) for more information. |
 | `--collect-verse-counts` | Runs silnlp.common.collect_verse_counts | Collects verse counts. Stores results in MT/experiments/verse_counts/project_name by default. |
 | `--no-clean` | Skips running silnlp.common.clean_projects | Does not clean the local project before uploading to the bucket. |
-| `--timestamp` | Appends a current timestamp to the project name | Adds a timestamp to the project folder name when creating a new Paratext project folder. |
+| `--datestamp` | Appends a current datestamp to the project name | Adds a datestamp to the project folder name when creating a new Paratext project folder. |
 | `--wildebeest` | Runs a Wildebeest analysis on the extracted corpora. | Produces a Wildebeest report for the project. Stores results in MT/experiments/wildebeest/project_name. |
 | `--stats` | Compute tokenization statistics | Compute tokenization statistics. Stores results in stats/project_name in the current working directory by deafult. |
 
