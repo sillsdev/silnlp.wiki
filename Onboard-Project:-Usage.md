@@ -6,9 +6,8 @@ This page details the silnlp.common.onboard_project script's usage and the confi
 
 Cleans and uploads a Paratext project from a local machine to the MinIO bucket. Optionally performs other Onboarding tasks.
 
-`usage: python -m silnlp.common.onboard_project [--copy-from [local_dir]] [--config path_to_config]`<br />
-`                    [--extract-corpora] [--collect-verse-counts] [--no-clean] [--datestamp] [--wildebeest]`<br />
-`                    [--stats] projects ...`<br />
+`usage: python -m silnlp.common.onboard_project projects ... [--copy-from [local_dir]] [--config path_to_config]`<br />
+`                    [--extract-corpora] [--collect-verse-counts] [--no-clean] [--datestamp] [--wildebeest] [--stats]`<br />
 
 Arguments:
 
