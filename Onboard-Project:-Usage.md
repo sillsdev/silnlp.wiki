@@ -1,6 +1,6 @@
 # Onboarding Projects
 
-This page details the silnlp.common.onboard_project script's usage and the configuration options available.
+This page details the `silnlp.common.onboard_project` script's usage and the configuration options available. Alternatively, a Jupyter Notebook with the same functionality called `scripts/onboard_project.ipynb`can be used instead.
 
 # onboard_project
 
