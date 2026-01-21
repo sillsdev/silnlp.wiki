@@ -41,9 +41,7 @@ wildebeest:
   x: 500
   n: 500
   r: vref.txt
-zip_password:
-  project_name_1: password_1
-  project_name_2: password_2
+zip_password: password
 stats:
   use_default_model_dir: False
   data:
@@ -77,7 +75,7 @@ stats:
 - See the [Wildebeest Repo](https://github.com/uhermjakob/wildebeest) for more info
 
 ### zip_password
-- Stores the project names and the respective passwords for any encrypted zip files
+- Stores the password for any encrypted zip files
 
 ### stats
 - Configures the Tokenizer used for tokenization statistics.
