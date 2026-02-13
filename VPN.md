@@ -1,0 +1,3 @@
+In order to mount the SILNLP dev/research team's minio S3 bucket or use clearml-session to connect to the Dallas servers, you will need to use the WireGuard VPN. Please reach out to an SILNLP dev team member to request access to the VPN. When you receive instructions to set up the VPN, the SILNLP dev team member should also provide the subnet that the Dallas servers are on. This needs to be added to the AllowedIPs section of the psonet.conf file in order for WireGuard to successfully connect.
+
+Note: If you are currently using a NetExtender VPN to connect to the Dallas servers, we recommend switching to WireGuard, which at least as of Jan 2026 has significantly higher speeds than NetExtender.
