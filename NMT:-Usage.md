@@ -36,8 +36,6 @@ Arguments:
 | `--scorers [scorer [scorer ...]]` | Set scorers | Specifies the list of scorers to be used on the predictions. Default is ['bleu', 'sentencebleu', 'chrf3', 'chrf3++', 'wer', 'ter', 'spbleu']. Additional options are 'chrf+' and 'meteor'. |
 | `--multiple-translations` | Produce multiple drafts | If the translate or test steps are being performed, produce multiple drafts of the input data or test data, respectively. When translating, the system will produce multiple output files, one for each draft. In testing, a new column has been added to the output to specify the draft number (1, 2, etc.). See [here](https://github.com/sillsdev/silnlp/wiki/Producing-multiple-drafts) for more details. |
 | `--save-confidences` | Generate confidence files for test and/or translate step. | Generate confidence files for the test and/or translate step. See the --save-confidences flag for test and translate for more info. |
-| `--quality-estimation` | Run quality estimation after translation completes. | This will run the quality_estimation function from quality_estimation.py after translation completes. Requires --translate and --save-confidences. |
-| --verse-test-scores-file | The tsv file containing the verse-level test scores to determine line of best fit. | The tsv file relative to MT/experiments containing the verse-level test scores to determine line of best fit, e.g., `project_folder/exp_folder/test.trg-predictions.detok.txt.5000.scores.tsv`. If not provided, the experiment directory will be used to locate the test scores file. |
 
 ## preprocess
 
