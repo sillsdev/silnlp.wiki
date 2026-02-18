@@ -393,3 +393,36 @@ Arguments:
 | `--source-project PROJ` | Training source project. | The name of the source project used in training. When the source quote convention is set to 'detect' or not specified, this project will be used to detect the source quote convention. |
 | `--clearml-queue QUEUE` | ClearML queue | Run remotely on ClearML queue. If using this option, '--experiment' must also be used. Default: None - don't register with ClearML.  The queue 'local' will run it locally and register it with ClearML. `postprocess_draft` is a CPU-intensive script that will not benefit from (and in fact will probably be slowed down by) a GPU-only queue. |
 | `--clearml-tag tag` | ClearML tag | Tag to add to the ClearML Task. Possible tags: 'research', 'dev', 'eitl', 'onboarding' |
+
+# Quality Estimation
+Estimate draft “usability”. Consists of two steps internally, first learning a linear mapping from confidence → chrF3 using a verse-level test score TSV, then converting projected chrF3 into a probability of being usable. Chapter and book level usability are calculated as an average of the verse usability, while chapter and book projected chrf3 are projected directly from chapter and book confidence scores.
+
+This script supports both:
+* USFM files (verse/chapter/book aggregation)
+* TXT files (sequence/file aggregation)
+It writes several usability_*.tsv reports into the same folder as the confidence files.
+
+Key Inputs:
+* verse_test_scores_file: must point to a *.scores.tsv produced during testing
+* confidence files
+
+Confidence files can be supplied in one of three modes:
+* Explicit paths via the confidence_files positional argument
+* Book selection via --books (optionally with --draft-index)
+* Auto-detect: if neither confidence_files nor --books is provided, the script will run quality estimation for any confidence file in --confidence-dir
+
+Optional parameters file:
+If usability_parameters.tsv is present in the confidence file directory, it overrides default parameters used for chrf3 → usability calculation. The file is created from a usability survey. It should contain two rows and four columns. The first row starts with "usable", followed by three parameters for all verses found to be usable in the survey: total count, chrf3 mean, chrf3 variance. The second row is identical except it starts with "unusable" and the parameters reflect the unusable results.
+
+`usage: python -m silnlp.nmt.quality_estimation [-h] verse_test_scores_file [confidence_files ...] `<br />
+`               [--confidence-dir CONFIDENCE_DIR][--books BOOK_IDS][--draft-index DRAFT_INDEX] `<br />
+
+Arguments:
+
+| Argument | Purpose | Description |
+| --- | --- | --- |
+| `verse_test_scores_file` | Test scores TSV | Path relative to MT/experiments to a verse-level test score file, which is used to find a line of best fit for confidence and chrF3, e.g., `project_folder/exp_folder/test.trg-predictions.detok.txt.5000.scores.tsv`. If a directory is provided instead, the first *.scores.tsv match is used. |
+| `confidence_files` | Confidence file paths | Zero or more confidence file paths (.confidences.tsv suffix, e.g., `project_folder/exp_folder/infer/5000/source/631JN.SFM.confidences.tsv'). Paths are relative to MT/experiments by default or to MT/experiments/--confidence-dir if --confidence-dir is specified. Ignored when --books is used. If zero paths are provided and --books is not specified, confidence files are auto detected in the --confidence-dir. |
+| `--confidence-dir CONFIDENCE_DIR` | Directory containing confidence files | Directory relative to MT/experiments containing confidence files. Required when using --books or when auto-detecting confidence files. |
+| `--books BOOK_IDS` | book ids | Provide book ids (e.g. 1JN LUK) to select confidence files rather than providing file paths with the confidence_files positional argument. |
+| `--draft-index DRAFT_INDEX` | draft index | If using --books with multiple drafts, optionally specify the draft index. |
