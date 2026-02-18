@@ -10,7 +10,6 @@ The _experiment_ tool runs the _preprocess_, _train_, and _test_ tools in succes
 `                [--num-devices NUM_DEVICES] [--clearml-queue QUEUE] [--clearml-tag tag] [--commit ID] [--save-checkpoints]`<br />
 `                [--preprocess] [--train] [--test] [--translate] [--score-by-book] [--mt-dir DIR] [--debug]`<br />
 `                [--scorers [scorer [scorer ...]]] [--multiple-translations] [--save-confidences]`<br />
-`                [--quality-estimation] [--verse-test-scores-file FILE]`<br />
 `                experiment`<br />
 
 Arguments:
