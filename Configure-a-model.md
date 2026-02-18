@@ -442,6 +442,27 @@ postprocess:
 - `source_quote_convention=detect`: If `detect` or not specified, the source project's quote convention will be automatically detected. Otherwise, this should be set to the name of a quote convention that will be used in place of the automatically detected convention.  The list of named quote conventions can be found [here](https://github.com/sillsdev/silnlp/wiki/Quote-Conventions)
 - `target_quote_convention=detect`: If `detect` or not specified, the target project's quote convention will be automatically detected. Otherwise, this should be set to the name of a quote convention that will be used in place of the automatically detected convention.  The list of named quote conventions can be found [here](https://github.com/sillsdev/silnlp/wiki/Quote-Conventions)
 
+## How to configure translation quality estimation requests
+To run quality estimation on the resulting translations, include quality_estimation as a top-level key in the translate_config file and optionally specify the verse_test_scores_file as a sub-key. 
+```
+translate:
+- src_project: NASB
+  trg_project: NNRV
+  books: 1JN
+quality_estimation:
+  verse_test_scores_file: project_name/experiment_name/test.trg-predictions.detok.txt.5000.scores.tsv
+```
+In this example, quality estimation will be run, and the verse test scores file at `project_name/experiment_name/test.trg-predictions.detok.txt.5000.scores.tsv` will be used.
+
+```
+translate:
+- src_project: NASB
+  trg_project: NNRV
+  books: 1JN
+quality_estimation: true
+```
+In this example, quality estimation will be run, and it will simply use the first .scores.tsv file it sees in the experiment directory for the verse_test_scores_file.
+
 # Using the legacy learning rate configuration
 Originally, the default configuration for training a model in silnlp used a small learning rate and a large number of maximum steps, and rather than training each model for the maximum amount of steps, it used "early stopping" to detect when the model was adequately trained by comparing the model's evaluation scores over the course of training. The default configuration has since been updated to use a larger learning rate and a smaller number of maximum steps, and models are now always trained for the maximum number of steps. While models now train for much fewer steps (5k steps vs. 10-20k steps), the adjustments made to the learning rate and learning rate schedule allow the models to achieve equal performance compared to the previous setup in the majority of cases. However, there are still some situations, mainly more experimental ones, where the original configuration is better suited for the task. In that case, the original behavior can be restored by adding the below fields to their respective sections in the configuration file of an experiment. The current default values are also given for comparison.
 
