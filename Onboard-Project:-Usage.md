@@ -7,7 +7,7 @@ This page details the `silnlp.common.onboard_project` script's usage and the con
 Cleans and uploads a Paratext project from a local machine to the MinIO bucket. Optionally performs other Onboarding tasks.
 
 `usage: python -m silnlp.common.onboard_project projects ... [--copy-from [local_dir]] [--config path_to_config]`<br />
-`                    [--extract-corpora] [--collect-verse-counts] [--no-clean] [--datestamp] [--wildebeest] [--stats]`<br />
+`                    [--extract-corpora] [--collect-verse-counts] [--no-clean] [--datestamp] [--wildebeest] [--stats] [--align]`<br />
 
 Arguments:
 
@@ -17,11 +17,12 @@ Arguments:
 | `--copy-from [local_dir]` | Path to a directory with a Paratext project. | The local project(s) will be copied to the bucket. Default if included without a local_dir is the user's `Downloads` folder |
 | `--config path_to_config` | Path to a config.yml file | This is used to configure what optional Onboarding tasks will run. |
 | `--extract-corpora` | Runs silnlp.common.extract_corpora | Extracts corpora. See [here](https://github.com/sillsdev/silnlp/wiki/Terms-and-model-training#extract_corpora) for more information. |
-| `--collect-verse-counts` | Runs silnlp.common.collect_verse_counts | Collects verse counts. Stores results in MT/experiments/verse_counts/project_name by default. |
+| `--collect-verse-counts` | Runs silnlp.common.collect_verse_counts | Collects verse counts. Stores results in Stores results in MT/experiments/OnboardingRequests/project_name/vers_counts. |
 | `--no-clean` | Skips running silnlp.common.clean_projects | Does not clean the local project before uploading to the bucket. |
 | `--datestamp` | Appends a current datestamp to the project name | Adds a datestamp to the project folder name when creating a new Paratext project folder. |
-| `--wildebeest` | Runs a Wildebeest analysis on the extracted corpora. | Produces a Wildebeest report for the project. Stores results in MT/experiments/wildebeest/project_name. |
-| `--stats` | Compute tokenization statistics | Compute tokenization statistics. Stores results in stats/project_name in the current working directory by deafult. |
+| `--wildebeest` | Runs a Wildebeest analysis on the extracted corpora. | Produces a Wildebeest report for the project. Stores results in MT/experiments/OnboardingRequests/project_name/wildebeest. |
+| `--stats` | Compute tokenization statistics | Compute tokenization statistics. Stores results in MT/experiments/OnboardingRequests/project_name/stats. |
+| `--align` | Compute Alignments | Runs silnlp.common.analyze to compute alignments. Stores results in MT/experiments/OnboardingRequests/project_name/alignments. |
 
 # config file
 The config file contains the parameters for all of the optional onboarding tasks this script can execute.
@@ -51,6 +52,19 @@ stats:
        trg: project_extract_file
        lang_codes:
           iso_code: nllb_tag
+align:
+   data:
+     aligner: eflomal
+     corpus_pairs:
+     - mapping: many_to_many
+       src:
+       - <onboarded_project>
+       trg:
+       - <back_translation_project>
+       - <reference_project(s)>
+       - <other_alignment_project(s)>
+       type: train
+    tokenize: false
 ```
 
 ## Parameter Definitions
@@ -81,3 +95,7 @@ stats:
 - Configures the Tokenizer used for tokenization statistics.
 - The example shows the default used when the `stats` section is empty.
 - See [Configure A Model](https://github.com/sillsdev/silnlp/wiki/Configure-a-model) for a full list of parameter definitions
+
+### align
+- Configures what projects to align with the onboarded project
+- See 
