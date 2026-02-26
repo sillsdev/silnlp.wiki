@@ -98,4 +98,3 @@ align:
 
 ### align
 - Configures what projects to align with the onboarded project
-- See 
