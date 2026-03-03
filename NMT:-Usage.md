@@ -121,7 +121,7 @@ The command line arguments for each of these scenarios are described below.
 `                    [--quality-estimation] [--verse-test-scores-file FILE]`<br />
 `                    [--paragraph-behavior BEHAVIOR] [--include-style-markers] [--include-embeds]`<br />
 `                    [--denormalize-quotation-marks] [--source-quote-convention NAME] [--target-quote-convention NAME]`<br />
-`                    [--clearml-queue QUEUE] [--clearml-tag tag] [--commit ID] [--debug]`<br />
+`                    [--vref] [--clearml-queue QUEUE] [--clearml-tag tag] [--commit ID] [--debug]`<br />
 `                    experiment`<br />
 
 
@@ -142,6 +142,7 @@ Arguments:
 | `--multiple-translations` | Produce multiple drafts | Produce a number of drafts equal to `num_drafts` in `config.yml`. The way that source and target files are specified does not need to be changed when using this. Instead, a suffix will be added to the output file, corresponding to the draft number. For example, if you specified `--trg output.txt`, files named `output.1.txt`, `output.2.txt`, etc. will be created. See [here](https://github.com/sillsdev/silnlp/wiki/Producing-multiple-drafts) for more details. |
 | `--save-confidences` | Generates confidence files. | Generate two confidence files, one for sequence/verse and one for trg file confidences. The sequence confidence file consists of pairs of rows. The first row contains the sequence number followed by each token in the sequence. The second row contains the sequence confidence score followed by each token's confidence score. The file for the trg file confidences has two columns. The first column is the name of the trg file and the second column is the confidence score for the entire corpus in the trg file. |
 | `--quality-estimation` | Run quality estimation after translation completes. | This will run the quality_estimation function from quality_estimation.py after translation completes. Requires --translate and --save-confidences. |
+| `--vref` | Output a vref file. | In addition to USFM, the translate command will output a vref text file (aligns with vref.txt, original versification). |
 | `--verse-test-scores-file` | The tsv file containing the verse-level test scores to determine line of best fit. | The tsv file relative to MT/experiments containing the verse-level test scores to determine line of best fit, e.g., `project_folder/exp_folder/test.trg-predictions.detok.txt.5000.scores.tsv`. If not provided, the experiment directory will be used to locate the test scores file. |
 | `--clearml-queue QUEUE` | ClearML queue | Run remotely on ClearML queue.  Default: None - don't register with ClearML.  The queue 'local' will run it locally and register it with ClearML. |
 | `--clearml-tag tag` | ClearML tag | Tag to add to the ClearML Task. Possible tags: 'research', 'dev', 'eitl', 'onboarding' |
