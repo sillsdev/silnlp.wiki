@@ -1,19 +1,21 @@
 # Onboarding Projects
 
-This page details the `silnlp.common.onboard_project` script's usage and the configuration options available. Alternatively, a Jupyter Notebook with the same functionality called `scripts/onboard_project.ipynb`can be used instead.
+This page details the `silnlp.common.onboard_project` script's usage and the configuration options available.
 
 # onboard_project
 
 Cleans and uploads a Paratext project from a local machine to the MinIO bucket. Optionally performs other Onboarding tasks.
 
-`usage: python -m silnlp.common.onboard_project projects ... [--copy-from [local_dir]] [--config path_to_config]`<br />
+`usage: python -m silnlp.common.onboard_project main-project [--ref-projects projects] [--copy-from [local_dir]] [--config path_to_config]`<br />
 `                    [--extract-corpora] [--collect-verse-counts] [--no-clean] [--datestamp] [--wildebeest] [--stats] [--align]`<br />
+`                    [--align-isos isos] [--clearml-queue queue] [--clearml-tag tag]`<br />
 
 Arguments:
 
 | Argument | Purpose | Description |
 | --- | --- | --- |
-| `projects` | list of Paratext project names | (Required) These projects will be stored on the bucket at `Paratext/projects`. |
+| `main-project` | The Main Paratext project name for onboarding. | (Required) The project will be stored on the bucket at `Paratext/projects`. |
+| `--ref-projects` | The Reference Paratext project name(s) for onboarding the main project. | The projects will be stored on the bucket at `Paratext/projects`. |
 | `--copy-from [local_dir]` | Path to a directory with a Paratext project. | The local project(s) will be copied to the bucket. Default if included without a local_dir is the user's `Downloads` folder |
 | `--config path_to_config` | Path to a config.yml file | This is used to configure what optional Onboarding tasks will run. |
 | `--extract-corpora` | Runs silnlp.common.extract_corpora | Extracts corpora. See [here](https://github.com/sillsdev/silnlp/wiki/Terms-and-model-training#extract_corpora) for more information. |
@@ -23,6 +25,9 @@ Arguments:
 | `--wildebeest` | Runs a Wildebeest analysis on the extracted corpora. | Produces a Wildebeest report for the project. Stores results in MT/experiments/OnboardingRequests/project_name/wildebeest. |
 | `--stats` | Compute tokenization statistics | Compute tokenization statistics. Stores results in MT/experiments/OnboardingRequests/project_name/stats. |
 | `--align` | Compute Alignments | Runs silnlp.common.analyze to compute alignments. Stores results in MT/experiments/OnboardingRequests/project_name/alignments. |
+| `--align-isos` | List of iso codes to determine standard alignment projects. Uses assets/standard_alignments.yml | Runs silnlp.common.analyze to compute alignments. Stores results in MT/experiments/OnboardingRequests/project_name/alignments. |
+| `--clearml-queue QUEUE` | ClearML queue | Run remotely on ClearML queue.  Default: None - don't register with ClearML.  The queue 'local' will run it locally and register it with ClearML. |
+| `--clearml-tag tag` | ClearML tag | Tag to add to the ClearML Task. Possible tags: 'research', 'dev', 'eitl', 'onboarding' |
 
 # config file
 The config file contains the parameters for all of the optional onboarding tasks this script can execute.
@@ -49,7 +54,8 @@ stats:
      corpus_pairs:
        type: train
        src: project_extract_file
-       trg: project_extract_file
+       trg: 
+       - <reference_project_extract_files>
        lang_codes:
           iso_code: nllb_tag
 align:
