@@ -47,7 +47,6 @@ wildebeest:
   x: 500
   n: 500
   r: vref.txt
-zip_password: password
 stats:
   use_default_model_dir: False
   data:
