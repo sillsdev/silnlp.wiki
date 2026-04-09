@@ -48,7 +48,6 @@ wildebeest:
   n: 500
   r: vref.txt
 stats:
-  use_default_model_dir: False
   data:
      corpus_pairs:
        type: train
@@ -92,9 +91,6 @@ align:
 - `n=500`: max number of cases per group
 - `r=vref.txt`: file with sentence reference IDs
 - See the [Wildebeest Repo](https://github.com/uhermjakob/wildebeest) for more info
-
-### zip_password
-- Stores the password for any encrypted zip files
 
 ### stats
 - Configures the Tokenizer used for tokenization statistics.
