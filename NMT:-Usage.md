@@ -360,7 +360,7 @@ Arguments:
 
 | Argument | Purpose | Description |
 | --- | --- | --- |
-| `--experiment EXPERIMENT` | Experiment name | The name of the experiment to post-process. |
+| `experiment EXPERIMENT` | Experiment name | The name of the experiment to post-process. |
 | `--clearml-queue QUEUE` | ClearML queue | Run remotely on ClearML queue. Default: None - don't register with ClearML.  The queue 'local' will run it locally and register it with ClearML. |
 | `--clearml-tag tag` | ClearML tag | Tag to add to the ClearML Task. Possible tags: 'research', 'dev', 'eitl', 'onboarding' |
 
