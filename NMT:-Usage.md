@@ -118,7 +118,7 @@ The command line arguments for each of these scenarios are described below.
 `                    [--src-project SRC_PROJECT] [--trg-project TRG_PROJECT]`<br />
 `                    [--books BOOKS] [--src-iso LANG] [--trg-iso LANG]`<br />
 `                    [--multiple-translations] [--save-confidences]`<br />
-`                    [--quality-estimation] [--verse-test-scores-file FILE]`<br />
+`                    [--quality-estimation] [--linregress-file FILE]`<br />
 `                    [--paragraph-behavior BEHAVIOR] [--include-style-markers] [--include-embeds]`<br />
 `                    [--denormalize-quotation-marks] [--source-quote-convention NAME] [--target-quote-convention NAME]`<br />
 `                    [--vref] [--clearml-queue QUEUE] [--clearml-tag tag] [--commit ID] [--debug]`<br />
@@ -143,7 +143,7 @@ Arguments:
 | `--save-confidences` | Generates confidence files. | Generate two confidence files, one for sequence/verse and one for trg file confidences. The sequence confidence file consists of pairs of rows. The first row contains the sequence number followed by each token in the sequence. The second row contains the sequence confidence score followed by each token's confidence score. The file for the trg file confidences has two columns. The first column is the name of the trg file and the second column is the confidence score for the entire corpus in the trg file. |
 | `--quality-estimation` | Run quality estimation after translation completes. | This will run the quality_estimation function from quality_estimation.py after translation completes. Requires --translate and --save-confidences. |
 | `--vref` | Output a vref file. | In addition to USFM, the translate command will output a vref text file (aligns with vref.txt, original versification). |
-| `--verse-test-scores-file` | The tsv file containing the verse-level test scores to determine line of best fit. | The tsv file relative to MT/experiments containing the verse-level test scores to determine line of best fit, e.g., `project_folder/exp_folder/test.trg-predictions.detok.txt.5000.scores.tsv`. If not provided, the experiment directory will be used to locate the test scores file. |
+| `--linregress-file` | Linear regression json file | Path relative to MT/experiments to a linregress file containing the confidence-to-chrF3 line of best fit produced by the test step, e.g., project_folder/exp_folder/{LINREGRESS_PREFIX}.5000.json (or {LINREGRESS_PREFIX}.eng.fra.5000.json for an experiment with multiple language pairs). If a directory is provided instead, the first {LINREGRESS_PREFIX}.*.json match is used. |
 | `--clearml-queue QUEUE` | ClearML queue | Run remotely on ClearML queue.  Default: None - don't register with ClearML.  The queue 'local' will run it locally and register it with ClearML. |
 | `--clearml-tag tag` | ClearML tag | Tag to add to the ClearML Task. Possible tags: 'research', 'dev', 'eitl', 'onboarding' |
 | `--commit ID` | Commit ID | The silnlp git commit id with which to run a remote job. |
@@ -168,7 +168,7 @@ Arguments:
 | `--multiple-translations` | Produce multiple drafts | Produce a number of drafts equal to `num_drafts` in `config.yml`. The way that source and target files are specified does not need to be changed when using this. Instead, a suffix will be added to the output file, corresponding to the draft number. For example, if you specified `--trg-prefix output_` and `--end-seq 2`, files named `output_0000.1.txt`, `output_0000.2.txt`, `output_0001.1.txt`, etc. will be created. See [here](https://github.com/sillsdev/silnlp/wiki/Producing-multiple-drafts) for more details. |
 | `--save-confidences` | Generates confidence files. | Generate two confidence files, one for sequence/verse and one for trg file confidences. The sequence confidence file consists of pairs of rows. The first row contains the sequence number followed by each token in the sequence. The second row contains the sequence confidence score followed by each token's confidence score. The file for the trg file confidences has two columns. The first column is the name of the trg file and the second column is the confidence score for the entire corpus in the trg file. |
 | `--quality-estimation` | Run quality estimation after translation completes. | This will run the quality_estimation function from quality_estimation.py after translation completes. Requires --translate and --save-confidences. |
-| `--verse-test-scores-file` | The tsv file containing the verse-level test scores to determine line of best fit. | The tsv file relative to MT/experiments containing the verse-level test scores to determine line of best fit, e.g., `project_folder/exp_folder/test.trg-predictions.detok.txt.5000.scores.tsv`. If not provided, the experiment directory will be used to locate the test scores file. |
+| `--linregress-file` | Linear regression json file | Path relative to MT/experiments to a linregress file containing the confidence-to-chrF3 line of best fit produced by the test step, e.g., project_folder/exp_folder/{LINREGRESS_PREFIX}.5000.json (or {LINREGRESS_PREFIX}.eng.fra.5000.json for an experiment with multiple language pairs). If a directory is provided instead, the first {LINREGRESS_PREFIX}.*.json match is used. |
 | `--clearml-queue QUEUE` | ClearML queue | Run remotely on ClearML queue.  Default: None - don't register with ClearML.  The queue 'local' will run it locally and register it with ClearML. |
 | `--clearml-tag tag` | ClearML tag | Tag to add to the ClearML Task. Possible tags: 'research', 'dev', 'eitl', 'onboarding' |
 | `--commit ID` | Commit ID | The silnlp git commit id with which to run a remote job. |
@@ -191,7 +191,7 @@ Arguments:
 | `--multiple-translations` | Produce multiple drafts | Produce a number of drafts equal to `num_drafts` in `config.yml`. The way that source and target files are specified does not need to be changed when using this. Instead, a suffix will be added to the output file, corresponding to the draft number. For example, if you specified `--books JOL`, then in the target project's `run` directory, files named `29JOL.1.SFM`, `29JOL.2.SFM`, etc. will be created. See [here](https://github.com/sillsdev/silnlp/wiki/Producing-multiple-drafts) for more details. |
 | `--save-confidences` | Generates confidence files. | Generate three confidence files, one for verses, one for chapters, and one for books. The verse confidence file consists of pairs of rows. The first row contains the sequence number followed by each token in the sequence. The second row contains the sequence confidence score followed by each token's confidence score. The chapter confidence file has two columns. The first column is the chapter number and the second column is the chapter confidence score. The book confidence file also has two columns, with the first column being the book id and the second column being the book confidence score. |
 | `--quality-estimation` | Run quality estimation after translation completes. | This will run the quality_estimation function from quality_estimation.py after translation completes. Requires --translate and --save-confidences. |
-| `--verse-test-scores-file` | The tsv file containing the verse-level test scores to determine line of best fit. | The tsv file relative to MT/experiments containing the verse-level test scores to determine line of best fit, e.g., `project_folder/exp_folder/test.trg-predictions.detok.txt.5000.scores.tsv`. If not provided, the experiment directory will be used to locate the test scores file. |
+| `--linregress-file` | Linear regression json file | Path relative to MT/experiments to a linregress file containing the confidence-to-chrF3 line of best fit produced by the test step, e.g., project_folder/exp_folder/{LINREGRESS_PREFIX}.5000.json (or {LINREGRESS_PREFIX}.eng.fra.5000.json for an experiment with multiple language pairs). If a directory is provided instead, the first {LINREGRESS_PREFIX}.*.json match is used. |
 | `--paragraph-behavior BEHAVIOR` | Behavior of mid-verse paragraph markers | Possible values are \['end'\], 'place', and 'strip'. If 'place', uses statistical alignment to do a best-guess placement of the paragraph markers from the source USFM in the translated text. 'end' moves paragraph markers to the ends of verses and 'strip' removes them entirely. |
 | `--include-style-markers` | Place style markers in verses | Uses statistical alignment to do a best-guess placement of the style markers from the source USFM in the translated text. |
 | `--include-embeds` | Transfer embeds | Places the embeds from the source USFM at the ends of the respective verses in the output. Embeds are defined as the sections of text that we do not want to translate but are still potentially useful to have in the output. Examples of this are footnotes, cross references, and remarks. |
@@ -396,7 +396,7 @@ Arguments:
 | `--clearml-tag tag` | ClearML tag | Tag to add to the ClearML Task. Possible tags: 'research', 'dev', 'eitl', 'onboarding' |
 
 # Quality Estimation
-Estimate draft “usability”. Consists of two steps internally, first learning a linear mapping from confidence → chrF3 using a verse-level test score TSV, then converting projected chrF3 into a probability of being usable. Chapter and book level usability are calculated as an average of the verse usability, while chapter and book projected chrf3 are projected directly from chapter and book confidence scores.
+Estimate draft “usability”. As a prerequisite for running this script, one must first run the test step (either through test.py or experiment.py) with chrF3 and confidence as scorers, which will generate a linear mapping from confidence → chrF3 that is saved to a linregress.*.json file. Then the quality estimation script can be run, which uses the linear regression to convert from confidence to projected chrF3, and then converts projected chrF3 to a probability of being usable. Chapter and book level usability are calculated as an average of the verse usability, while chapter and book projected chrf3 are projected directly from chapter and book confidence scores.
 
 This script supports both:
 * USFM files (verse/chapter/book aggregation)
@@ -404,7 +404,7 @@ This script supports both:
 It writes several usability_*.tsv reports into the same folder as the confidence files.
 
 Key Inputs:
-* verse_test_scores_file: must point to a *.scores.tsv produced during testing
+* linregress_file: must point to a linregress.*.json produced during testing
 * confidence files
 
 Confidence files can be supplied in one of three modes:
@@ -415,14 +415,14 @@ Confidence files can be supplied in one of three modes:
 Optional parameters file:
 If usability_parameters.tsv is present in the confidence file directory, it overrides default parameters used for chrf3 → usability calculation. The file is created from a usability survey. It should contain two rows and four columns. The first row starts with "usable", followed by three parameters for all verses found to be usable in the survey: total count, chrf3 mean, chrf3 variance. The second row is identical except it starts with "unusable" and the parameters reflect the unusable results.
 
-`usage: python -m silnlp.nmt.quality_estimation [-h] verse_test_scores_file [confidence_files ...] `<br />
+`usage: python -m silnlp.nmt.quality_estimation [-h] linregress_file [confidence_files ...] `<br />
 `               [--confidence-dir CONFIDENCE_DIR][--books BOOK_IDS][--draft-index DRAFT_INDEX] `<br />
 
 Arguments:
 
 | Argument | Purpose | Description |
 | --- | --- | --- |
-| `verse_test_scores_file` | Test scores TSV | Path relative to MT/experiments to a verse-level test score file, which is used to find a line of best fit for confidence and chrF3, e.g., `project_folder/exp_folder/test.trg-predictions.detok.txt.5000.scores.tsv`. If a directory is provided instead, the first *.scores.tsv match is used. |
+| `linregress_file` | Linear regression json file | Path relative to MT/experiments to a linregress file containing the confidence-to-chrF3 line of best fit produced by the test step, e.g., project_folder/exp_folder/{LINREGRESS_PREFIX}.5000.json (or {LINREGRESS_PREFIX}.eng.fra.5000.json for an experiment with multiple language pairs). If a directory is provided instead, the first {LINREGRESS_PREFIX}.*.json match is used. |
 | `confidence_files` | Confidence file paths | Zero or more confidence file paths (.confidences.tsv suffix, e.g., `project_folder/exp_folder/infer/5000/source/631JN.SFM.confidences.tsv'). Paths are relative to MT/experiments by default or to MT/experiments/--confidence-dir if --confidence-dir is specified. Ignored when --books is used. If zero paths are provided and --books is not specified, confidence files are auto detected in the --confidence-dir. |
 | `--confidence-dir CONFIDENCE_DIR` | Directory containing confidence files | Directory relative to MT/experiments containing confidence files. Required when using --books or when auto-detecting confidence files. |
 | `--books BOOK_IDS` | book ids | Provide book ids (e.g. 1JN LUK) to select confidence files rather than providing file paths with the confidence_files positional argument. |
