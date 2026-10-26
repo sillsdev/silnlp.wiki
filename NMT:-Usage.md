@@ -203,6 +203,16 @@ Arguments:
 | `--commit ID` | Commit ID | The silnlp git commit id with which to run a remote job. |
 | `--debug` | Show debug information | Show information about the environment variables and arguments. |
 
+# Working with LLM experiments
+
+The tools above also run LLM experiments (`model_type: local_llm` or `remote_llm` in `config.yml`). A few things behave differently; see [LLM experiments](LLM-experiments) for details.
+
+* **A `remote_llm` experiment needs an API key for the model's provider, set in an environment variable, before the _test_ or _translate_ step can send requests.** See [Setting up a remote LLM experiment](Remote-LLM-in-context-learning#setting-up).
+* **Run `remote_llm` experiments locally, not on ClearML:** do not pass `--clearml-queue` to _experiment_, _test_ or _translate_.
+* For a `remote_llm` experiment, the _train_ step does not train anything. It builds the retrieval index for the prompt examples. The _test_ and _translate_ steps send requests to the hosted model and log the number of requests, tokens and cost when they finish.
+* For a `remote_llm` experiment, each reply is saved as it arrives, so rerunning after a failure resumes without paying again. `--force-infer` discards the saved replies and infers again. See [Remote LLM in-context learning](Remote-LLM-in-context-learning#resuming-a-run).
+* `--save-confidences` for a `remote_llm` experiment needs `infer.infer_batch_size: 1` and a provider that returns token log probabilities. For a `local_llm` experiment it works with any decoding settings.
+
 # Assessing Data Suitability for Training a Model
 
 ## analyze
