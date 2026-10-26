@@ -11,6 +11,9 @@
 ## Test the model
 ## [[Translate with the model|NMT:-Usage#translate]]
 ## [[Translate Word Documents with NLLB from Meta|Translate-Word-Documents-with-NLLB]]
+## [[LLM experiments|LLM-experiments]]
+### [[Local LLM fine-tuning|Local-LLM-fine-tuning]]
+### [[Remote LLM in-context learning|Remote-LLM-in-context-learning]]
 
 # Install silnlp
 ## [[Colab|Colab]]
