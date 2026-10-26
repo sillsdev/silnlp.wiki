@@ -1,5 +1,7 @@
 The `--multiple-translations` parameter on both the _experiment_ tool and the _translate_ tool instructs the model to produce multiple drafts, instead of only a single draft, which is the default behavior.  The default number of drafts is 3, but this can be controlled with the `num_drafts` parameter in the `config.yml` file.
 
+This page describes NLLB and MADLAD models. For LLM experiments, `multiple_translations_method` is not used and `num_drafts` defaults to 1; see [Local LLM fine-tuning](Local-LLM-fine-tuning#translating) and [Remote LLM in-context learning](Remote-LLM-in-context-learning#multiple-drafts).
+
 No other command line parameters should need to change when producing multiple translations.  This means that input and output files are still specified in the same manner.  The multiple drafts can be differentiated by a suffix that is added to the output file name.  For example, if you specify an output file called `translation_output.txt`, a set of files called `translation_output.1.txt`, `translation_output.2.txt`, etc. will be created.
 
 There are a few different methods that can be used to produce the multiple drafts.  The method can be controlled with the `multiple_translations_method` parameter in `config.yml`.  The following table describes the possible values for this parameter:
