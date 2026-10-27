@@ -66,6 +66,20 @@ with a blank line between examples, and with `&`, `<` and `>` XML-escaped in the
 
 You can replace any of these. For the exact wording, see `RemoteLLMConfig` in `silnlp/nmt/remote_llm_config.py`.
 
+### Back-translation
+
+Set `infer.prompt.back_translation: true` when the draft is a back-translation, meaning a rendering of the project's text into a language that reviewers read so that they can check what the project text says. It adds this guidance to the system message:
+
+> A back-translation shows what the {src_lang} text ACTUALLY says, so a reviewer who does not read {src_lang} can check it. Render the {src_lang} wording faithfully, including anything unexpected, unusual, added, missing or apparently mistaken, and do NOT smooth it toward a familiar or expected wording, and do not supply content that is not in the {src_lang}.
+
+(`{src_lang}` is filled in as usual from `data.lang_codes`.) Details:
+
+- The guidance goes on a new line at the end of the system message, and also at the end of the batch system message, so it applies whatever `infer_batch_size` is.
+- It is added to your own `system_message` and `batch_system_message` too, so it works with prompts you have written yourself. If the system message is empty, the guidance alone becomes the system message. The instruction template is not changed.
+- The default is `false`.
+- Saved replies are matched on the exact messages, so turning the option on or off sends new requests rather than reusing earlier replies (see [Resuming a run](#resuming-a-run)).
+- The saved `effective-config-<revision>.yml` has the guidance already included in the system messages, and using that file as a config again does not add it a second time.
+
 ## Whole-corpus prompts
 
 If `num_examples` is at least the number of training verses, SILNLP does not select examples. Instead the **entire** training corpus is placed, inside `<translation_examples>` tags, in the system message of every request, and no retrieval index is built. Putting it at the start of the prompt lets providers that cache prompt prefixes reuse it across requests. This suits small corpora and models with large context windows. Because the default `num_examples` is 100, an experiment with fewer than 100 training verses works this way without any setting.
