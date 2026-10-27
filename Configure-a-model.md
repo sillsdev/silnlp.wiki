@@ -648,6 +648,7 @@ Parameters not listed here keep the defaults of the common sections above.
   - `example_selection={method: coverage, model: None}`: `tfidf`, `bm25`, `embedding` or `coverage`.
   - `system_message`, `instruction_template`, `example_format`: Unset means the defaults, which frame the model as a member of the translation team. See [LLM experiments](LLM-experiments).
   - `batch_system_message`, `batch_instruction_template`: The system message and instruction used when `infer_batch_size` is greater than 1. The instruction also has the `{num_segments}` placeholder. An unset `batch_system_message` is your `system_message` if you set one, and otherwise the default batch one.
+  - `back_translation=False`: If true, a paragraph of guidance is added to the end of both the system message and the batch system message, telling the model to render the source wording faithfully instead of smoothing it toward an expected wording. See [Back-translation](Remote-LLM-in-context-learning#back-translation).
 - `infer_batch_size=1`: Segments per request.
 - `num_drafts=1`: Drafts per segment with `--multiple-translations`.
 - `temperature=0.2`, `max_new_tokens=4096`.
