@@ -3,12 +3,12 @@
 The create_onboarding_experiments.py script creates NMT experiment folders.
 
 It requires a path to a folder where it will find necessary information.  The folders it accepts are either the
-output of either the production onboarding script or a folder containing a `corpus-stats.csv` file created by 
-the `analyze.py` script. From the data in the files it suggests experiments that may be worthwhile****.
+output of the production onboarding script or a folder containing a `corpus-stats.csv` file created by 
+the `analyze.py` script. From the data in the files it suggests experiments that may be worthwhile.
 
 
 From the alignment the script finds the iso code and looks up the country and 
-language from the files assets/languageFamilies.json and assests/nameOverrides.json
+language from the files assets/languageFamilies.json and assets/nameOverrides.json
 
 The script finds the alignments and shows the relevant data to the user. Then 
 the user can select which scriptures to use in experiments. The script then proposes
@@ -19,12 +19,12 @@ add better handling of Back translations in the future.
 
 For each experiment the script creates an experiment folder containing a 
 `config.yml` and `translate_config.yml` under
-`<Country>/<Language>/<experiment>/` in the experiments folder..
+`<Country>/<Language>/<experiment>/` in the experiments folder.
 
 ## Prerequisites
 
 - The environment variable `SIL_NLP_ENV` is set.
-- Access to the experiments folder on Minio.
+- Access to the experiments folder on MinIO.
 - The request folder present under `MT/experiments/_OnboardingRequests/`, or an
   analyze folder containing `corpus-stats.csv`.
 
