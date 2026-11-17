@@ -1,6 +1,6 @@
 # Automatic Onboarding
 
-`silnlp.common.auto_onboarding` automates many of the decisions that need to be made when creating onboarding experiments. It will create a maximum of four experiments, from two different sources, with and without a back translation in the same language. If there is no back translation it will create a maximum of two experiments. 
+`silnlp.common.auto_onboarding` automates decisions that need to be made when creating onboarding experiments. It will create a maximum of four experiments, from two different sources, with and without a back translation in the same language. If there is no back translation it will create a maximum of two experiments. 
 
 It takes as an argument the folder created by Scripture Forge where the onboarding proceed saved files. The script reads the information from the form that is saved there in onboarding_config.yml
 
