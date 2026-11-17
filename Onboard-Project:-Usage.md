@@ -2,6 +2,8 @@
 
 This page details the `silnlp.common.onboard_project` script's usage and the configuration options available.
 
+See also this information about the [automatic onboarding](https://github.com/sillsdev/silnlp/wiki/Automatic-onboarding) script.
+
 # onboard_project
 
 Cleans and uploads a Paratext project from a local machine to the MinIO bucket. Optionally performs other Onboarding tasks.
